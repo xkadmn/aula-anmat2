@@ -943,6 +943,43 @@ const CONTENIDO = {
       </section>
       <section><h3>De la circunferencia a la gráfica</h3>
         <p>Si anotás la <b>altura</b> de P mientras gira, dibujás y = sen x. Si anotás el <b>corrimiento horizontal</b>, dibujás y = cos x. Como después de una vuelta (2π) P vuelve al mismo lugar, las gráficas se repiten cada 2π. Probalo moviendo el control de la figura.</p>
+      </section>
+      <section><h3>Qué es una función periódica (la definición de tu cátedra)</h3>
+        <p>La Clase 1 de los apuntes lo dice así: una función f(x) es <b>periódica</b> cuando existe un número real T tal que el valor de la función en x coincide con el valor en x + T:</p>
+        <p><span class="formula">f(x) = f(x + T)</span></p>
+        <p>Al número T que dice <b>cada cuánto se repite</b> la función se lo llama <b>período</b>. Ejemplos de fenómenos periódicos que menciona la cátedra: el movimiento circular (las ruedas de un auto), las vibraciones de una cuerda o de un diapasón y la rotación de la Tierra. Seno y coseno son periódicas porque el punto P vuelve al mismo lugar después de cada vuelta.</p>
+        <p class="tip">En la Clase 3 la cátedra lo mide así: el período es <b>la longitud del intervalo más pequeño que contiene exactamente una copia del patrón</b>. Para y = sen x, en GeoGebra va desde el punto A = (0 ; 0) hasta el C = (2π ; 0), o sea el intervalo [0 ; 2π]: período 2π.</p>
+      </section>
+      <section><h3>Todas las equivalencias entre grados y radianes (Clase 2)</h3>
+        <p>La cátedra te pidió completar este cuadro con regla de tres (2π rad = 360° y π rad = 180°). Ya resuelto queda así:</p>
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>Grados</th><th>Radianes</th><th>Grados</th><th>Radianes</th><th>Grados</th><th>Radianes</th></tr></thead>
+          <tbody>
+            <tr><td class="m">0°</td><td class="m">0</td><td class="m">90°</td><td class="m">π/2</td><td class="m">180°</td><td class="m">π</td></tr>
+            <tr><td class="m">15°</td><td class="m">π/12</td><td class="m">105°</td><td class="m">7π/12</td><td class="m">210°</td><td class="m">7π/6</td></tr>
+            <tr><td class="m">30°</td><td class="m">π/6</td><td class="m">120°</td><td class="m">2π/3</td><td class="m">225°</td><td class="m">5π/4</td></tr>
+            <tr><td class="m">45°</td><td class="m">π/4</td><td class="m">135°</td><td class="m">3π/4</td><td class="m">270°</td><td class="m">3π/2</td></tr>
+            <tr><td class="m">60°</td><td class="m">π/3</td><td class="m">150°</td><td class="m">5π/6</td><td class="m">315°</td><td class="m">7π/4</td></tr>
+            <tr><td class="m">75°</td><td class="m">5π/12</td><td class="m">165°</td><td class="m">11π/12</td><td class="m">360°</td><td class="m">2π</td></tr>
+          </tbody></table></div>
+        <p>El ejemplo de la cátedra: 2π ↔ 360° y X ↔ 0°, entonces X = 0 rad. Todos salen de la misma regla de tres: grados · π/180. Fijate que son los múltiplos de π/12 (15°): π/12, 2π/12 = π/6, 3π/12 = π/4, 4π/12 = π/3, y así.</p>
+      </section>
+      <section><h3>La calculadora científica: modo R (radianes)</h3>
+        <p>La cátedra insiste: lo que se grafica en las funciones son números reales (nunca grados), así que <b>la calculadora va en RAD</b> (se ve una «R»; algunas marcan «RAD»). Los dos modos de la Clase 3:</p>
+        <p>· <b>Modo «D»</b> (Deg, grados): sen 45° = 0,707.<br>· <b>Modo «R»</b> (Rad, radianes): sen(π/4) = 0,707.</p>
+        <p>En una Casio fx-82MS, apretás <b>MODE</b> dos veces y aparecen <b>Deg: 1, Rad: 2 y Gra: 3</b>; elegís <b>2</b> (Rad). En otros modelos se cambia con la tecla D-R-G o con Shift.</p>
+        <p>Para calcular sen(π/12): 1º poné modo R, 2º tecla <b>SIN</b>, 3º <b>Shift</b> + <b>EXP</b> (arriba está la π), después la tecla <b>ab/c</b> y <b>12</b>, 4º en pantalla ves sin(π/12), 5º apretás <b>=</b> y da 0,258… (≈ 0,2588).</p>
+        <p class="tip">Para la columna de las x de la tabla, seguí la serie (0/12)π = 0, (1/12)π, (2/12)π = (1/6)π, (3/12)π = (1/4)π… y simplificá cada fracción.</p>
+      </section>
+      <section><h3>GeoGebra: la gráfica y los «Puntos especiales»</h3>
+        <p>La cátedra recomienda usar GeoGebra Clásico (gratis y online: geogebra.org/classic). En la barra <b>Entrada</b> escribís <b>sin x</b> (en GeoGebra el seno se escribe «sin»; en tus apuntes es «sen») y aparece la curva.</p>
+        <p>Con los tres puntitos elegís <b>«Puntos especiales»</b> y GeoGebra te marca: las <b>raíces</b> (A = (0 ; 0), B = (3,14 ; 0), C = (6,28 ; 0)), los <b>extremos</b> máx y mín (D = (1,57 ; 1) y E = (4,71 ; −1); mirá los valores de «y») y la <b>ordenada al origen</b> (0 ; 0).</p>
+        <p>Con esos datos sacás todo: raíces x = 0, π, 2π… o, generalizando, <b>x = kπ con k entero</b>; amplitud = (MÁX − mín)/2 = (1 − (−1))/2 = 1; período [0 ; 2π]; dominio ℝ (la función toma cualquier valor del eje x); imagen [−1 ; 1] (del mínimo al máximo en el eje y).</p>
+      </section>
+      <section><h3>Y la tangente, tg x (la cátedra te la deja para investigar)</h3>
+        <p>En la Clase 1 aparece que <b>tg A = Co/Ca = sen A / cos A</b>, y en la Clase 2 te piden analizar f(x) = cos x y f(x) = tg x con el mismo tratamiento que el seno. Para que lo tengas a mano:</p>
+        <p class="mono">tg x = sen x / cos x · Dom: todos los reales menos x = π/2 + kπ (ahí cos x = 0) · Imagen: ℝ · Período: π · Ceros: x = kπ</p>
+        <p class="tip">Para el final alcanza con seno y coseno; lo de tg es lo que la cátedra pide investigar en los apuntes.</p>
       </section>`,
     tablaCaract: true,
     errores: "<b>Errores típicos:</b> calcular con la calculadora en modo DEG (grados); confundir período (cada cuánto se repite) con amplitud (cuánto sube); escribir un solo cero cuando en realidad se repiten (x = kπ, con k entero).",
@@ -996,6 +1033,22 @@ const CONTENIDO = {
         { id: "h4", q: "Una onda tiene máximo 3 y mínimo −3. ¿Cuál es su <b>amplitud</b>?", tipo: "num", v: 3, pista: "Amplitud = (máximo − mínimo) / 2.", sol: ["(3 − (−3)) / 2 = 6 / 2", "Amplitud = <b>3</b>"] },
         { id: "h5", q: "¿Por qué los máximos del seno se repiten cada 2π, pero los ceros se repiten cada π?", tipo: "mc", ops: ["Porque en cada vuelta P pasa dos veces por altura 0 (a la derecha y a la izquierda), pero llega arriba de todo una sola vez", "Porque el seno va más rápido cerca de los ceros", "Es un error: los ceros también se repiten cada 2π", "Porque π es la mitad de la amplitud"], ok: 0, pista: "Mové el ángulo de la figura una vuelta completa y contá cuántas veces la altura es 0 y cuántas veces es 1.", sol: ["En una vuelta, la altura de P es 0 en x = 0 y en x = π: dos veces", "La altura es 1 solo en x = π/2: una vez", "Por eso los ceros van cada π y los máximos cada 2π"] },
         { id: "h6", q: "Según la circunferencia, ¿cuánto vale <b>cos(3π/2)</b>?", tipo: "num", v: 0, pista: "3π/2 = 270°: P está abajo de todo. ¿Cuánto se corre hacia los costados?", sol: ["3π/2 = 270°: P = (0 ; −1)", "El coseno es el primer número: <b>0</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Salen de los apuntes de las Clases 1, 2 y 3: el cuadro de equivalencias, la calculadora en modo R y GeoGebra. Con π escribí, por ejemplo, 5pi/12", items: [
+        { id: "ap1", q: "Cuadro de la Clase 2: pasá <b>15°</b> a radianes.", tipo: "num", v: Math.PI / 12, conPi: true, pista: "15 · π/180: dividí 15 y 180 por 15.", sol: ["15 · π/180 = 15π/180", "15/180 = 1/12", "Resultado: <b>π/12</b>"] },
+        { id: "ap2", q: "Cuadro de la Clase 2: pasá <b>75°</b> a radianes.", tipo: "num", v: 5 * Math.PI / 12, conPi: true, pista: "75/180: dividí los dos por 15.", sol: ["75 · π/180 = 75π/180", "75/180 = 5/12", "Resultado: <b>5π/12</b>"] },
+        { id: "ap3", q: "Cuadro de la Clase 2: pasá <b>105°</b> a radianes.", tipo: "num", v: 7 * Math.PI / 12, conPi: true, pista: "105/180: dividí los dos por 15.", sol: ["105 · π/180 = 105π/180", "105/180 = 7/12", "Resultado: <b>7π/12</b>"] },
+        { id: "ap4", q: "Cuadro de la Clase 2: pasá <b>135°</b> a radianes.", tipo: "num", v: 3 * Math.PI / 4, conPi: true, pista: "135/180: dividí los dos por 45.", sol: ["135 · π/180 = 135π/180", "135/180 = 3/4", "Resultado: <b>3π/4</b>"] },
+        { id: "ap5", q: "Cuadro de la Clase 2: pasá <b>150°</b> a radianes.", tipo: "num", v: 5 * Math.PI / 6, conPi: true, pista: "150/180: dividí los dos por 30.", sol: ["150 · π/180 = 150π/180", "150/180 = 5/6", "Resultado: <b>5π/6</b>"] },
+        { id: "ap6", q: "Cuadro de la Clase 2: pasá <b>165°</b> a radianes.", tipo: "num", v: 11 * Math.PI / 12, conPi: true, pista: "165/180: dividí los dos por 15.", sol: ["165 · π/180 = 165π/180", "165/180 = 11/12", "Resultado: <b>11π/12</b>"] },
+        { id: "ap7", q: "Cuadro de la Clase 2: pasá <b>210°</b> a radianes.", tipo: "num", v: 7 * Math.PI / 6, conPi: true, pista: "210/180: dividí los dos por 30.", sol: ["210 · π/180 = 210π/180", "210/180 = 7/6", "Resultado: <b>7π/6</b>"] },
+        { id: "ap8", q: "Cuadro de la Clase 2: pasá <b>315°</b> a radianes.", tipo: "num", v: 7 * Math.PI / 4, conPi: true, pista: "315/180: dividí los dos por 45.", sol: ["315 · π/180 = 315π/180", "315/180 = 7/4", "Resultado: <b>7π/4</b>"] },
+        { id: "ap9", q: "Clase 3, modo R: calculá <b>sen(π/4)</b> (con tres decimales). En modo D, sen 45° da lo mismo.", tipo: "num", v: Math.sin(Math.PI / 4), tol: 0.0006, pista: "Calculadora en R: SIN ( π ÷ 4 ) =.", sol: ["π/4 radianes son 45°", "sen(π/4) ≈ <b>0,707</b> (exacto: √2/2 ≈ 0,7071)"] },
+        { id: "ap10", q: "Tabla de la Clase 3: calculá <b>sen(5π/12)</b> en modo R (cuatro decimales).", tipo: "num", v: Math.sin(5 * Math.PI / 12), tol: 0.0006, pista: "SIN ( 5π ÷ 12 ) con la calculadora en R (es la fila x = 5π/12 de la tabla).", sol: ["Modo R", "sen(5π/12) ≈ <b>0,9659</b>"] },
+        { id: "ap11", q: "En una Casio fx-82MS, ¿cómo ponés la calculadora en radianes (modo R)?", tipo: "mc", ops: ["Apretás MODE dos veces y elegís 1 (Rad)", "Apretás MODE dos veces y elegís 2 (Rad)", "Apretás MODE dos veces y elegís 3 (Rad)", "No hace falta: viene siempre en radianes"], ok: 1, pista: "Al apretar MODE dos veces aparecen Deg: 1, Rad: 2 y Gra: 3.", sol: ["MODE dos veces → Deg: 1, Rad: 2, Gra: 3", "Rad es la opción <b>2</b>"] },
+        { id: "ap12", q: "Según la Clase 1, una función f(x) es <b>periódica</b> cuando existe un número real T tal que…", tipo: "mc", ops: ["f(x) = T · f(x)", "f(x) = f(x) + T", "f(x) = f(x + T)", "f(T) = 0"], ok: 2, pista: "El valor en x coincide con el valor en x + T: ese T es el período.", sol: ["Se repite cada T", "<b>f(x) = f(x + T)</b>"] },
+        { id: "ap13", q: "En GeoGebra, «Puntos especiales» de y = sen x muestra el máximo como Extremo D. ¿Cuáles son sus coordenadas?", tipo: "mc", ops: ["(3,14 ; 0)", "(1 ; 1,57)", "(4,71 ; 1)", "(1,57 ; 1)"], ok: 3, pista: "El máximo está en x = π/2 ≈ 1,57 y vale 1 (mirá el valor de «y»).", sol: ["π/2 ≈ 1,57 y sen(π/2) = 1", "<b>D = (1,57 ; 1)</b> (y el mínimo E = (4,71 ; −1))"] },
+        { id: "ap14", q: "La Clase 2 te pide investigar f(x) = tg x. ¿Cuál es su período?", tipo: "mc", ops: ["2π", "π/2", "π", "No es periódica"], ok: 2, pista: "tg x = sen x / cos x y se repite cada media vuelta.", sol: ["tg(x + π) = sen(x + π)/cos(x + π) = (−sen x)/(−cos x) = tg x", "Período: <b>π</b>"] },
       ] },
     ],
     puedo: [
@@ -1062,6 +1115,14 @@ const CONTENIDO = {
         <p>Para el <span class="c-sen">seno</span>, en esos 5 puntos la altura es: <b>0, A, 0, −A, 0</b>. Para el <span class="c-cos">coseno</span>: <b>A, 0, −A, 0, A</b>. Unís los puntos con una curva suave y listo.</p>
         <p class="tip"><b>Ojo con B negativo:</b> la receta 0, A, 0, −A, 0 del seno solo vale si B es positivo; con B negativo el seno sale <b>invertido</b> (cambia el signo de A). Por eso, antes de graficar, reescribí con B &gt; 0 usando que sen(−u) = −sen(u). Ejemplo del final 1: sen(2π − x) = −sen(x), entonces −½·sen(2π − x) = <b>½·sen(x)</b>, que tiene A = ½ y B = 1 (y el desfase 2π no cambia el dibujo). Con el coseno no hace falta, porque cos(−u) = cos(u).</p>
         <p>Probalo en el transformador de abajo con los botones de los finales.</p>
+      </section>
+      <section><h3>Los tres ejercicios de la Clase 3 (A, B y C), resueltos con los 5 puntos clave</h3>
+        <p>Tu cátedra pide «representar aproximadamente» estas tres funciones. Con el método de los 5 puntos (x₀ = 0 porque no hay desfase, y de a un cuarto de período):</p>
+        <p><b>A) f(x) = sen(2x).</b> A = 1 y B = 2, así que amplitud 1 y período 2π/2 = π. Puntos en x = 0, π/4, π/2, 3π/4, π con alturas 0, 1, 0, −1, 0: hace <b>dos ciclos</b> completos entre 0 y 2π.</p>
+        <p><b>B) f(x) = 3·sen(x).</b> A = 3 y B = 1: amplitud 3 y período 2π. Puntos en x = 0, π/2, π, 3π/2, 2π con alturas 0, 3, 0, −3, 0: es el seno estirado hacia arriba (imagen [−3 ; 3]).</p>
+        <p><b>C) f(x) = ½·sen(½x).</b> A = ½ y B = ½: amplitud ½ y período 2π/(½) = 4π. Puntos en x = 0, π, 2π, 3π, 4π con alturas 0, ½, 0, −½, 0: entre 0 y 2π hace <b>medio ciclo</b> y es bien bajita (imagen [−½ ; ½]).</p>
+        <p class="tip">Para controlarte, graficá cada una en GeoGebra (en Entrada: sin(2x), 3 sin(x) y 1/2 sin(1/2 x)) y mirá los «Puntos especiales». La cátedra mide la amplitud como (MÁX − mín)/2: en la B es (3 − (−3))/2 = 3.</p>
+        <p class="tip"><b>De dónde sale cada cosa:</b> el apunte escrito de la Clase 3 trae solo estos tres ejercicios y el link al video (Profesor Particular Puebla). El período como 2π/|B| y el desfase −C/B se explican en ese video, no en el papel; como el final los pide, los usamos acá.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> poner la amplitud negativa; calcular el período como 2π·B en lugar de 2π/B; no ordenar lo de adentro y tomar mal B y C (en π/4 − 2x, B es −2, no π/4); olvidar el signo menos del desfase (−C/B).",
     videosConcepto: [
@@ -1106,6 +1167,18 @@ const CONTENIDO = {
       { titulo: "E. Leer la gráfica", nota: "Mirá cuánto sube y cada cuánto se repite", items: [
         { id: "r20", q: "¿Qué función está graficada?", tipo: "mc", grafico: { f: "sen", A: 2, B: 2, C: 0, D: 0 }, ops: ["y = 2·sen(2x)", "y = 2·sen x", "y = sen(2x)", "y = ½·sen(2x)"], ok: 0, pista: "Sube hasta 2 y entre 0 y 2π hace dos ciclos completos.", sol: ["Amplitud 2 → A = 2", "Período π (dos ciclos en 2π) → B = 2", "<b>y = 2·sen(2x)</b>"] },
         { id: "r21", q: "¿Qué amplitud y qué período tiene esta gráfica?", tipo: "mc", grafico: { f: "cos", A: 3, B: 0.5, C: 0, D: 0 }, ops: ["Amplitud 3, período 4π", "Amplitud 3, período π", "Amplitud 6, período 2π", "Amplitud 1, período 4π"], ok: 0, pista: "Entre 0 y 2π hace solo medio ciclo.", sol: ["Sube hasta 3 → amplitud 3", "Medio ciclo en 2π → el ciclo entero mide <b>4π</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Los ejercicios A, B y C de la Clase 3: representar sen(2x), 3·sen x y ½·sen(½x). Con π escribí, por ejemplo, 3pi/2", items: [
+        { id: "ap1", q: "Clase 3, A: <b>f(x) = sen(2x)</b>. ¿Cuál es su período?", tipo: "num", v: Math.PI, conPi: true, pista: "2π/|B| con B = 2.", sol: ["2π/2", "Período: <b>π</b>"] },
+        { id: "ap2", q: "Clase 3, A: <b>f(x) = sen(2x)</b>. ¿Cuántos ciclos completos hace entre 0 y 2π?", tipo: "num", v: 2, pista: "El período es π: ¿cuántas veces entra π en 2π?", sol: ["2π ÷ π = 2", "Hace <b>2 ciclos</b>"] },
+        { id: "ap3", q: "Clase 3, A: con el método de los 5 puntos, ¿en qué x alcanza <b>sen(2x)</b> su primer máximo?", tipo: "num", v: Math.PI / 4, conPi: true, pista: "Es x₀ + T/4 con x₀ = 0 y T = π.", sol: ["T/4 = π/4", "sen(2·π/4) = sen(π/2) = 1", "<b>x = π/4</b>"] },
+        { id: "ap4", q: "Clase 3, B: <b>f(x) = 3·sen(x)</b>. ¿Cuál es su imagen?", tipo: "mc", ops: ["[−1, 1]", "[0, 3]", "[−6, 6]", "[−3, 3]"], ok: 3, pista: "Amplitud 3: el máximo es 3 y el mínimo es −3 (como (MÁX − mín)/2 = 3).", sol: ["MÁX = 3 y mín = −3", "(3 − (−3))/2 = 3", "Imagen: <b>[−3, 3]</b>"] },
+        { id: "ap5", q: "Clase 3, B: ¿cuál es el período de <b>f(x) = 3·sen(x)</b>?", tipo: "num", v: 2 * Math.PI, conPi: true, pista: "B = 1: el 3 estira para arriba, no cambia cada cuánto se repite.", sol: ["2π/1", "Período: <b>2π</b>"] },
+        { id: "ap6", q: "Clase 3, B: ¿cuánto vale <b>3·sen(π/2)</b>, el máximo de la función?", tipo: "num", v: 3, pista: "sen(π/2) = 1.", sol: ["3 · 1", "= <b>3</b>"] },
+        { id: "ap7", q: "Clase 3, C: <b>f(x) = ½·sen(½x)</b>. ¿Cuál es su imagen?", tipo: "mc", ops: ["[−1, 1]", "[−1/2, 1/2]", "[−1/4, 1/4]", "[0, 1/2]"], ok: 1, pista: "La amplitud es ½: va de −½ a ½.", sol: ["A = ½", "Imagen: <b>[−1/2, 1/2]</b>"] },
+        { id: "ap8", q: "Clase 3, C: ¿cuántos ciclos completos hace <b>f(x) = ½·sen(½x)</b> entre 0 y 2π? (Escribí 1/2 si es medio ciclo.)", tipo: "num", v: 0.5, pista: "Su período es 4π, el doble de 2π.", sol: ["T = 2π/(½) = 4π", "2π ÷ 4π = 1/2", "Hace <b>medio ciclo</b>"] },
+        { id: "ap9", q: "Clase 3, C: ¿en qué x alcanza <b>½·sen(½x)</b> su primer máximo? (T = 4π)", tipo: "num", v: Math.PI, conPi: true, pista: "x₀ + T/4 con x₀ = 0 y T = 4π.", sol: ["T/4 = 4π/4 = π", "½·sen(½·π) = ½·sen(π/2) = ½", "<b>x = π</b>"] },
+        { id: "ap10", q: "Clase 3, C: ¿cuál es el primer cero positivo de <b>½·sen(½x)</b>?", tipo: "num", v: 2 * Math.PI, conPi: true, pista: "Es x₀ + T/2 con T = 4π. O resolvé ½x = π.", sol: ["½x = π → x = 2π", "El primer cero positivo es <b>x = 2π</b>"] },
       ] },
     ],
     puedo: [
@@ -1169,6 +1242,45 @@ const CONTENIDO = {
         <p class="tip">Antes de derivar, escribí la función completa y ordenada. En tu último final se perdió el término −x² al reordenar: eso cambia toda la derivada.</p>
         <p class="tip"><b>Raíces y divisiones:</b> √x = x<sup>1/2</sup> y 1/x = x<sup>−1</sup>. Con esa reescritura se derivan igual con k·xⁿ: √x → ½·x<sup>−1/2</sup> y 1/x → −1·x<sup>−2</sup> = −1/x². Si el final trae una raíz o una x abajo, primero pasala a potencia.</p>
         <p>Más ejemplos de los apuntes: <span class="formula">f(x) = x⁴ + ln x − eˣ → f′(x) = 4x³ + 1/x − eˣ</span> &nbsp; y &nbsp; <span class="formula">f(x) = 8 + 9x¹⁰ → f′(x) = 90x⁹</span> (el 8 solo es una constante: su derivada es 0).</p>
+      </section>
+      <section><h3>Una fila más de la tabla: la raíz n-ésima</h3>
+        <p>La tabla de la Clase 4 trae una fila que no usamos arriba: <span class="formula">k·ⁿ√x → k / ( n · ⁿ√(xⁿ⁻¹) )</span></p>
+        <p>Sale de la regla de k·xⁿ, porque ⁿ√x = x<sup>1/n</sup>: el exponente 1/n baja multiplicando y se le resta 1. Con n = 3: <b>7·∛x → 7 / (3·∛(x²))</b>. Y sin el 7: ∛x → 1 / (3·∛(x²)). Con n = 5: 2·⁵√x → 2 / (5·⁵√(x⁴)). Si es una raíz cuadrada (n = 2), queda √x → 1/(2√x).</p>
+      </section>
+      <section><h3>Los ejemplos de la cátedra que faltaban</h3>
+        <p>Calcular la derivada de (Clase 4, «Ejemplos»):</p>
+        <p>· k → 0: &nbsp; f(x) = 8 → f′(x) = 0 &nbsp; y &nbsp; f(x) = −1/2 → f′(x) = 0.<br>· k·x → k: &nbsp; 7x → 7, &nbsp; −(1/3)x → −1/3 &nbsp; y &nbsp; x → 1.<br>· k·xⁿ: &nbsp; x⁻³ → −3x⁻⁴ (un exponente negativo se deriva igual).<br>· k·tg x: &nbsp; 10·tg(x) → 10·sec²(x).<br>· k·ln x: &nbsp; ln(x) → 1/x.<br>· k·logₐ x: &nbsp; log₂ x → 1/(x·ln 2) &nbsp; y &nbsp; 3·log₅ x → 3/(x·ln 5).<br>· k·eˣ: &nbsp; 4·eˣ → 4·eˣ.<br>· k·aˣ: &nbsp; 2ˣ → 2ˣ·ln 2.</p>
+        <p>Y del «Álgebra de derivadas»: f(x) = 3x⁸ + 1 → f′(x) = 24x⁷; &nbsp; f(x) = √x + 2eˣ − 5·sen x → f′(x) = 1/(2√x) + 2eˣ − 5·cos x (suma: cada término por separado).</p>
+      </section>
+      <section><h3>La tabla de derivadas completa de tu cátedra (21 filas, con u)</h3>
+        <p>La cátedra tiene una segunda tabla, más completa, en la que las letras <b>u, v, w</b> indican funciones de la variable x. Es la misma idea que la tabla de arriba, pero con «algo adentro» (lo vas a usar a fondo en el tema 5, regla de la cadena): la derivada de la fila, <b>copiando lo de adentro</b>, multiplicada por u′. Las que ya conocés son las filas 1 a 12; de la 13 en adelante están las hiperbólicas y las inversas, que casi no se usan pero conviene saber que existen:</p>
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>N.º</th><th>f(x)</th><th>f′(x)</th></tr></thead>
+          <tbody>
+            <tr><td class="m">1</td><td class="m">c</td><td class="m">0</td></tr>
+            <tr><td class="m">2</td><td class="m">x</td><td class="m">1</td></tr>
+            <tr><td class="m">3</td><td class="m">xⁿ</td><td class="m">n·xⁿ⁻¹ (n real)</td></tr>
+            <tr><td class="m">4</td><td class="m">c·u</td><td class="m">c·u′</td></tr>
+            <tr><td class="m">5</td><td class="m">uⁿ</td><td class="m">n·uⁿ⁻¹·u′ (n real)</td></tr>
+            <tr><td class="m">6</td><td class="m">ln u</td><td class="m">(1/u)·u′</td></tr>
+            <tr><td class="m">7</td><td class="m">ln|u|</td><td class="m">(1/u)·u′</td></tr>
+            <tr><td class="m">8</td><td class="m">sen u</td><td class="m">(cos u)·u′</td></tr>
+            <tr><td class="m">9</td><td class="m">cos u</td><td class="m">−(sen u)·u′</td></tr>
+            <tr><td class="m">10</td><td class="m">tg u</td><td class="m">(sec² u)·u′</td></tr>
+            <tr><td class="m">11</td><td class="m">e<sup>u</sup></td><td class="m">e<sup>u</sup>·u′</td></tr>
+            <tr><td class="m">12</td><td class="m">a<sup>u</sup></td><td class="m">a<sup>u</sup>·(ln a)·u′</td></tr>
+            <tr><td class="m">13</td><td class="m">sh u</td><td class="m">(ch u)·u′</td></tr>
+            <tr><td class="m">14</td><td class="m">ch u</td><td class="m">(sh u)·u′</td></tr>
+            <tr><td class="m">15</td><td class="m">th u</td><td class="m">(1 − th² u)·u′</td></tr>
+            <tr><td class="m">16</td><td class="m">arcsen u</td><td class="m">[1/√(1 − u²)]·u′</td></tr>
+            <tr><td class="m">17</td><td class="m">arccos u</td><td class="m">[−1/√(1 − u²)]·u′</td></tr>
+            <tr><td class="m">18</td><td class="m">arctg u</td><td class="m">[1/(1 + u²)]·u′</td></tr>
+            <tr><td class="m">19</td><td class="m">arg sh u</td><td class="m">[1/√(1 + u²)]·u′</td></tr>
+            <tr><td class="m">20</td><td class="m">arg ch u</td><td class="m">[1/√(u² − 1)]·u′</td></tr>
+            <tr><td class="m">21</td><td class="m">arg th u</td><td class="m">[1/(1 − u²)]·u′</td></tr>
+          </tbody></table></div>
+        <p>Debajo trae las tres reglas de operaciones: <span class="formula">(u ± v ± w)′ = u′ ± v′ ± w′</span>, <span class="formula">(u·v)′ = u′·v + u·v′</span> y <span class="formula">(u/v)′ = (u′·v − u·v′)/v²</span> (las vas a practicar en el tema 4).</p>
+        <p class="tip">Lectura rápida: sh, ch y th son el seno, coseno y tangente <b>hiperbólicos</b>; «arg sh», «arg ch» y «arg th» son sus inversas. Para el final alcanzan las filas 1 a 12 (con x en lugar de u, que es la tabla del principio).</p>
       </section>`,
     errores: "<b>Errores típicos:</b> derivar la constante como si fuera x (la derivada de 12 es 0, no 12); restar mal el exponente (x⁵ → 5x⁴, no 5x⁵); olvidar el k que multiplica (3x² → 6x, no 2x); perder un término al copiar la función; evaluar la derivada con un signo equivocado, por ejemplo (−3)² con −3².",
     videosConcepto: [
@@ -1211,6 +1323,22 @@ const CONTENIDO = {
         { id: "d17", q: "Con la misma función, calculá <b>f′(2)</b>.", tipo: "num", v: 0, pista: "3·2² = 12 y 2·2 = 4. Cuidado con el orden.", sol: ["3·4 − 2·2 − 8 = 12 − 4 − 8", "= <b>0</b> (tangente horizontal: ahí hay un mínimo, tema 17)"] },
         { id: "d18", q: "Con <b>f(x) = 2x³ − 4x</b>, calculá <b>f′(−1)</b>.", tipo: "num", v: 2, pista: "f′(x) = 6x² − 4. (−1)² = 1, no −1.", sol: ["f′(x) = 6x² − 4", "6·(−1)² − 4 = 6·1 − 4", "= <b>2</b>"] },
         { id: "d19", q: "Con <b>f(x) = x² − 6x</b>, ¿en qué x vale f′(x) = 0?", tipo: "num", v: 3, pista: "f′(x) = 2x − 6. Igualá a 0 y despejá (base 0.7).", sol: ["2x − 6 = 0", "x = 6/2 = <b>3</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "De la Clase 4 (derivadas): la actividad 1 (marcar la derivada correcta), la actividad 2 (hallar la derivada) y varios ejemplos de la tabla. Podés usar ^ para potencias", items: [
+        { id: "ap1", q: "Actividad 1a: la derivada de <b>f(x) = 7x³</b> es…", tipo: "mc", ops: ["f′(x) = 21x", "f′(x) = 21·x²", "f′(x) = 3·x²", "f′(x) = 7x²"], ok: 1, pista: "k·xⁿ → k·n·xⁿ⁻¹ con k = 7 y n = 3.", sol: ["7·3·x²", "<b>f′(x) = 21·x²</b>"] },
+        { id: "ap2", q: "Actividad 1b: la derivada de <b>f(x) = eˣ</b> es…", tipo: "mc", ops: ["f′(x) = x·eˣ", "f′(x) = ln x", "f′(x) = eˣ", "f′(x) = x·eˣ⁻¹"], ok: 2, pista: "eˣ es la función que no cambia al derivarla.", sol: ["k·eˣ → k·eˣ con k = 1", "<b>f′(x) = eˣ</b>"] },
+        { id: "ap3", q: "Actividad 1c: la derivada de <b>f(x) = x³ + 1</b> es…", tipo: "mc", ops: ["f′(x) = 3x² + 1", "f′(x) = x³", "f′(x) = 3x² + x", "f′(x) = 3x²"], ok: 3, pista: "Término a término: x³ → 3x² y el 1 solo es una constante.", sol: ["x³ → 3x²", "1 → 0", "<b>f′(x) = 3x²</b>"] },
+        { id: "ap4", q: "Actividad 1d: la derivada de <b>f(x) = 1 − cos x</b> es…", tipo: "mc", ops: ["f′(x) = −sen x", "f′(x) = 1 + sen x", "f′(x) = sen x", "f′(x) = −cos x"], ok: 2, pista: "1 → 0 y cos x → −sen x. Ojo con el menos que ya tenía adelante.", sol: ["1 → 0", "−cos x → −(−sen x) = +sen x", "<b>f′(x) = sen x</b>"] },
+        { id: "ap5", q: "Actividad 1e: la derivada de <b>f(x) = ln x</b> es…", tipo: "mc", ops: ["f′(x) = ln x", "f′(x) = x", "f′(x) = 1/ln x", "f′(x) = 1/x"], ok: 3, pista: "k·ln x → k/x con k = 1.", sol: ["k·ln x → k/x", "<b>f′(x) = 1/x</b>"] },
+        { id: "ap6", q: "Actividad 1f: la derivada de <b>f(x) = −2·sen x</b> es…", tipo: "mc", ops: ["f′(x) = 0", "f′(x) = −2·cos x", "f′(x) = 2·cos x", "f′(x) = 2·sen x"], ok: 1, pista: "k·sen x → k·cos x con k = −2: el número se copia con su signo.", sol: ["k·sen x → k·cos x", "<b>f′(x) = −2·cos x</b>"] },
+        { id: "ap7", q: "Actividad 2a: derivá <b>f(x) = 5x⁴ − 2x³ + 8</b>.", tipo: "expr", f: x => 20 * x ** 3 - 6 * x * x, sinParentesis: true, pista: "5x⁴ → 5·4·x³; −2x³ → −2·3·x²; el 8 solo → 0.", sol: ["5x⁴ → 20x³", "−2x³ → −6x²", "8 → 0", "<b>f′(x) = 20x³ − 6x²</b>"] },
+        { id: "ap8", q: "Actividad 2b: la derivada de <b>f(x) = ln x + 5·sen x</b> es…", tipo: "mc", ops: ["1/x − 5·cos x", "1/x + 5·cos x", "ln x + 5·cos x", "x + 5·cos x"], ok: 1, pista: "Suma: ln x → 1/x y 5·sen x → 5·cos x.", sol: ["ln x → 1/x", "5·sen x → 5·cos x", "<b>f′(x) = 1/x + 5·cos x</b>"] },
+        { id: "ap9", q: "Actividad 2c: la derivada de <b>f(x) = 4√x + 1</b> es…", tipo: "mc", ops: ["4/√x", "1/(2√x) + 1", "2/√x", "2√x"], ok: 2, pista: "4√x = 4·x^(1/2): baja el ½ y el exponente queda −½. El 1 solo se va.", sol: ["4·(1/2)·x^(−1/2) = 2·x^(−1/2)", "<b>f′(x) = 2/√x</b>"] },
+        { id: "ap10", q: "Ejemplo 11 de la cátedra: la derivada de <b>f(x) = ∛x</b> es…", tipo: "mc", ops: ["1/(3·∛x)", "3/∛(x²)", "1/∛(x²)", "1/(3·∛(x²))"], ok: 3, pista: "k·ⁿ√x → k/(n·ⁿ√(xⁿ⁻¹)) con k = 1 y n = 3.", sol: ["Con n = 3: 1/(3·∛(x³⁻¹))", "<b>f′(x) = 1/(3·∛(x²))</b>"] },
+        { id: "ap11", q: "Ejemplo 11 de la cátedra: la derivada de <b>f(x) = 2·⁵√x</b> es…", tipo: "mc", ops: ["2/(5·⁵√x)", "10/⁵√(x⁴)", "2/(5·⁵√(x⁴))", "2/⁵√(x⁴)"], ok: 2, pista: "k·ⁿ√x → k/(n·ⁿ√(xⁿ⁻¹)) con k = 2 y n = 5.", sol: ["Con n = 5: 2/(5·⁵√(x⁵⁻¹))", "<b>f′(x) = 2/(5·⁵√(x⁴))</b>"] },
+        { id: "ap12", q: "Ejemplo 3 de la cátedra: derivá <b>f(x) = x⁻³</b>. Escribilo como -3x^-4.", tipo: "expr", f: x => -3 * x ** -4, pista: "k·xⁿ → k·n·xⁿ⁻¹ con k = 1 y n = −3: el exponente −3 baja multiplicando y −3 − 1 = −4.", sol: ["1·(−3)·x⁻⁴", "<b>f′(x) = −3x⁻⁴</b>, o sea −3/x⁴"] },
+        { id: "ap13", q: "Ejemplo 6 de la cátedra: la derivada de <b>f(x) = 10·tg(x)</b> es…", tipo: "mc", ops: ["10·cos²(x)", "10/cos(x)", "sec²(10x)", "10·sec²(x)"], ok: 3, pista: "k·tg x → k·sec² x.", sol: ["k·tg x → k·sec² x", "<b>f′(x) = 10·sec²(x)</b>"] },
+        { id: "ap14", q: "Álgebra de derivadas, ejemplo 3: derivá <b>f(x) = 3x⁸ + 1</b>.", tipo: "expr", f: x => 24 * x ** 7, sinParentesis: true, pista: "3·8 = 24 y el exponente baja a 7. El 1 solo se va.", sol: ["3x⁸ → 3·8·x⁷ = 24x⁷", "1 → 0", "<b>f′(x) = 24x⁷</b>"] },
       ] },
     ],
     puedo: [
@@ -1260,6 +1388,15 @@ const CONTENIDO = {
       </section>
       <section><h3>¿Qué regla me toca? Mirá la última operación</h3>
         <p>Preguntate: la función, ¿es una <b>suma/resta</b> de partes, un <b>producto</b> de dos partes con x o un <b>cociente</b>? Si es suma, derivás parte por parte (y cada parte puede ser un producto o cociente). Si es k·xⁿ, usás la tabla.</p>
+      </section>
+      <section><h3>Los ejemplos de la cátedra (Clase 4, tabla y «Álgebra de derivadas»)</h3>
+        <p><b>Producto:</b> f(x) = x³·sen x → f′(x) = 3x²·sen x + x³·cos x. &nbsp; Y f(x) = x⁵·eˣ → f′(x) = 5x⁴·eˣ + x⁵·eˣ.</p>
+        <p><b>Cociente:</b> f(x) = x³ / cos x. Arriba u = x³ (u′ = 3x²) y abajo v = cos x (v′ = −sen x):</p>
+        <p>f′(x) = [3x²·cos x − x³·(−sen x)] / cos²x = <b>[3x²·cos x + x³·sen x] / cos²x</b>. (Fijate que el menos de la fórmula con el menos de la derivada del coseno dan un +.)</p>
+        <p><b>Cociente con polinomios:</b> f(x) = (x³ + 2)/(x − 1). u = x³ + 2 (u′ = 3x²) y v = x − 1 (v′ = 1):</p>
+        <p>f′(x) = [3x²·(x − 1) − (x³ + 2)·1] / (x − 1)² = (3x³ − 3x² − x³ − 2)/(x − 1)² = <b>(2x³ − 3x² − 2)/(x − 1)²</b>.</p>
+        <p><b>Suma con raíz:</b> f(x) = √x + 2eˣ − 5·sen x → f′(x) = 1/(2√x) + 2eˣ − 5·cos x.</p>
+        <p class="tip">En la actividad 2f de la cátedra aparece 4x·log x. Es un producto (u = 4x, v = log x) y la derivada del logaritmo viene de la fila k·logₐ x → k/(x·ln a) del tema 3. Si el log no trae base, en la calculadora es base 10: (log x)′ = 1/(x·ln 10).</p>
       </section>`,
     errores: "<b>Errores típicos:</b> derivar un producto como u′·v′ (está mal); derivar un cociente como u′/v′ (está mal); invertir el orden en el numerador del cociente (u·v′ − u′·v da el signo contrario); olvidar elevar al cuadrado el denominador; no cambiar el signo de los dos términos al restar un paréntesis; usar la regla del producto cuando es solo k·xⁿ.",
     videosConcepto: [
@@ -1297,6 +1434,14 @@ const CONTENIDO = {
         { id: "u15", q: "Para <b>x²·eˣ</b> uso la regla de…", tipo: "mc", ops: ["la tabla directamente", "el producto", "la suma", "el cociente"], ok: 1, pista: "Dos funciones de x que se multiplican.", sol: ["Es un producto: u = x², v = eˣ", "<b>2x·eˣ + x²·eˣ</b>"] },
         { id: "u16", q: "Para <b>(x + 1)/(x − 2)</b> uso la regla de…", tipo: "mc", ops: ["la tabla directamente", "el cociente", "el producto", "la suma"], ok: 1, pista: "Hay x arriba y abajo de una fracción.", sol: ["Es un cociente", "<b>[(x − 2) − (x + 1)]/(x − 2)² = −3/(x − 2)²</b>"] },
         { id: "u17", q: "¿Cuál es la forma más simple de derivar <b>5x³</b>?", tipo: "mc", ops: ["el cociente", "la suma", "la tabla: k·xⁿ", "el producto de 5 por x³"], ok: 2, pista: "Un número que multiplica a una sola potencia de x es k·xⁿ.", sol: ["5x³ es k·xⁿ con k = 5", "<b>15x²</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "De la Clase 4: la actividad 2 (d, e, f) y los ejemplos del álgebra de derivadas con producto y cociente", items: [
+        { id: "ap1", q: "Actividad 2d: la derivada de <b>f(x) = x³·cos x</b> es…", tipo: "mc", ops: ["3x²·cos x + x³·sen x", "3x²·cos x − x³·sen x", "−3x²·sen x", "3x²·(−sen x)"], ok: 1, pista: "Producto: u = x³, v = cos x. u′ = 3x² y v′ = −sen x.", sol: ["u′·v + u·v′ = 3x²·cos x + x³·(−sen x)", "<b>f′(x) = 3x²·cos x − x³·sen x</b>"] },
+        { id: "ap2", q: "Actividad 2e: la derivada de <b>f(x) = x⁵ / eˣ</b> es…", tipo: "mc", ops: ["(5x⁴ + x⁵)/eˣ", "(5x⁴ − x⁵)/eˣ", "5x⁴/eˣ", "(5x⁴·eˣ − x⁵)/eˣ"], ok: 1, pista: "Cociente: u = x⁵, v = eˣ. Numerador: 5x⁴·eˣ − x⁵·eˣ. Denominador: (eˣ)² = e²ˣ. Sacá factor común eˣ y simplificá.", sol: ["(5x⁴·eˣ − x⁵·eˣ)/e²ˣ", "Saco factor común eˣ y simplifico: eˣ·(5x⁴ − x⁵)/e²ˣ", "<b>f′(x) = (5x⁴ − x⁵)/eˣ</b>"] },
+        { id: "ap3", q: "Actividad 2f: la derivada de <b>f(x) = 4x·log x</b> (log en base 10) es…", tipo: "mc", ops: ["4/(x·ln 10)", "4·log x + 4", "4·log x + 4/ln 10", "4/x"], ok: 2, pista: "Producto: u = 4x (u′ = 4) y v = log x (v′ = 1/(x·ln 10)).", sol: ["u′·v + u·v′ = 4·log x + 4x·1/(x·ln 10)", "La x se simplifica", "<b>f′(x) = 4·log x + 4/ln 10</b>"] },
+        { id: "ap4", q: "Álgebra de derivadas, ejemplo 4: derivá <b>f(x) = (x³ + 2)/(x − 1)</b>. Escribilo como (2x^3-3x^2-2)/(x-1)^2.", tipo: "expr", f: x => (2 * x ** 3 - 3 * x * x - 2) / (x - 1) ** 2, pista: "u′ = 3x², v′ = 1: 3x²·(x − 1) − (x³ + 2)·1, todo sobre (x − 1)².", sol: ["[3x²·(x − 1) − (x³ + 2)·1]/(x − 1)²", "(3x³ − 3x² − x³ − 2)/(x − 1)²", "<b>f′(x) = (2x³ − 3x² − 2)/(x − 1)²</b>"] },
+        { id: "ap5", q: "Álgebra de derivadas, ejemplo 5: la derivada de <b>f(x) = √x + 2eˣ − 5·sen x</b> es…", tipo: "mc", ops: ["1/(2√x) + 2eˣ + 5·cos x", "√x + 2eˣ − 5·cos x", "2√x + 2eˣ − 5·cos x", "1/(2√x) + 2eˣ − 5·cos x"], ok: 3, pista: "Término a término: √x → 1/(2√x), 2eˣ → 2eˣ, −5·sen x → −5·cos x.", sol: ["√x → 1/(2√x)", "2eˣ → 2eˣ", "−5·sen x → −5·cos x", "<b>f′(x) = 1/(2√x) + 2eˣ − 5·cos x</b>"] },
+        { id: "ap6", q: "Tabla de la Clase 4, cociente: la derivada de <b>f(x) = x³ / cos x</b> es…", tipo: "mc", ops: ["[3x²·cos x − x³·sen x] / cos²x", "3x² / (−sen x)", "[3x²·cos x + x³·sen x] / cos²x", "[3x²·cos x + x³·sen x] / cos x"], ok: 2, pista: "u = x³, v = cos x, v′ = −sen x. Cuidado con el menos de la fórmula y el de v′.", sol: ["[3x²·cos x − x³·(−sen x)]/cos²x", "<b>f′(x) = [3x²·cos x + x³·sen x]/cos²x</b>"] },
       ] },
     ],
     puedo: [
@@ -1351,6 +1496,12 @@ const CONTENIDO = {
       </section>
       <section><h3>Un error muy común</h3>
         <p>Derivar (3x + 1)⁵ como 5·(3x + 1)⁴ y <b>olvidarse del 3</b>. Ese "·3" es la derivada de lo de adentro: sin él la respuesta es incorrecta.</p>
+      </section>
+      <section><h3>La tabla de tu cátedra ya trae la regla de la cadena</h3>
+        <p>La segunda tabla de derivadas de la cátedra (la de 21 filas, que está completa en el tema 3) escribe cada fila con <b>u</b> en lugar de x, y siempre termina multiplicando por <b>u′</b>. Es exactamente lo que acabás de ver:</p>
+        <p>· fila 5: &nbsp;<span class="formula">uⁿ → n·uⁿ⁻¹·u′</span> &nbsp; · fila 6 y 7: &nbsp;<span class="formula">ln u</span> y <span class="formula">ln|u|</span> <span class="formula">→ (1/u)·u′</span><br>· fila 8, 9 y 10: &nbsp;<span class="formula">sen u → (cos u)·u′</span>, &nbsp;<span class="formula">cos u → −(sen u)·u′</span>, &nbsp;<span class="formula">tg u → (sec² u)·u′</span><br>· fila 11 y 12: &nbsp;<span class="formula">eᵘ → eᵘ·u′</span> &nbsp;y&nbsp; <span class="formula">aᵘ → aᵘ·(ln a)·u′</span><br>· filas 13 a 21: las hiperbólicas (sh, ch, th) y las inversas (arcsen, arccos, arctg, arg sh, arg ch, arg th), con la misma idea: <b>derivada de la fila, con u copiada, por u′</b>.</p>
+        <p>Ejemplos: tg(3x) → sec²(3x)·3 &nbsp;·&nbsp; 2<sup>3x</sup> → 2<sup>3x</sup>·ln 2·3 &nbsp;·&nbsp; arctg(x²) → [1/(1 + (x²)²)]·2x = 2x/(1 + x⁴).</p>
+        <p class="tip">La cátedra no trae en los apuntes actividades de regla de la cadena aparte: la deja dentro de la tabla con u. Por eso abajo agregué el grupo «Tabla de la cátedra: las filas con u» para que practiques esas filas.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> olvidarse de multiplicar por la derivada de lo de adentro; derivar también lo de adentro en el primer paso (adentro se copia igual); cambiar el signo de u′ (en 4 − 2x, u′ = −2, no 2); en el final 2, escribir −4·(4 − 2x) y no distribuir bien el −4.",
     videosConcepto: [
@@ -1385,6 +1536,16 @@ const CONTENIDO = {
         { id: "c13", q: "Con <b>f(x) = (3x − 1)²</b>, calculá <b>f′(1)</b>.", tipo: "num", v: 12, pista: "f′(x) = 2(3x − 1)·3 = 6(3x − 1).", sol: ["6·(3·1 − 1) = 6·2", "= <b>12</b>"] },
         { id: "c14", q: "Con <b>f(x) = (x² − 3)³</b>, calculá <b>f′(2)</b>.", tipo: "num", v: 12, pista: "f′(x) = 3(x² − 3)²·2x. Con x = 2: x² − 3 = 1.", sol: ["3·(1)²·4 = 12", "= <b>12</b>"] },
         { id: "c15", q: "Con <b>f(x) = (4 − 2x)²</b>, calculá <b>f′(2)</b>.", tipo: "num", v: 0, pista: "Con x = 2, lo de adentro vale 4 − 4 = 0.", sol: ["2·(4 − 4)·(−2) = 0", "= <b>0</b> (tangente horizontal: ahí está el mínimo de la parábola)"] },
+      ] },
+      { titulo: "Tabla de la cátedra: las filas con u", nota: "Filas 7 a 18 de la tabla de 21 derivadas (completa en el tema 3). Copiá la fila con lo de adentro y multiplicá por u′", items: [
+        { id: "ap1", q: "Fila 10 (tg u): la derivada de <b>tg(3x)</b> es…", tipo: "mc", ops: ["sec²(3x)", "3·sec²(x)", "3x·sec²(3x)", "3·sec²(3x)"], ok: 3, pista: "(sec² u)·u′ con u = 3x y u′ = 3.", sol: ["sec²(3x) · 3", "<b>3·sec²(3x)</b>"] },
+        { id: "ap2", q: "Fila 12 (aᵘ): la derivada de <b>2^(3x)</b> es…", tipo: "mc", ops: ["2^(3x)", "3·ln 2·2^(3x)", "3x·2^(3x−1)", "ln 2·2^(3x)"], ok: 1, pista: "aᵘ·(ln a)·u′ con a = 2, u = 3x y u′ = 3.", sol: ["2^(3x)·ln 2·3", "<b>3·ln 2·2^(3x)</b>"] },
+        { id: "ap3", q: "Fila 7 (ln|u|): la derivada de <b>ln|x³ − x|</b> es…", tipo: "mc", ops: ["1/(x³ − x)", "(3x² − 1)/(x³ − x)", "(x³ − x)/(3x² − 1)", "3x² − 1"], ok: 1, pista: "(1/u)·u′ con u = x³ − x y u′ = 3x² − 1.", sol: ["(1/(x³ − x))·(3x² − 1)", "<b>(3x² − 1)/(x³ − x)</b>"] },
+        { id: "ap4", q: "Fila 13 (sh u): la derivada de <b>sh(2x)</b> es…", tipo: "mc", ops: ["ch(2x)", "2·sh(2x)", "2·ch(2x)", "−2·ch(2x)"], ok: 2, pista: "(ch u)·u′ con u = 2x y u′ = 2.", sol: ["ch(2x) · 2", "<b>2·ch(2x)</b>"] },
+        { id: "ap5", q: "Fila 15 (th u): la derivada de <b>th(3x)</b> es…", tipo: "mc", ops: ["1 − th²(3x)", "3·(1 + th²(3x))", "3·th(3x)", "3·(1 − th²(3x))"], ok: 3, pista: "(1 − th² u)·u′ con u = 3x y u′ = 3.", sol: ["(1 − th²(3x)) · 3", "<b>3·(1 − th²(3x))</b>"] },
+        { id: "ap6", q: "Fila 16 (arcsen u): la derivada de <b>arcsen(2x)</b> es…", tipo: "mc", ops: ["1/√(1 − 4x²)", "2/√(1 − 2x)", "2/√(1 − 4x²)", "−2/√(1 − 4x²)"], ok: 2, pista: "[1/√(1 − u²)]·u′ con u = 2x: u² = 4x² y u′ = 2.", sol: ["[1/√(1 − (2x)²)] · 2", "<b>2/√(1 − 4x²)</b>"] },
+        { id: "ap7", q: "Fila 17 (arccos u): la derivada de <b>arccos(x²)</b> es…", tipo: "mc", ops: ["2x/√(1 − x⁴)", "−1/√(1 − x⁴)", "−2x/√(1 − x²)", "−2x/√(1 − x⁴)"], ok: 3, pista: "[−1/√(1 − u²)]·u′ con u = x²: u² = x⁴ y u′ = 2x.", sol: ["[−1/√(1 − (x²)²)] · 2x", "<b>−2x/√(1 − x⁴)</b>"] },
+        { id: "ap8", q: "Fila 18 (arctg u): la derivada de <b>arctg(x²)</b> es…", tipo: "mc", ops: ["1/(1 + x⁴)", "2x/(1 + x⁴)", "2x/(1 + x²)", "2x/(1 − x⁴)"], ok: 1, pista: "[1/(1 + u²)]·u′ con u = x²: u² = x⁴ y u′ = 2x.", sol: ["[1/(1 + (x²)²)] · 2x", "<b>2x/(1 + x⁴)</b>"] },
       ] },
     ],
     puedo: [
@@ -1455,6 +1616,17 @@ const CONTENIDO = {
         <p>Tangente: y − 12 = −8·(x − 0) → <b>y = −8x + 12</b>.</p>
         <p>Normal: pendiente 1/8: y − 12 = (1/8)·x → <b>y = x/8 + 12</b>.</p>
         <p class="tip">En ese final calculaste bien la pendiente m = −8 pero no escribiste la ecuación de la normal. Pedirla es parte del ejercicio: terminá siempre con la ecuación completa (y = …).</p>
+      </section>
+      <section><h3>El ejemplo de la cátedra: f(x) = x² en x = 3 (con y = m·x + b)</h3>
+        <p>La cátedra usa los mismos 4 pasos, pero arma la recta como <b>y = m·x + b</b> y busca el b reemplazando el punto:</p>
+        <p>1º paso: f′(x) = 2x. &nbsp; 2º paso: f′(3) = 2·3 = <b>6</b> (la pendiente m). &nbsp; 3º paso: el punto de tangencia es f(3) = 3² = 9, o sea <b>(3 ; 9)</b>.</p>
+        <p>4º paso: y = 6·x + b, y como pasa por (3 ; 9): 9 = 6·3 + b → 9 = 18 + b → 9 − 18 = b → <b>b = −9</b>.</p>
+        <p>Ecuación de la recta tangente: <span class="formula">y = 6·x − 9</span>. Es la misma que sale con y − 9 = 6·(x − 3): usá la forma que te salga más cómoda.</p>
+      </section>
+      <section><h3>Las actividades de la cátedra (Clase 4, recta tangente)</h3>
+        <p><b>1) Encontrar la ecuación de la recta tangente en el punto que se indica. Graficar la función y la recta en un mismo sistema de ejes cartesianos.</b> a) f(x) = x³ en x = −1 · b) g(x) = x² + 3 en x = −5 · c) h(x) = x⁴ − 3x² + 5 en x = 1 · d) i(x) = x² − x − 2 en x = −2. (Las cuatro están abajo, en «Actividades de la cátedra», con su respuesta.)</p>
+        <p><b>2)</b> Sabiendo que la pendiente de la recta tangente a la función f(x) = −3x² − 2x es 4, hallar el punto de tangencia (x ; y). &nbsp; <b>3)</b> Hallar el punto (x ; y) de la curva definida por g(x) = 5x³ − x, donde la recta tangente es paralela a la recta y = 14x − 2. &nbsp; <b>4)</b> Hallar «a» y «b» en la función f(x) = ax² − b para que pase por el punto (1 ; −2) y la recta tangente en ese punto sea paralela a y = 4x − 1.</p>
+        <p class="tip">Las actividades 2, 3 y 4 son «al revés»: te dan la pendiente y piden el punto o un parámetro. Se resuelven en el tema 7, y sus ejercicios están ahí.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> reemplazar a en f′ para hallar el punto (el punto se calcula con f, no con f′); olvidarse de calcular f(a); usar m en vez de −1/m para la normal (o cambiar solo el signo, o solo dar vuelta la fracción); errores de signo al distribuir m·(x − a); parar en la pendiente y no escribir la ecuación (como en el último final); no distinguir el caso m = 0.",
     videosConcepto: [
@@ -1500,6 +1672,13 @@ const CONTENIDO = {
         { id: "r23", q: "<b>(Final 1, ej. b)</b> Normal a f(x) = (x − 4)/(x + 2) en x = −1.", tipo: "expr", f: x => -x / 6 - 31 / 6, sinParentesis: true, pista: "Pendiente −1/6 por el punto (−1; −5).", sol: ["y + 5 = −(1/6)(x + 1)", "y = −x/6 − 1/6 − 5", "<b>y = −x/6 − 31/6</b>"] },
         { id: "r24", q: "<b>(Último final)</b> Tangente a f(x) = x³ − x² − 8x + 12 en x = 0.", tipo: "expr", f: x => -8 * x + 12, sinParentesis: true, pista: "m = f′(0) = −8 y f(0) = 12.", sol: ["y − 12 = −8(x − 0)", "<b>y = −8x + 12</b>"] },
         { id: "r25", q: "<b>(Último final)</b> Normal a f(x) = x³ − x² − 8x + 12 en x = 0. ¡La que faltó escribir!", tipo: "expr", f: x => x / 8 + 12, sinParentesis: true, pista: "Pendiente 1/8 por el punto (0; 12).", sol: ["y − 12 = (1/8)(x − 0)", "<b>y = x/8 + 12</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Actividad 1 de la Clase 4 (recta tangente): escribí y = … y, en papel, graficá la función y la recta en el mismo sistema de ejes", items: [
+        { id: "ap1", q: "Actividad 1a: tangente a <b>f(x) = x³</b> en x = −1. Escribí y = …", tipo: "expr", f: x => 3 * x + 2, sinParentesis: true, pista: "f′(x) = 3x², m = f′(−1) = 3. El punto: f(−1) = (−1)³ = −1.", sol: ["f′(−1) = 3·(−1)² = 3", "f(−1) = −1: el punto es (−1 ; −1)", "y + 1 = 3(x + 1)", "<b>y = 3x + 2</b>"] },
+        { id: "ap2", q: "Actividad 1b: tangente a <b>g(x) = x² + 3</b> en x = −5. Escribí y = …", tipo: "expr", f: x => -10 * x - 22, sinParentesis: true, pista: "g′(x) = 2x, m = g′(−5) = −10. El punto: g(−5) = 25 + 3 = 28.", sol: ["g′(−5) = 2·(−5) = −10", "g(−5) = 28: el punto es (−5 ; 28)", "y − 28 = −10(x + 5)", "<b>y = −10x − 22</b>"] },
+        { id: "ap3", q: "Actividad 1c: tangente a <b>h(x) = x⁴ − 3x² + 5</b> en x = 1. Escribí y = …", tipo: "expr", f: x => -2 * x + 5, sinParentesis: true, pista: "h′(x) = 4x³ − 6x, m = h′(1) = 4 − 6 = −2. El punto: h(1) = 1 − 3 + 5 = 3.", sol: ["h′(1) = 4 − 6 = −2", "h(1) = 3: el punto es (1 ; 3)", "y − 3 = −2(x − 1)", "<b>y = −2x + 5</b>"] },
+        { id: "ap4", q: "Actividad 1d: tangente a <b>i(x) = x² − x − 2</b> en x = −2. Escribí y = …", tipo: "expr", f: x => -5 * x - 6, sinParentesis: true, pista: "i′(x) = 2x − 1, m = i′(−2) = −5. El punto: i(−2) = 4 + 2 − 2 = 4.", sol: ["i′(−2) = 2·(−2) − 1 = −5", "i(−2) = 4: el punto es (−2 ; 4)", "y − 4 = −5(x + 2)", "<b>y = −5x − 6</b>"] },
+        { id: "ap5", q: "Ejemplo de la cátedra (f(x) = x² en x = 3, con y = m·x + b): si m = 6 y la recta pasa por (3 ; 9), ¿cuánto vale <b>b</b>?", tipo: "num", v: -9, pista: "9 = 6·3 + b. Despejá b.", sol: ["9 = 18 + b", "b = 9 − 18", "<b>b = −9</b>"] },
       ] },
     ],
     puedo: [
@@ -1559,6 +1738,11 @@ const CONTENIDO = {
         <p><b>Ejemplo:</b> f(x) = x² + bx tiene en x = 2 una tangente paralela a y = 3x. f′(2) = 4 + b = 3 → <b>b = −1</b>.</p>
         <p><b>Dos parámetros:</b> f(x) = x² + bx + c pasa por (1; 2) y su tangente en x = 1 tiene pendiente 3. De la pendiente: f′(1) = 2 + b = 3 → b = 1. De que pasa por (1; 2): f(1) = 1 + b + c = 2 → 1 + 1 + c = 2 → <b>c = 0</b>.</p>
         <p class="tip">Así aparece en la clase 4 (actividad 4): hay que hallar una letra de la función para que <b>pase por un punto</b> y para que <b>la tangente en ese punto sea paralela a una recta dada</b>. Son dos condiciones: f(a) = el valor del punto y f′(a) = la pendiente de esa recta.</p>
+      </section>
+      <section><h3>Las actividades 2, 3 y 4 de la cátedra, resueltas</h3>
+        <p><b>Actividad 2:</b> «Sabiendo que la pendiente de la recta tangente a la función f(x) = −3x² − 2x es 4, hallar el punto de tangencia (x ; y).» → f′(x) = −6x − 2 = 4 → −6x = 6 → x = −1; f(−1) = −3 + 2 = −1. Punto: <b>(−1 ; −1)</b>.</p>
+        <p><b>Actividad 3:</b> «Hallar el punto (x ; y) de la curva definida por g(x) = 5x³ − x, donde la recta tangente es paralela a la recta y = 14x − 2.» → paralela: m = 14. g′(x) = 15x² − 1 = 14 → x² = 1 → x = 1 o x = −1. Puntos: <b>(1 ; 4)</b> y <b>(−1 ; −4)</b> (hay dos).</p>
+        <p><b>Actividad 4:</b> «Hallar a y b en la función f(x) = ax² − b, para que pase por el punto (1 ; −2) y la recta tangente en ese punto sea paralela a y = 4x − 1.» → pendiente: f′(x) = 2ax, f′(1) = 2a = 4 → <b>a = 2</b>. Pasa por (1 ; −2): a·1² − b = −2 → 2 − b = −2 → <b>b = 4</b>. La función es f(x) = 2x² − 4.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> usar la pendiente de la recta dada sin traducirla bien (en la perpendicular hay que usar −1/m); confundir el término independiente (−2 en y = 14x − 2) con la pendiente; reemplazar m en f en lugar de en f′; olvidarse del ± al resolver x² = número; hallar x y olvidarse de calcular la coordenada y con f(x); en los parámetros, olvidarse de usar el dato del punto cuando hay dos letras.",
     videosConcepto: [
@@ -1608,6 +1792,15 @@ const CONTENIDO = {
         { id: "i25", q: "Con la misma función, ¿cuánto vale <b>f(−3)</b>?", tipo: "num", v: 9, pista: "(−3)³ − 12·(−3) = −27 + 36.", sol: ["−27 + 36", "= <b>9</b>. El punto es (−3; 9)"] },
         { id: "i26", q: "Con <b>f(x) = x³ − 3x</b> y tangente horizontal, dá el valor <b>positivo</b> de x.", tipo: "num", v: 1, pista: "f′(x) = 3x² − 3 = 0 → x² = 1.", sol: ["3x² = 3 → x² = 1", "x = ±1. El positivo: <b>x = 1</b>"] },
         { id: "i27", q: "Con <b>f(x) = x³</b> y pendiente 12, dá el valor <b>positivo</b> de x.", tipo: "num", v: 2, pista: "3x² = 12 → x² = 4.", sol: ["x² = 4", "x = ±2. El positivo: <b>x = 2</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Actividades 2, 3 y 4 de la Clase 4 (recta tangente), con las funciones reales. Podés escribir −1 o fracciones como 1/2", items: [
+        { id: "ap1", q: "Actividad 2: la pendiente de la recta tangente a <b>f(x) = −3x² − 2x</b> es 4. ¿Cuánto vale la coordenada <b>x</b> del punto de tangencia?", tipo: "num", v: -1, pista: "f′(x) = −6x − 2. Planteá −6x − 2 = 4.", sol: ["f′(x) = −6x − 2 = 4", "−6x = 6", "<b>x = −1</b>"] },
+        { id: "ap2", q: "Actividad 2: con ese x = −1, ¿cuánto vale la coordenada <b>y</b> del punto de tangencia (f(−1))?", tipo: "num", v: -1, pista: "Reemplazá en la función original: −3·(−1)² − 2·(−1).", sol: ["f(−1) = −3·1 + 2", "= <b>−1</b>", "El punto es (−1 ; −1)"] },
+        { id: "ap3", q: "Actividad 3: <b>g(x) = 5x³ − x</b>, tangente paralela a y = 14x − 2. Hay dos puntos: ¿cuánto vale el <b>x positivo</b>?", tipo: "num", v: 1, pista: "Paralela: m = 14. g′(x) = 15x² − 1 = 14 → 15x² = 15.", sol: ["15x² − 1 = 14 → x² = 1", "x = 1 o x = −1", "El positivo: <b>x = 1</b>"] },
+        { id: "ap4", q: "Actividad 3: con x = 1, ¿cuánto vale la coordenada y del punto, <b>g(1)</b>?", tipo: "num", v: 4, pista: "5·1³ − 1.", sol: ["g(1) = 5 − 1", "= <b>4</b>", "El punto es (1 ; 4)"] },
+        { id: "ap5", q: "Actividad 3: con el otro valor, x = −1, ¿cuánto vale <b>g(−1)</b>?", tipo: "num", v: -4, pista: "5·(−1)³ − (−1) = −5 + 1.", sol: ["g(−1) = −5 + 1", "= <b>−4</b>", "El otro punto es (−1 ; −4)"] },
+        { id: "ap6", q: "Actividad 4: <b>f(x) = ax² − b</b> pasa por (1 ; −2) y su tangente en ese punto es paralela a y = 4x − 1. ¿Cuánto vale <b>a</b>?", tipo: "num", v: 2, pista: "Paralela: m = 4. f′(x) = 2ax, así que f′(1) = 2a = 4.", sol: ["2a = 4", "<b>a = 2</b>"] },
+        { id: "ap7", q: "Actividad 4: con a = 2, ¿cuánto vale <b>b</b>? (usá que f(1) = −2)", tipo: "num", v: 4, pista: "f(1) = a·1² − b = 2 − b = −2.", sol: ["2 − b = −2", "b = 4", "La función es <b>f(x) = 2x² − 4</b>"] },
       ] },
     ],
     puedo: [
@@ -1683,6 +1876,44 @@ const CONTENIDO = {
         <p>Con el final: F(x) = 3e<sup>x+2</sup> + C. Derivo: F′(x) = 3·e<sup>x+2</sup>·(x + 2)′ + 0 = 3e<sup>x+2</sup>·1 = 3e<sup>x+2</sup>.</p>
         <p>Y 3e<sup>x+2</sup> es justo lo que había adentro de la integral (después de reescribir). ✓</p>
         <p class="tip">Al escribir la verificación, ponelo en tres líneas: "F(x) = …", "F′(x) = …", "que coincide con la función del enunciado". Así queda claro y ordenado.</p>
+      </section>
+      <section><h3>La tabla completa de integrales de tu cátedra (20 filas)</h3>
+        <p>La cátedra entrega una tabla de 20 integrales. Las primeras siete son las que usás todo el tiempo (las explicamos arriba); de la 8 en adelante son de consulta. Fijate que la cátedra escribe la constante con <b>c</b> minúscula y a veces el logaritmo sin valor absoluto (ln x): lo correcto es ln|x|.</p>
+        <div class="tabla-wrap"><table>
+          <thead><tr><th>N.º</th><th>Integral</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td class="m">1</td><td class="m">∫ xⁿ dx</td><td class="m">xⁿ⁺¹/(n + 1) + c &nbsp;(n real, n ≠ −1)</td></tr>
+            <tr><td class="m">2</td><td class="m">∫ (1/x) dx</td><td class="m">ln|x| + c</td></tr>
+            <tr><td class="m">3</td><td class="m">∫ eˣ dx</td><td class="m">eˣ + c</td></tr>
+            <tr><td class="m">4</td><td class="m">∫ aˣ dx</td><td class="m">aˣ/ln a + c</td></tr>
+            <tr><td class="m">5</td><td class="m">∫ sen x dx</td><td class="m">−cos x + c</td></tr>
+            <tr><td class="m">6</td><td class="m">∫ cos x dx</td><td class="m">sen x + c</td></tr>
+            <tr><td class="m">7</td><td class="m">∫ sec² x dx</td><td class="m">tg x + c</td></tr>
+            <tr><td class="m">8</td><td class="m">∫ √(a² − x²) dx</td><td class="m">½·( x·√(a² − x²) + a²·arcsen(x/a) ) + c</td></tr>
+            <tr><td class="m">9</td><td class="m">∫ √(x² ± a²) dx</td><td class="m">½·[ x·√(x² ± a²) ± a²·ln( x + √(x² ± a²) ) ] + c</td></tr>
+            <tr><td class="m">10</td><td class="m">∫ 1/√(x² + a²) dx</td><td class="m">arg sh(x/a) + c = ln( x + √(x² + a²) ) + k</td></tr>
+            <tr><td class="m">11</td><td class="m">∫ 1/√(x² − a²) dx</td><td class="m">arg ch(x/a) + c = ln( x + √(x² − a²) ) + k</td></tr>
+            <tr><td class="m">12</td><td class="m">∫ sen² x dx</td><td class="m">½x − ¼·sen 2x + c</td></tr>
+            <tr><td class="m">13</td><td class="m">∫ sen³ x dx</td><td class="m">−cos x + ⅓·cos³ x + c</td></tr>
+            <tr><td class="m">14</td><td class="m">∫ cos² x dx</td><td class="m">½x + ¼·sen 2x + c</td></tr>
+            <tr><td class="m">15</td><td class="m">∫ cos³ x dx</td><td class="m">sen x − ⅓·sen³ x + c</td></tr>
+            <tr><td class="m">16</td><td class="m">∫ 1/√(a² − x²) dx</td><td class="m">arcsen(x/a) + c</td></tr>
+            <tr><td class="m">17</td><td class="m">∫ −1/√(a² − x²) dx</td><td class="m">arccos(x/a) + c</td></tr>
+            <tr><td class="m">18</td><td class="m">∫ 1/(a² + x²) dx</td><td class="m">(1/a)·arctg(x/a) + c</td></tr>
+            <tr><td class="m">19</td><td class="m">∫ sh x dx</td><td class="m">ch x + c</td></tr>
+            <tr><td class="m">20</td><td class="m">∫ ch x dx</td><td class="m">sh x + c</td></tr>
+          </tbody></table></div>
+        <p class="tip">Para el final alcanzan las filas 1 a 7. Las filas 12 a 15 (sen² x, cos² x…) y 16 a 18 (arcsen, arccos, arctg) aparecen en integrales definidas y por sustitución de las actividades de la cátedra.</p>
+      </section>
+      <section><h3>Los ejemplos y actividades de las clases de integrales (2C2 y 2C3)</h3>
+        <p><b>La primitiva se escribe F(x) = ∫ f(x) dx + c.</b> Ejemplo de la cátedra: ∫x⁷ dx = (1/8)x⁸ + c. Para comprobarlo se deriva: F′(x) = (1/8)·8·x⁷ = x⁷ ✓.</p>
+        <p><b>Actividad «Verificar» (derivá cada resultado):</b> a) ∫4x⁵ dx = (2/3)x⁶ + c ✓ (4/6 = 2/3). &nbsp; b) ∫2·sen x dx = −2·cos x + c ✓. &nbsp; c) ∫x⁴·sen(x⁵) dx = (−1/5)·cos(x⁵) + c ✓ (al derivar, la regla de la cadena trae el 5x⁴ y el 5 se simplifica con el 1/5). &nbsp; d) ∫(1/x) dx = ln x + c: la cátedra no pone el valor absoluto, lo correcto es ln|x| + c. &nbsp; e) ∫eˣ dx = eˣ + c ✓.</p>
+        <p><b>Ejemplos de la clase:</b> ∫1 dx = 1x + c (una constante k da k·x). &nbsp; ∫x⁵ dx = x⁶/6 + c. &nbsp; ∫2x³ dx = 2·x⁴/4 + c = (1/2)x⁴ + c (el 2 sale afuera). &nbsp; ∫((1/2)x³ + 3x² − 6) dx = (1/2)·x⁴/4 + 3·x³/3 − 6x + c = (1/8)x⁴ + x³ − 6x + c. &nbsp; ∫(1/x⁵) dx = ∫x⁻⁵ dx = x⁻⁴/(−4) + c = (−1/4)x⁻⁴ + c.</p>
+        <p><b>Otros ejemplos (2C3):</b> ∫sen x dx = −cos x + c, ∫cos x dx = sen x + c, ∫(1/x) dx = ∫x⁻¹ dx = ln|x| + c, ∫eˣ dx = eˣ + c y ∫√x dx = ∫x^(1/2) dx = (2/3)·x^(3/2) + c.</p>
+        <p><b>Respuestas de las actividades (la cátedra las dejó sin resolver):</b> 1) ∫3 dx = 3x + c; ∫−100 dx = −100x + c. &nbsp; 2) ∫x¹² dx = x¹³/13 + c; ∫x⁻² dx = −x⁻¹ + c. &nbsp; 3) ∫3x⁻⁴ dx = −x⁻³ + c; ∫−12x⁵ dx = −2x⁶ + c. &nbsp; 4) a) −(5/16)x⁴ − x³/3 + 4x² + c; b) x⁶/4 + (9/5)x⁵ − 12x + c. &nbsp; 5) ∫(1/x⁸) dx = −x⁻⁷/7 + c.</p>
+        <p><b>2C3, repaso:</b> 1) ∫(2x + 5) dx = x² + 5x + c; 2) ∫(3x⁴ − 4x) dx = (3/5)x⁵ − 2x² + c; 3) ∫(1/x⁶) dx = −x⁻⁵/5 + c; 4) ∫(1/4)x⁻³ dx = −(1/8)x⁻² + c.</p>
+        <p><b>2C3, actividad:</b> a) ∫(1/x⁷) dx = −x⁻⁶/6 + c; b) ∫(4/x⁵) dx = −x⁻⁴ + c; c) ∫(2/x) dx = 2·ln|x| + c; d) (3/5)x⁵ + (1/4)x⁴ − cos x + c; e) ∫1/(x − 2) dx = ln|x − 2| + c; f) ∫x·√x dx = (2/5)·x^(5/2) + c; h) sen x + 2·cos x + x + c; j) ∫(x + 3)² dx = x³/3 + 3x² + 9x + c; k) ∫(2x + 3)² dx = (4/3)x³ + 6x² + 9x + c; l) 2eˣ + ln|x| + c; m) ∫(4x⁻¹ − 2·cos x) dx = 4·ln|x| − 2·sen x + c.</p>
+        <p class="tip">Los ítems g) e i) de 2C3 (con raíces) tienen la imagen del apunte borrosa, así que acá no los resolvemos: se hacen igual, pasando todo a potencias de x y sumando 1 al exponente en cada término.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> olvidarse del +C; no dividir por el exponente nuevo (∫x² dx = x³ y no x³/3); aplicar la fórmula de xⁿ con n = −1 (para 1/x es ln|x|); perder el signo menos en ∫sen x dx = −cos x; intentar integrar un producto o cociente factor por factor, como si fuera una suma; en el final, sumar mal los exponentes de e (−x + 2 + 2x es x + 2).",
     videosConcepto: [
@@ -1737,6 +1968,22 @@ const CONTENIDO = {
         { id: "a27", q: "Para verificar que <b>∫(2x + 3) dx = x² + 3x + C</b>, derivás x² + 3x + C. ¿Qué te tiene que dar?", tipo: "mc", ops: ["2", "2x + 3", "x² + 3x", "2x + 3 + C"], ok: 1, pista: "Si derivás una primitiva, tiene que volver la función original.", sol: ["(x² + 3x + C)′ = 2x + 3 + 0", "<b>2x + 3</b> ✓"] },
         { id: "a28", q: "Una primitiva correcta de <b>4x³ − 6x</b> es…", tipo: "mc", ops: ["12x² − 6", "4x⁴ − 3x²", "x⁴ − 3x² + C", "x⁴ − 6x + C"], ok: 2, pista: "Integrá término a término y comprobá derivando.", sol: ["∫4x³ dx = x⁴ y ∫6x dx = 3x²", "(x⁴ − 3x²)′ = 4x³ − 6x ✓", "<b>x⁴ − 3x² + C</b>"] },
         { id: "a29", q: "Alguien resolvió ∫x² dx = x³ + C. Al verificar derivando, ¿qué se ve?", tipo: "mc", ops: ["Da 2x: faltó sumar 1", "Da x³: faltó el +C", "Da 3x² y no x²: faltó dividir por 3", "Da x²: está bien"], ok: 2, pista: "Derivá x³: (x³)′ = 3x².", sol: ["(x³)′ = 3x² ≠ x²", "Faltó dividir por el exponente nuevo: <b>x³/3 + C</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "De las clases 2C2 y 2C3 (integrales). Podés escribir + C al final o no. Usá ^ y /, por ejemplo -x^(-3) o x^13/13", items: [
+        { id: "ap1", q: "Clase 2C3, ejemplo 2 (actividad 2a): integrá <b>∫x¹² dx</b>. Escribilo como x^13/13.", tipo: "expr", f: x => x ** 13 / 13, salvoConstante: true, pista: "Sumá 1 al exponente (12 → 13) y dividí por 13.", sol: ["n = 12: x¹²⁺¹/(12 + 1)","<b>x¹³/13 + C</b>"] },
+        { id: "ap2", q: "Actividad 3a de la cátedra: integrá <b>∫3x⁻⁴ dx</b>. Escribilo como -x^(-3).", tipo: "expr", f: x => -(x ** -3), salvoConstante: true, pista: "Sacá el 3 afuera: 3·∫x⁻⁴ dx. Exponente −4 + 1 = −3, y dividís por −3.", sol: ["3·x⁻³/(−3)","El 3 se simplifica con el −3","<b>−x⁻³ + C</b>, o sea −1/x³ + C"] },
+        { id: "ap3", q: "Actividad 3b de la cátedra: integrá <b>∫−12x⁵ dx</b>.", tipo: "expr", f: x => -2 * x ** 6, salvoConstante: true, pista: "Sacá el −12 afuera y hacé x⁶/6.", sol: ["−12·x⁶/6","−12/6 = −2","<b>−2x⁶ + C</b>"] },
+        { id: "ap4", q: "Actividad 4a de la cátedra: integrá <b>∫(−(5/4)x³ − x² + 8x) dx</b>. Podés escribir -5/16*x^4 - x^3/3 + 4*x^2.", tipo: "expr", f: x => -5 / 16 * x ** 4 - x ** 3 / 3 + 4 * x * x, salvoConstante: true, pista: "Término a término: −(5/4)·x⁴/4; −x³/3; 8·x²/2.", sol: ["−(5/4)·x⁴/4 = −(5/16)x⁴","−x²  → −x³/3","8x → 8·x²/2 = 4x²","<b>−(5/16)x⁴ − x³/3 + 4x² + C</b>"] },
+        { id: "ap5", q: "Actividad 4b de la cátedra: integrá <b>∫((3/2)x⁵ + 9x⁴ − 12) dx</b>. Podés escribir 1/4*x^6 + 9/5*x^5 - 12*x.", tipo: "expr", f: x => x ** 6 / 4 + 9 / 5 * x ** 5 - 12 * x, salvoConstante: true, pista: "Término a término: (3/2)·x⁶/6; 9·x⁵/5; −12x.", sol: ["(3/2)·x⁶/6 = x⁶/4","9·x⁵/5 = (9/5)x⁵","−12 → −12x","<b>x⁶/4 + (9/5)x⁵ − 12x + C</b>"] },
+        { id: "ap6", q: "Actividad 5 de la cátedra: integrá <b>∫(1/x⁸) dx</b>. Reescribí 1/x⁸ = x⁻⁸ y escribí la respuesta como -x^(-7)/7.", tipo: "expr", f: x => -(x ** -7) / 7, salvoConstante: true, pista: "x⁻⁸: sumá 1 al exponente (−8 + 1 = −7) y dividí por −7.", sol: ["∫x⁻⁸ dx = x⁻⁷/(−7)","<b>−x⁻⁷/7 + C</b>, o sea −1/(7x⁷) + C"] },
+        { id: "ap7", q: "Actividad 2C3 (b): integrá <b>∫(4/x⁵) dx</b>. Escribilo como -x^(-4).", tipo: "expr", f: x => -(x ** -4), salvoConstante: true, pista: "4/x⁵ = 4·x⁻⁵. Sumá 1 al exponente: −4. Dividí por −4.", sol: ["4·x⁻⁴/(−4)","<b>−x⁻⁴ + C</b>, o sea −1/x⁴ + C"] },
+        { id: "ap8", q: "Actividad 2C3 (c): la integral de <b>2/x</b> es…", tipo: "mc", ops: ["−2/x² + C","2·ln|x| + C","2x + C","ln|x|/2 + C"], ok: 1, pista: "El 2 sale afuera y 1/x da logaritmo.", sol: ["2·∫(1/x) dx","<b>2·ln|x| + C</b>"] },
+        { id: "ap9", q: "Actividad 2C3 (d): la integral de <b>3x⁴ + x³ + sen x</b> es…", tipo: "mc", ops: ["12x³ + 3x² + cos x + C","(3/5)x⁵ + (1/4)x⁴ + cos x + C","(3/5)x⁵ + (1/4)x⁴ − cos x + C","3x⁵ + x⁴ − cos x + C"], ok: 2, pista: "Término a término. ¡La integral de sen x es −cos x (con el menos)!", sol: ["3x⁴ → 3x⁵/5","x³ → x⁴/4","sen x → −cos x","<b>(3/5)x⁵ + (1/4)x⁴ − cos x + C</b>"] },
+        { id: "ap10", q: "Actividad 2C3 (e): la integral de <b>1/(x − 2)</b> es…", tipo: "mc", ops: ["ln|x| − 2 + C","x/(x − 2) + C","ln|x − 2| + C","−1/(x − 2)² + C"], ok: 2, pista: "Es como 1/x, pero con x − 2 adentro. La derivada de x − 2 es 1, así que no hay que ajustar nada.", sol: ["Si u = x − 2, u′ = 1","∫(1/u) du = ln|u|","<b>ln|x − 2| + C</b>"] },
+        { id: "ap11", q: "Actividad 2C3 (f): la integral de <b>x·√x</b> es… (reescribí x·√x = x · x<sup>1/2</sup>)", tipo: "mc", ops: ["(2/3)·x·√x + C","(2/5)·x²·√x + C","(3/2)·x·√x + C","x²·√x/2 + C"], ok: 1, pista: "Multiplicar potencias de igual base suma exponentes: x¹·x^(1/2) = x^(3/2). Después sumás 1 al exponente: 5/2.", sol: ["x·x^(1/2) = x^(3/2)","∫x^(3/2) dx = x^(5/2)/(5/2) = (2/5)·x^(5/2)","x^(5/2) = x²·√x","<b>(2/5)·x²·√x + C</b>"] },
+        { id: "ap12", q: "Actividad 2C3 (h): la integral de <b>cos x − 2·sen x + 1</b> es…", tipo: "mc", ops: ["sen x − 2·cos x + x + C","−sen x + 2·cos x + x + C","−sen x − 2·cos x + x + C","sen x + 2·cos x + x + C"], ok: 3, pista: "cos x → sen x; −2·sen x → −2·(−cos x) = +2·cos x; 1 → x.", sol: ["∫cos x dx = sen x","∫−2 sen x dx = −2·(−cos x) = 2·cos x","∫1 dx = x","<b>sen x + 2·cos x + x + C</b>"] },
+        { id: "ap13", q: "Actividad 2C3 (k): integrá <b>∫(2x + 3)² dx</b>. (Desarrollá primero el cuadrado.) Podés escribir 4/3*x^3 + 6*x^2 + 9*x.", tipo: "expr", f: x => 4 / 3 * x ** 3 + 6 * x * x + 9 * x, salvoConstante: true, pista: "(2x + 3)² = 4x² + 12x + 9. Integrá cada término.", sol: ["(2x + 3)² = 4x² + 12x + 9","4x² → 4x³/3; 12x → 6x²; 9 → 9x","<b>(4/3)x³ + 6x² + 9x + C</b>","(Con sustitución también sale (2x+3)³/6 + C; difiere en una constante.)"] },
+        { id: "ap14", q: "Actividad 2C3 (l): la integral de <b>2eˣ + 1/x</b> es…", tipo: "mc", ops: ["2eˣ − 1/x² + C","2eˣ + ln|x| + C","eˣ + ln|x| + C","2eˣ + x + C"], ok: 1, pista: "∫eˣ dx = eˣ (con el 2 afuera) y ∫(1/x) dx = ln|x|.", sol: ["2·eˣ","1/x → ln|x|","<b>2eˣ + ln|x| + C</b>"] },
       ] },
     ],
     puedo: [
@@ -1816,6 +2063,25 @@ const CONTENIDO = {
       </section>
       <section><h3>Siempre verificá derivando</h3>
         <p>Derivá tu resultado con la regla de la cadena: tiene que volver la función original. Ejemplo: [e<sup>3x</sup>/3]′ = e<sup>3x</sup>·3/3 = e<sup>3x</sup> ✓.</p>
+      </section>
+      <section><h3>El ejemplo de la cátedra: ∫x³·sen(x⁴) dx, con los 6 pasos</h3>
+        <p><b>1º paso:</b> tomamos x⁴ = u (lo de adentro del seno).</p>
+        <p><b>2º paso:</b> derivamos en ambos lados de la igualdad: x⁴ = u → 4x³ dx = du, y despejamos dx = du / (4x³).</p>
+        <p><b>3º paso:</b> reemplazamos u y dx en la integral: ∫x³·sen(u)·du/(4x³).</p>
+        <p><b>4º paso:</b> simplificamos las x³ y sacamos el 1/4 fuera de la integral: (1/4)·∫sen(u) du.</p>
+        <p><b>5º paso:</b> calculamos la integral del seno: (1/4)·(−cos u) + c.</p>
+        <p><b>6º paso:</b> reemplazamos nuevamente x⁴ = u: <span class="formula">(−1/4)·cos(x⁴) + c</span>.</p>
+        <p class="tip">Es otra forma de escribir lo mismo que arriba: en vez de «du = 4x³ dx» la cátedra despeja directamente dx y deja que las x se simplifiquen solas. Si te queda alguna x sin simplificar, probá con otra u.</p>
+      </section>
+      <section><h3>Los ejercicios de la cátedra con sus respuestas (A a K)</h3>
+        <p>Primero dos muy parecidos al ejemplo: <b>1a)</b> ∫x⁴·sen(x⁵) dx, con u = x⁵: da (−1/5)·cos(x⁵) + c. &nbsp; <b>1b)</b> ∫x³·cos(x⁴) dx, con u = x⁴: da (1/4)·sen(x⁴) + c.</p>
+        <p><b>B)</b> ∫dx/√(5 + x) = ∫(5 + x)^(−1/2) dx. Con u = 5 + x, du = dx: ∫u^(−1/2) du = u^(1/2)/(1/2) = 2·u^(1/2) = 2·√(5 + x) + c.</p>
+        <p><b>C)</b> ∫x dx/⁴√(5 − 2x²) = −(1/3)·(5 − 2x²)^(3/4) + c. &nbsp; <b>D)</b> ∫(ln x / x) dx = (1/2)·ln²|x| + c (u = ln x; ln²x quiere decir (ln x)²). &nbsp; <b>E)</b> ∫sen²x·cos x dx = sen³x/3 + c (u = sen x).</p>
+        <p><b>F)</b> ∫tg x dx: se hace en el tema 10 (da −ln|cos x| + c, con u = cos x). &nbsp; <b>G)</b> ∫sen⁵x·cos x dx = sen⁶x/6 + c (u = sen x). &nbsp; <b>H)</b> ∫sen 2x/(1 + sen²x) dx = ln(1 + sen²x) + c (u = 1 + sen²x; también en el tema 10).</p>
+        <p><b>I)</b> ∫sen x·cos x dx: la cátedra propone t = sen x y después t = cos x. Con t = sen x da sen²x/2 + c; con t = cos x da −cos²x/2 + c. Las dos están bien: difieren en una constante (sen²x/2 = −cos²x/2 + 1/2).</p>
+        <p><b>J)</b> ∫(x² + 2/3)/√(x³ + 2x) dx = (2/3)·√(x³ + 2x) + c. Con u = x³ + 2x: du = (3x² + 2) dx = 3·(x² + 2/3) dx, así que el numerador es du/3.</p>
+        <p><b>K)</b> ∫x³/(1 + x²)³ dx = −(2x² + 1)/(4·(1 + x²)²) + c. Con u = 1 + x²: x² = u − 1 y x dx = du/2, entonces x³ dx = (u − 1)·du/2 y queda (1/2)·∫(u − 1)/u³ du.</p>
+        <p class="tip">D (ln x / x) y E (sen²x·cos x) están en los ejercicios de abajo (b28 y b29). Todos los ejercicios nuevos de la cátedra están en «Actividades de la cátedra».</p>
       </section>`,
     errores: "<b>Errores típicos:</b> no dividir por a en (ax + b) (por ejemplo, (3x + 1)⁶/6 en vez de /18); dejar x mezclada con u; olvidarse de volver a x al final; equivocarse de u (elegir toda la potencia en vez de lo de adentro del paréntesis); olvidarse del +C; no verificar derivando.",
     videosConcepto: [
@@ -1868,6 +2134,17 @@ const CONTENIDO = {
         { id: "b25", q: "Con F(x) = (3x + 1)⁶/18, calculá <b>F′(1)</b>.", tipo: "num", v: 1024, pista: "F′(x) = (3x + 1)⁵. Con x = 1: 4⁵.", sol: ["F′(x) = 6·(3x + 1)⁵·3/18 = (3x + 1)⁵", "F′(1) = 4⁵ = <b>1024</b>"] },
         { id: "b26", q: "Alguien resolvió ∫(3x + 1)⁵ dx = (3x + 1)⁶/6 + C. Al verificar, ¿qué pasa?", tipo: "mc", ops: ["Da (3x + 1)⁶: faltó el +C", "Da 3(3x + 1)⁵ y no (3x + 1)⁵: faltó dividir por 3", "Da (3x + 1)⁵: está bien", "Da 6(3x + 1)⁵: faltó dividir por 6"], ok: 1, pista: "Derivá (3x + 1)⁶/6 con la cadena: 6·(3x + 1)⁵·3/6.", sol: ["Da 3(3x + 1)⁵", "Hay que dividir por 3 más: <b>(3x + 1)⁶/18 + C</b>"] },
         { id: "b27", q: "¿En cuál de estas integrales conviene sustituir u = x² + 1?", tipo: "mc", ops: ["∫(x² + 1)³ dx (sin el x de afuera)", "∫(x + 1)³ dx", "∫2x(x² + 1)³ dx", "∫(x² + 1) dx"], ok: 2, pista: "Buscá la que tiene la derivada de u (2x) multiplicando.", sol: ["u′ = 2x aparece como factor en la tercera", "En las otras no está esa x: hay que desarrollar o usar otra u"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Del ejemplo y los ejercicios de la clase de sustitución (1a, 1b, B, C, G, I, J, K). Elegí la primitiva correcta; en K escribí, por ejemplo, -(2x^2+1)/(4(1+x^2)^2)", items: [
+        { id: "ap1", q: "Ejemplo de la cátedra: la integral de <b>x³·sen(x⁴)</b> es… (u = x⁴)", tipo: "mc", ops: ["(1/4)·cos(x⁴) + C","−(1/4)·cos(x⁴) + C","−cos(x⁴) + C","−4·cos(x⁴) + C"], ok: 1, pista: "u = x⁴ → du = 4x³ dx → dx = du/(4x³). Las x³ se simplifican y sale (1/4)·∫sen u du.", sol: ["(1/4)·∫sen(u) du","(1/4)·(−cos u)","Volvés a x: <b>−(1/4)·cos(x⁴) + C</b>"] },
+        { id: "ap2", q: "Actividad 1a de la cátedra: la integral de <b>x⁴·sen(x⁵)</b> es…", tipo: "mc", ops: ["cos(x⁵)/5 + C","−5·cos(x⁵) + C","−cos(x⁵)/5 + C","−x⁵·cos(x⁵)/5 + C"], ok: 2, pista: "u = x⁵, du = 5x⁴ dx, dx = du/(5x⁴). Se simplifica x⁴ y queda (1/5)·∫sen u du.", sol: ["(1/5)·∫sen(u) du = (1/5)·(−cos u)","<b>−(1/5)·cos(x⁵) + C</b>"] },
+        { id: "ap3", q: "Actividad 1b de la cátedra: la integral de <b>x³·cos(x⁴)</b> es…", tipo: "mc", ops: ["4·sen(x⁴) + C","−sen(x⁴)/4 + C","sen(x⁴) + C","sen(x⁴)/4 + C"], ok: 3, pista: "u = x⁴, du = 4x³ dx: queda (1/4)·∫cos u du.", sol: ["(1/4)·∫cos(u) du = (1/4)·sen u","<b>(1/4)·sen(x⁴) + C</b>"] },
+        { id: "ap4", q: "Actividad B de la cátedra: la integral de <b>1/√(5 + x)</b> es… (u = 5 + x, du = dx)", tipo: "mc", ops: ["√(5 + x) + C","2·√(5 + x) + C","1/(2·√(5 + x)) + C","−2·√(5 + x) + C"], ok: 1, pista: "Reescribí 1/√(5 + x) = (5 + x)^(−1/2). Con u = 5 + x queda ∫u^(−1/2) du.", sol: ["∫u^(−1/2) du = u^(1/2)/(1/2) = 2·u^(1/2)","<b>2·√(5 + x) + C</b>"] },
+        { id: "ap5", q: "Actividad C de la cátedra: la integral de <b>x / ⁴√(5 − 2x²)</b> es…", tipo: "mc", ops: ["(1/3)·(5 − 2x²)^(3/4) + C","−(4/3)·(5 − 2x²)^(3/4) + C","−(1/3)·(5 − 2x²)^(3/4) + C","−(1/3)·(5 − 2x²)^(5/4) + C"], ok: 2, pista: "u = 5 − 2x² → du = −4x dx → x dx = −du/4. Reescribí 1/⁴√u = u^(−1/4).", sol: ["−(1/4)·∫u^(−1/4) du","= −(1/4)·u^(3/4)/(3/4) = −(1/3)·u^(3/4)","<b>−(1/3)·(5 − 2x²)^(3/4) + C</b>"] },
+        { id: "ap6", q: "Actividad G de la cátedra: la integral de <b>sen⁵x·cos x</b> es… (u = sen x)", tipo: "mc", ops: ["sen⁶x + C","cos⁶x/6 + C","sen⁶x/6 + C","sen⁶x/5 + C"], ok: 2, pista: "u = sen x → du = cos x dx. Queda ∫u⁵ du.", sol: ["∫u⁵ du = u⁶/6","<b>sen⁶x/6 + C</b>"] },
+        { id: "ap7", q: "Actividad I de la cátedra: la integral de <b>sen x·cos x</b> es… (la cátedra propone t = sen x y luego t = cos x)", tipo: "mc", ops: ["cos²x/2 + C","sen²x + C","−sen²x/2 + C","sen²x/2 + C"], ok: 3, pista: "Con t = sen x: dt = cos x dx y queda ∫t dt.", sol: ["t = sen x → ∫t dt = t²/2 = sen²x/2","Con t = cos x sale −cos²x/2: es lo mismo salvo una constante (sen²x/2 = −cos²x/2 + 1/2)","<b>sen²x/2 + C</b>"] },
+        { id: "ap8", q: "Actividad J de la cátedra: la integral de <b>(x² + 2/3)/√(x³ + 2x)</b> es…", tipo: "mc", ops: ["(2/3)·(x³ + 2x)^(3/2) + C","(2/3)·√(x³ + 2x) + C","3·√(x³ + 2x) + C","(1/3)·√(x³ + 2x) + C"], ok: 1, pista: "u = x³ + 2x → du = (3x² + 2) dx = 3·(x² + 2/3) dx. El numerador es du/3.", sol: ["(x² + 2/3) dx = du/3","(1/3)·∫u^(−1/2) du = (1/3)·2·u^(1/2)","<b>(2/3)·√(x³ + 2x) + C</b>"] },
+        { id: "ap9", q: "Actividad K de la cátedra: integrá <b>∫x³/(1 + x²)³ dx</b>. Escribilo como -(2x^2+1)/(4(1+x^2)^2).", tipo: "expr", f: x => -(2 * x * x + 1) / (4 * (1 + x * x) ** 2), salvoConstante: true, pista: "u = 1 + x². Despejá x² = u − 1 y x dx = du/2. Queda (1/2)·∫(u − 1)/u³ du = (1/2)·∫(u⁻² − u⁻³) du.", sol: ["x³ dx = x²·x dx = (u − 1)·du/2","(1/2)·∫(u⁻² − u⁻³) du = (1/2)·(−1/u + 1/(2u²))","= (−2u + 1)/(4u²)","Con u = 1 + x²: <b>−(2x² + 1)/(4·(1 + x²)²) + C</b>"] },
       ] },
     ],
     puedo: [
@@ -1925,9 +2202,15 @@ const CONTENIDO = {
         <p class="tip">Solo se puede ajustar con un NÚMERO. Si lo que sobra o falta es una x, no es un logaritmo.</p>
       </section>
       <section><h3>Cuándo NO es un logaritmo</h3>
-        <p><b>1) El numerador no es la derivada.</b> ∫1/(x² + 1) dx: u′ = 2x y arriba hay un 1, no un número por 2x. No se arregla con un número. (Esta da otra función, el arco tangente, que sale de otra fila de la tabla de integrales: fijate si la tabla de tu cátedra la trae.)</p>
+        <p><b>1) El numerador no es la derivada.</b> ∫1/(x² + 1) dx: u′ = 2x y arriba hay un 1, no un número por 2x. No se arregla con un número. (Esta da otra función, el arco tangente, que sale de otra fila de la tabla de integrales: es la fila 18 de la tabla de integrales de tu cátedra: ∫1/(a² + x²) dx = (1/a)·arctg(x/a) + c; mirá el final de este tema.)</p>
         <p><b>2) El denominador está elevado a una potencia.</b> ∫2x/(x² + 1)² dx: ahora es u⁻² · u′, y sale por el tema 9: ∫u⁻² du = −1/u. Resultado: <b>−1/(x² + 1) + C</b>. El método u′/u da ln cuando abajo hay u elevada a 1 y arriba u′ (salvo un número).</p>
         <p class="tip">Atajo: mirá el exponente del denominador. Si es 1, pensá en logaritmo. Si es 2 o más, probá la sustitución con potencias del tema 9.</p>
+      </section>
+      <section><h3>Los ejercicios de la cátedra con logaritmo</h3>
+        <p><b>A) ∫(2x + 1)/(x² + x) dx.</b> Sustitución: u = x² + x, du = (2x + 1) dx, o sea dx = du/(2x + 1). Queda ∫(2x + 1)/u · du/(2x + 1) = ∫(1/u) du = ln|u| + c = <b>ln|x² + x| + c</b>. Al costado del ejemplo, la cátedra anota «y = ln x ⟹ y′ = 1/x»: es la derivada que usamos al revés para integrar 1/u.</p>
+        <p><b>La cadena de ∫tg x dx</b> (es el ejercicio F de la cátedra): tg x = sen x / cos x. Sustitución u = cos x, du = −sen x dx, dx = −du/sen x. ∫(sen x/cos x) dx = ∫(sen x/u)·(−du/sen x) = ∫(−1/u) du = −ln|u| + c = <b>−ln|cos x| + c</b>.</p>
+        <p><b>H) ∫sen 2x/(1 + sen²x) dx.</b> u = 1 + sen²x, u′ = 2·sen x·cos x = sen 2x: el numerador es la derivada del denominador. Resultado: <b>ln(1 + sen²x) + c</b>.</p>
+        <p><b>La fila 18 de la tabla (arco tangente).</b> Antes dijimos que ∫1/(x² + 1) dx no es un logaritmo. La tabla de integrales de tu cátedra trae justo la fila para ese caso: <span class="formula">∫ 1/(a² + x²) dx = (1/a)·arctg(x/a) + c</span>. Con a = 1: ∫1/(1 + x²) dx = arctg x + c.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> aplicar logaritmo cuando abajo hay una potencia (2x/(x² + 1)² no da ln); olvidarse del factor (∫1/(3x + 2) dx es (1/3)·ln|3x + 2| y no ln|3x + 2|); ajustar con una x en lugar de un número; olvidarse del valor absoluto cuando el denominador puede ser negativo; olvidar el +C.",
     videosConcepto: [
@@ -1980,6 +2263,13 @@ const CONTENIDO = {
         { id: "k26", q: "Integrá <b>∫2x/(x² + 1)² dx</b>.", tipo: "expr", f: x => -1 / (x * x + 1), salvoConstante: true, pista: "u = x² + 1, du = 2x dx. ∫u⁻² du = −u⁻¹.", sol: ["∫u⁻² du = −1/u", "<b>−1/(x² + 1) + C</b>"] },
         { id: "k27", q: "Integrá <b>∫(2x − 1)/(x² − x + 2)² dx</b>.", tipo: "expr", f: x => -1 / (x * x - x + 2), salvoConstante: true, pista: "u = x² − x + 2, du = (2x − 1) dx. ∫u⁻² du.", sol: ["∫u⁻² du = −1/u", "<b>−1/(x² − x + 2) + C</b>"] },
         { id: "k28", q: "Integrá <b>∫x/(x² + 1)³ dx</b>.", tipo: "expr", f: x => -1 / (4 * (x * x + 1) ** 2), salvoConstante: true, pista: "u = x² + 1, x dx = du/2. (1/2)·∫u⁻³ du = (1/2)·u⁻²/(−2).", sol: ["(1/2)·(−1/(2u²))", "<b>−1/(4(x² + 1)²) + C</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Ejercicios A, F (la cadena de ∫tg x dx) y H de la clase de sustitución, más la fila 18 de la tabla de integrales", items: [
+        { id: "ap1", q: "Actividad A de la cátedra: la integral de <b>(2x + 1)/(x² + x)</b> es… (u = x² + x)", tipo: "mc", ops: ["(2x + 1)·ln|x² + x| + C","ln|x² + x| + C","1/(x² + x) + C","2·ln|2x + 1| + C"], ok: 1, pista: "u = x² + x → du = (2x + 1) dx → dx = du/(2x + 1). El (2x + 1) del numerador se simplifica.", sol: ["∫(2x + 1)/u · du/(2x + 1) = ∫(1/u) du","= ln|u| + c","<b>ln|x² + x| + c</b>"] },
+        { id: "ap2", q: "Cadena de la cátedra: <b>∫tg x dx</b> = ∫(sen x / cos x) dx, con u = cos x. El resultado es…", tipo: "mc", ops: ["ln|cos x| + C","sec²x + C","−ln|sen x| + C","−ln|cos x| + C"], ok: 3, pista: "u = cos x → du = −sen x dx → dx = −du/sen x. La sen x se simplifica y queda ∫(−1/u) du.", sol: ["∫(sen x/u)·(−du/sen x) = ∫(−1/u) du","= −ln|u| + c","<b>−ln|cos x| + c</b>"] },
+        { id: "ap3", q: "En la misma cadena de ∫tg x dx, con u = cos x, ¿cuánto vale <b>du</b>?", tipo: "mc", ops: ["du = sen x dx","du = cos x dx","du = −sen x dx","du = −cos x dx"], ok: 2, pista: "Derivá u = cos x: la derivada del coseno es −sen x.", sol: ["u′ = (cos x)′ = −sen x","<b>du = −sen x dx</b>, o sea dx = −du/sen x"] },
+        { id: "ap4", q: "Actividad H de la cátedra: la integral de <b>sen 2x / (1 + sen²x)</b> es… (u = 1 + sen²x)", tipo: "mc", ops: ["ln|sen 2x| + C","(1/2)·ln(1 + sen²x) + C","1/(1 + sen²x) + C","ln(1 + sen²x) + C"], ok: 3, pista: "u′ = 2·sen x·cos x = sen 2x: el numerador es justo la derivada del denominador.", sol: ["u = 1 + sen²x → u′ = 2·sen x·cos x = sen 2x","Arriba está u′: da ln|u|","<b>ln(1 + sen²x) + c</b> (sin valor absoluto: 1 + sen²x es siempre positivo)"] },
+        { id: "ap5", q: "Fila 18 de la tabla de integrales de la cátedra: la integral de <b>1/(4 + x²)</b> es… (a² = 4, o sea a = 2)", tipo: "mc", ops: ["(1/4)·arctg(x/2) + C","arctg(x/2) + C","ln(4 + x²) + C","(1/2)·arctg(x/2) + C"], ok: 3, pista: "∫1/(a² + x²) dx = (1/a)·arctg(x/a) + c. Acá a = 2.", sol: ["a² = 4 → a = 2","(1/2)·arctg(x/2)","<b>(1/2)·arctg(x/2) + C</b>. No es un logaritmo: arriba no está la derivada de 4 + x² (que es 2x)."] },
       ] },
     ],
     puedo: [
@@ -2065,6 +2355,16 @@ const CONTENIDO = {
         <p>Primitiva de x·eˣ: F(x) = eˣ(x − 1).</p>
         <p>Área de x·eˣ entre 0 y 1: F(1) − F(0) = e·0 − e⁰·(−1) = 0 + 1 = <b>1</b>.</p>
         <p>Para −x·eˣ la primitiva es el opuesto: G(x) = −eˣ(x − 1). Entre −3 y 0: G(0) − G(−3) = 1 − 4e⁻³ ≈ <b>0,80</b>. Es positivo porque entre −3 y 0 la curva −x·eˣ está por encima del eje.</p>
+      </section>
+      <section><h3>Los 14 ejercicios de la cátedra, con sus respuestas</h3>
+        <p>La cátedra pide resolver estos ejercicios y trae la respuesta de cada uno (derivá para comprobar). Los primeros ya los hiciste arriba:</p>
+        <p><b>a)</b> ∫x·sen x dx = sen x − x·cos x + c &nbsp; <b>b)</b> ∫x·eˣ dx = eˣ·(x − 1) + c &nbsp; <b>c)</b> ∫ln x dx = x·(ln x − 1) + c &nbsp; <b>e)</b> ∫x·ln x dx = (1/2)·x²·(ln x − 1/2) + c &nbsp; <b>k)</b> ∫x²·eˣ dx = eˣ·(x² − 2x + 2) + c.</p>
+        <p>Los que faltaban:</p>
+        <p><b>d) y l)</b> ∫2ˣ·x² dx = (2ˣ/ln 2)·(x² − 2x/ln 2 + 2/ln²2) + c (en el apunte aparecen repetidos: son el mismo; ln²2 significa (ln 2)²). Se resuelve con partes dos veces, igual que x²·eˣ, solo que al integrar 2ˣ aparece el /ln 2.</p>
+        <p><b>f)</b> ∫eˣ·sen x dx = (1/2)·eˣ·(sen x − cos x) + c &nbsp; <b>g)</b> ∫eˣ·cos x dx = (1/2)·eˣ·(sen x + cos x) + c. Truco: se aplica partes dos veces y la integral original vuelve a aparecer; se pasa al otro lado y se divide por 2.</p>
+        <p><b>h)</b> ∫x³·ln x dx = (1/4)·x⁴·(ln x − 1/4) + c &nbsp; <b>i)</b> ∫x·cos(5x) dx = (1/5)·x·sen(5x) + (1/25)·cos(5x) + c &nbsp; <b>j)</b> ∫sen(ln x) dx = (1/2)·x·[sen(ln x) − cos(ln x)] + c (dos veces partes y se despeja, como f).</p>
+        <p><b>m)</b> ∫arcsen x dx = x·arcsen x + √(1 − x²) + c &nbsp; <b>n)</b> ∫arccos x dx = x·arccos x − √(1 − x²) + c. Se hacen como ln x: u = la función inversa, dv = dx, v = x. Queda ∫x/√(1 − x²) dx, que sale por sustitución con u = 1 − x².</p>
+        <p class="tip">La cátedra agrega un ejemplo resuelto de ∫x²·eˣ dx con dos llaves de u y dv; es el mismo del Ejemplo 6 de arriba. Con x³ en lugar de x², serían tres veces partes.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> elegir u al revés (por ejemplo u = eˣ y dv = x dx, que complica todo); olvidarse del signo menos de la fórmula; no integrar bien dv para obtener v; en ln x, no poner dv = dx; olvidar el + C; al restar ∫v·du, no distribuir el signo menos cuando la integral tiene varios términos. Siempre verificá derivando el resultado.",
     videosConcepto: [
@@ -2111,6 +2411,18 @@ const CONTENIDO = {
         { id: "p21", q: "Ej. 5: el área bajo <b>x·eˣ</b> entre 0 y 1 (F(x) = eˣ(x − 1)).", tipo: "num", v: 1, pista: "F(1) − F(0): F(1) = e·0 = 0 y F(0) = 1·(−1) = −1.", sol: ["F(1) = 0", "F(0) = −1", "0 − (−1) = <b>1</b>"] },
         { id: "p22", q: "Ej. 5: el área bajo <b>−x·eˣ</b> entre −3 y 0 (con dos decimales). Primitiva: G(x) = −eˣ(x − 1).", tipo: "num", v: 1 - 4 * Math.exp(-3), tol: 0.006, pista: "G(0) − G(−3). G(0) = 1 y G(−3) = −e⁻³·(−4) = 4e⁻³.", sol: ["G(0) = −1·(−1) = 1", "G(−3) = −e⁻³·(−4) = 4e⁻³ ≈ 0,199", "1 − 4e⁻³ ≈ <b>0,80</b>"] },
         { id: "p23", q: "El área bajo <b>x·cos x</b> entre 0 y π/2 (F(x) = x·sen x + cos x). Escribilo con π.", tipo: "num", v: Math.PI / 2 - 1, conPi: true, pista: "F(π/2) = (π/2)·1 + 0 y F(0) = 0 + 1.", sol: ["F(π/2) = π/2", "F(0) = 1", "<b>π/2 − 1</b> ≈ 0,57"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Los ejercicios de la clase de integración por partes que todavía no habías hecho (d, f, g, h, i, j, m, n). Elegí la primitiva correcta", items: [
+        { id: "ap1", q: "Actividad d de la cátedra: la integral de <b>2ˣ·x²</b> es… (ln²2 quiere decir (ln 2)²)", tipo: "mc", ops: ["2ˣ·(x² − 2x + 2) + C","(2ˣ/ln 2)·(x² − 2x + 2) + C","(2ˣ/ln 2)·(x² + 2x/ln 2 + 2/ln²2) + C","(2ˣ/ln 2)·(x² − 2x/ln 2 + 2/ln²2) + C"], ok: 3, pista: "u = x², dv = 2ˣ dx → du = 2x dx, v = 2ˣ/ln 2. Después, otra vez partes con u = x. Cada vez que integrás 2ˣ aparece un /ln 2.", sol: ["1º vez: x²·2ˣ/ln 2 − (2/ln 2)·∫x·2ˣ dx","2º vez: ∫x·2ˣ dx = x·2ˣ/ln 2 − 2ˣ/ln²2","Juntando y sacando factor común 2ˣ/ln 2:","<b>(2ˣ/ln 2)·(x² − 2x/ln 2 + 2/ln²2) + c</b>"] },
+        { id: "ap2", q: "Actividad f de la cátedra: la integral de <b>eˣ·sen x</b> es…", tipo: "mc", ops: ["(1/2)·eˣ·(sen x + cos x) + C","eˣ·(sen x − cos x) + C","(1/2)·eˣ·(sen x − cos x) + C","eˣ·sen x + C"], ok: 2, pista: "Partes dos veces: vuelve a aparecer la misma integral I = ∫eˣ·sen x dx y la despejás como en una ecuación.", sol: ["u = sen x, dv = eˣ dx: I = eˣ·sen x − ∫eˣ·cos x dx","otra vez partes: ∫eˣ·cos x dx = eˣ·cos x + I","I = eˣ·sen x − eˣ·cos x − I","2I = eˣ·(sen x − cos x)","<b>I = (1/2)·eˣ·(sen x − cos x) + c</b>"] },
+        { id: "ap3", q: "Actividad g de la cátedra: la integral de <b>eˣ·cos x</b> es…", tipo: "mc", ops: ["(1/2)·eˣ·(sen x − cos x) + C","(1/2)·eˣ·(sen x + cos x) + C","eˣ·cos x + C","−(1/2)·eˣ·(sen x + cos x) + C"], ok: 1, pista: "Igual que eˣ·sen x: dos veces partes y despejás I.", sol: ["I = eˣ·cos x + ∫eˣ·sen x dx = eˣ·cos x + eˣ·sen x − I","2I = eˣ·(sen x + cos x)","<b>I = (1/2)·eˣ·(sen x + cos x) + c</b>"] },
+        { id: "ap4", q: "Actividad h de la cátedra: la integral de <b>x³·ln x</b> es…", tipo: "mc", ops: ["(1/4)·x⁴·(ln x − 1) + C","(1/4)·x⁴·(ln x + 1/4) + C","(1/4)·x⁴·(ln x − 1/4) + C","x⁴·ln x/4 + C"], ok: 2, pista: "u = ln x (la L va primero), dv = x³ dx → du = (1/x) dx, v = x⁴/4.", sol: ["x³·ln x → (x⁴/4)·ln x − ∫(x⁴/4)·(1/x) dx","= (x⁴/4)·ln x − ∫x³/4 dx = (x⁴/4)·ln x − x⁴/16","<b>(1/4)·x⁴·(ln x − 1/4) + c</b>"] },
+        { id: "ap5", q: "Actividad i de la cátedra: la integral de <b>x·cos(5x)</b> es…", tipo: "mc", ops: ["(1/5)·x·sen(5x) − (1/25)·cos(5x) + C","(1/5)·x·sen(5x) + (1/25)·cos(5x) + C","x·sen(5x) + cos(5x)/5 + C","5·x·sen(5x) + 25·cos(5x) + C"], ok: 1, pista: "u = x, dv = cos(5x) dx → du = dx, v = sen(5x)/5 (el /5 aparece al integrar).", sol: ["x·sen(5x)/5 − ∫sen(5x)/5 dx","∫sen(5x)/5 dx = −cos(5x)/25","<b>(1/5)·x·sen(5x) + (1/25)·cos(5x) + c</b>"] },
+        { id: "ap6", q: "Actividad j de la cátedra: la integral de <b>sen(ln x)</b> es…", tipo: "mc", ops: ["−cos(ln x)/x + C","(1/2)·x·[sen(ln x) + cos(ln x)] + C","x·sen(ln x) + C","(1/2)·x·[sen(ln x) − cos(ln x)] + C"], ok: 3, pista: "u = sen(ln x), dv = dx. Hay que aplicar partes dos veces y vuelve a aparecer la integral original (como con eˣ·sen x).", sol: ["I = x·sen(ln x) − ∫cos(ln x) dx","∫cos(ln x) dx = x·cos(ln x) + I","I = x·sen(ln x) − x·cos(ln x) − I","<b>I = (1/2)·x·[sen(ln x) − cos(ln x)] + c</b>"] },
+        { id: "ap7", q: "Actividad m de la cátedra: la integral de <b>arcsen x</b> es… (pensala como 1·arcsen x)", tipo: "mc", ops: ["x·arcsen x − √(1 − x²) + C","1/√(1 − x²) + C","x·arcsen x + √(1 − x²) + C","arcsen x + x + C"], ok: 2, pista: "u = arcsen x (inversa trigonométrica: la I de ILATE va primero), dv = dx → du = dx/√(1 − x²), v = x.", sol: ["x·arcsen x − ∫x/√(1 − x²) dx","∫x/√(1 − x²) dx = −√(1 − x²) (sustitución u = 1 − x²)","<b>x·arcsen x + √(1 − x²) + c</b>"] },
+        { id: "ap8", q: "Actividad n de la cátedra: la integral de <b>arccos x</b> es…", tipo: "mc", ops: ["x·arccos x + √(1 − x²) + C","−1/√(1 − x²) + C","arccos x − x + C","x·arccos x − √(1 − x²) + C"], ok: 3, pista: "u = arccos x, dv = dx → du = −dx/√(1 − x²), v = x.", sol: ["x·arccos x − ∫x·(−1/√(1 − x²)) dx = x·arccos x + ∫x/√(1 − x²) dx","∫x/√(1 − x²) dx = −√(1 − x²)","<b>x·arccos x − √(1 − x²) + c</b>"] },
+        { id: "ap9", q: "En ∫eˣ·sen x dx, después de aplicar partes dos veces, ¿qué pasa?", tipo: "mc", ops: ["Todo se anula y da 0","Queda ∫eˣ·cos x dx, que ya no se puede resolver","Vuelve a aparecer ∫eˣ·sen x dx y se despeja como una ecuación","Hay que cambiar a sustitución"], ok: 2, pista: "Mirá la resolución de la cátedra para eˣ·sen x: la integral original reaparece del otro lado del igual.", sol: ["I = eˣ·sen x − eˣ·cos x − I","Pasás I sumando: 2I = eˣ·(sen x − cos x)","Por eso el resultado lleva un 1/2"] },
+        { id: "ap10", q: "En ∫arcsen x dx, ¿quién es u y quién es dv?", tipo: "mc", ops: ["u = x, dv = arcsen x dx","dv = arcsen x dx y u = 1","u = arcsen x, dv = dx","u = 1/√(1 − x²), dv = x dx"], ok: 2, pista: "No hay un segundo factor visible: se escribe como 1·arcsen x. Con ILATE, la inversa trigonométrica es la I y va primero.", sol: ["u = arcsen x (inversa trigonométrica)","dv = dx → v = x","du = dx/√(1 − x²)"] },
       ] },
     ],
     puedo: [
@@ -2281,6 +2593,17 @@ const CONTENIDO = {
         <p><b>2) Reemplazá con paréntesis.</b> Cuando x vale −3, escribí F(−3) = −(−3)³/3 con cada −3 entre paréntesis, no pegado.</p>
         <p><b>3) Restar un negativo suma.</b> F(b) − F(a) con F(a) = −171/4 queda 45/4 − (−171/4) = 45/4 + 171/4.</p>
         <p class="tip">Otra regla útil: si en un tramo f es positiva la integral tiene que dar positiva. Si te da negativa, buscá el error de signo.</p>
+      </section>
+      <section><h3>El ejemplo y las actividades de la cátedra (clase de integral definida)</h3>
+        <p>La cátedra define la integral definida así: dada f(x) y un intervalo [a, b], es el área limitada entre la gráfica de f(x), el eje de abscisas y las rectas verticales x = a y x = b. Y la regla de Barrow dice que es la diferencia entre los valores de una primitiva F en los extremos: <span class="formula">∫ₐᵇ f(x) dx = F(b) − F(a)</span>.</p>
+        <p><b>Ejemplo de la cátedra:</b> ∫₀³ (x³ − 6x) dx = [ x⁴/4 − 6·x²/2 ] evaluado de 0 a 3 = (3⁴/4 − 6·3²/2) − (0⁴/4 − 6·0²/2) = (81/4 − 54/2) − 0 = <b>−27/4 = −6,75</b>. Da negativo porque en buena parte del intervalo la curva está debajo del eje x (es un área con signo).</p>
+        <p><b>Actividades de la cátedra, con sus resultados:</b></p>
+        <p>A) ∫₋₁⁵ (x + 1) dx = [x²/2 + x] de −1 a 5 = (25/2 + 5) − (1/2 − 1) = 35/2 + 1/2 = <b>18</b>.</p>
+        <p>C) ∫₁⁴ x·(√x − 3) dx = ∫₁⁴ (x^(3/2) − 3x) dx = [x^(5/2)/(5/2) − 3·x²/2] de 1 a 4 = ((2/5)·32 − (3/2)·16) − ((2/5) − (3/2)) = (64/5 − 24) − (−11/10) = −56/5 + 11/10 = <b>−101/10</b>. (Acá 4^(5/2) = √(4⁵) = 32.)</p>
+        <p>D) ∫₀¹ x·eˣ dx = [eˣ·(x − 1)] de 0 a 1 = 0 − (−1) = <b>1</b> (la primitiva sale por partes, tema 11).</p>
+        <p>E) ∫₀^(π/2) sen²(5x) dx = [x/2 − sen(10x)/20] de 0 a π/2 = π/4 − 0 = <b>π/4</b> (viene de la fila 12 de la tabla: ∫sen² x dx = ½x − ¼·sen 2x; con 5x se divide por 5).</p>
+        <p>F) ∫₀⁵ √(25 − x²) dx = [½·( x·√(25 − x²) + 25·arcsen(x/5) )] de 0 a 5 = ½·25·(π/2) = <b>25π/4</b> (fila 8 de la tabla de integrales, con a = 5; es un cuarto de círculo de radio 5).</p>
+        <p class="tip">La actividad B de la cátedra está escrita con los límites de integración «al revés» (el de arriba menor que el de abajo) y por eso no la usamos como ejercicio. Si alguna vez te toca, recordá que cambiar el orden de los límites cambia el signo: ∫ₐᵇ f = −∫ᵇₐ f.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> escribir +C dentro de Barrow; evaluar solo F(b) y olvidarse de F(a) (¡lo que pasó en el último final!); restar al revés, F(a) − F(b); no poner paréntesis al reemplazar un valor negativo; calcular −3⁴ cuando era (−3)⁴; restar un negativo sin cambiarlo a suma; dividir mal las fracciones de la primitiva (x⁴/4, no x⁴·4).",
     videosConcepto: [
@@ -2328,6 +2651,16 @@ const CONTENIDO = {
         { id: "w23", q: "Con <b>F(x) = x⁴/4 − x³/3 − 4x² + 12x</b>, calculá <b>F(3)</b> (el valor que faltó en el último final). Podés escribir 45/4.", tipo: "num", v: 45 / 4, tol: 0.005, pista: "81/4 − 27/3 − 4·9 + 12·3 = 81/4 − 9 − 36 + 36.", sol: ["81/4 − 9 − 36 + 36 = 81/4 − 9", "= 81/4 − 36/4 = <b>45/4</b>"] },
         { id: "w24", q: "Con la misma F, calculá <b>F(−3)</b>. Podés escribir −171/4.", tipo: "num", v: -171 / 4, tol: 0.005, pista: "(−3)⁴ = 81 y (−3)³ = −27; −x³/3 con x = −3 da +9. 12·(−3) = −36.", sol: ["81/4 − (−27)/3 − 4·9 + 12·(−3)", "= 81/4 + 9 − 36 − 36 = 81/4 − 63", "= <b>−171/4</b>"] },
         { id: "w25", q: "Calculá <b>∫₋₃³ (x³ − x² − 8x + 12) dx</b> (último final).", tipo: "num", v: 54, pista: "F(3) − F(−3) = 45/4 − (−171/4).", sol: ["45/4 + 171/4 = 216/4", "<b>54</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "El ejemplo y las actividades A, C, D, E y F de la clase de integral definida. Podés escribir fracciones (−27/4) o π (pi/4)", items: [
+        { id: "ap1", q: "Ejemplo de la cátedra: calculá <b>∫₀³ (x³ − 6x) dx</b>. Podés escribir −27/4.", tipo: "num", v: -27 / 4, pista: "F(x) = x⁴/4 − 6·x²/2 = x⁴/4 − 3x². Calculá F(3) − F(0).", sol: ["F(x) = x⁴/4 − 3x²","F(3) = 81/4 − 27 = −27/4","F(0) = 0","F(3) − F(0) = <b>−27/4 = −6,75</b>"] },
+        { id: "ap2", q: "Actividad A de la cátedra: calculá <b>∫₋₁⁵ (x + 1) dx</b>.", tipo: "num", v: 18, pista: "F(x) = x²/2 + x. Cuidado al reemplazar −1: va entre paréntesis.", sol: ["F(5) = 25/2 + 5 = 35/2","F(−1) = 1/2 − 1 = −1/2","35/2 − (−1/2) = 36/2 = <b>18</b>"] },
+        { id: "ap3", q: "Actividad C de la cátedra: calculá <b>∫₁⁴ x·(√x − 3) dx</b>. Podés escribir −101/10.", tipo: "num", v: -101 / 10, pista: "Distribuí: x·(x^(1/2) − 3) = x^(3/2) − 3x. Primitiva: x^(5/2)/(5/2) − 3x²/2. Ojo: 4^(5/2) = 32.", sol: ["x·(√x − 3) = x^(3/2) − 3x","F(x) = (2/5)·x^(5/2) − (3/2)·x²","F(4) = (2/5)·32 − (3/2)·16 = 64/5 − 24 = −56/5","F(1) = 2/5 − 3/2 = −11/10","−56/5 − (−11/10) = <b>−101/10</b>"] },
+        { id: "ap4", q: "Actividad D de la cátedra: calculá <b>∫₀¹ x·eˣ dx</b>. (Por partes: F(x) = eˣ·(x − 1).)", tipo: "num", v: 1, pista: "F(1) − F(0) con F(x) = eˣ·(x − 1).", sol: ["F(1) = e·0 = 0","F(0) = e⁰·(−1) = −1","0 − (−1) = <b>1</b>"] },
+        { id: "ap5", q: "Actividad E de la cátedra: calculá <b>∫₀^(π/2) sen²(5x) dx</b>. (Fila 12 de la tabla: ∫sen²u du = u/2 − ¼·sen 2u; acá con 5x se divide por 5.) Escribilo con π.", tipo: "num", v: Math.PI / 4, conPi: true, pista: "F(x) = x/2 − sen(10x)/20. Calculá F(π/2) − F(0): sen(5π) = 0 y sen 0 = 0.", sol: ["F(x) = x/2 − sen(10x)/20","F(π/2) = π/4 − sen(5π)/20 = π/4 − 0","F(0) = 0","<b>π/4</b>"] },
+        { id: "ap6", q: "Actividad F de la cátedra: calculá <b>∫₀⁵ √(25 − x²) dx</b>. Es la fila 8 de la tabla con a = 5. Escribilo con π.", tipo: "num", v: 25 * Math.PI / 4, conPi: true, pista: "Fila 8: ½·( x·√(a² − x²) + a²·arcsen(x/a) ). Con a = 5, en x = 5: √0 = 0 y arcsen(1) = π/2.", sol: ["F(x) = ½·( x·√(25 − x²) + 25·arcsen(x/5) )","F(5) = ½·(0 + 25·π/2) = 25π/4","F(0) = ½·(0 + 25·0) = 0","<b>25π/4</b>","(Es el área de un cuarto de círculo de radio 5.)"] },
+        { id: "ap7", q: "Actividad C de la cátedra: al desarrollar <b>x·(√x − 3)</b> queda…", tipo: "mc", ops: ["x^(1/2) − 3x","x^(3/2) − 3x","x² − 3x","x^(3/2) − 3"], ok: 1, pista: "Multiplicá x·x^(1/2): se suman los exponentes (1 + 1/2 = 3/2). Y x·3 = 3x.", sol: ["x·x^(1/2) = x^(3/2)","x·(−3) = −3x","<b>x^(3/2) − 3x</b>"] },
+        { id: "ap8", q: "En la actividad C, ¿cuánto vale <b>4^(5/2)</b> (es √(4⁵))?", tipo: "num", v: 32, pista: "4^(1/2) = 2, así que 4^(5/2) = 2⁵.", sol: ["4^(5/2) = (√4)⁵ = 2⁵","<b>32</b>"] },
       ] },
     ],
     puedo: [
@@ -2401,6 +2734,11 @@ const CONTENIDO = {
         <p>Ceros: f(x) = (x − 2)²·(x + 3), con raíces x = 2 (doble) y x = −3. ¿Cómo se obtiene? Se prueban los divisores del término independiente 12 (base 0.7, Ruffini): f(2) = 8 − 4 − 16 + 12 = 0, así que x = 2 es raíz. Al dividir por (x − 2) queda x² + x − 6, que se factoriza como (x − 2)(x + 3). El factor (x − 2)² nunca es negativo y (x + 3) es positivo desde −3 en adelante, así que f ≥ 0 en todo [−3, 3]: no se cruza el eje (en x = 2 solo lo toca).</p>
         <p>Entonces el área es la integral directa: F(3) − F(−3) = 45/4 − (−171/4) = <b>54</b> (la cuenta completa está en el tema anterior).</p>
         <p class="tip">Ojo: probar unos pocos valores sueltos NO alcanza para asegurar que f ≥ 0, porque la curva podría cruzar el eje entre dos puntos que probaste. Lo correcto es hallar los ceros (por Ruffini, base 0.7: x = −3 y x = 2) y probar un valor por tramo: en (−3, 2) f(0) = 12 &gt; 0 y en (2, 3) f(3) = 6 &gt; 0. Como no cambia de signo, f ≥ 0 en todo [−3, 3].</p>
+      </section>
+      <section><h3>Con las actividades de la cátedra: integral ≠ área</h3>
+        <p>El ejemplo de la clase de integral definida, ∫₀³ (x³ − 6x) dx = −27/4, es una integral, no un área: x³ − 6x = x·(x² − 6) se anula en x = √6 ≈ 2,45, que está dentro de (0 ; 3). Hay que partir:</p>
+        <p>F(x) = x⁴/4 − 3x². F(0) = 0, F(√6) = 36/4 − 18 = −9, F(3) = −27/4. Tramo [0 ; √6]: ∫ = −9 → área 9. Tramo [√6 ; 3]: ∫ = −27/4 − (−9) = 9/4 → área 9/4. Área total = 9 + 9/4 = <b>45/4</b> (y la integral de un tirón, −9 + 9/4 = −27/4, es otra cosa).</p>
+        <p>En las demás actividades de esa clase, la función no cambia de signo, así que el área coincide con la integral (o con su valor absoluto): A) x + 1 entre −1 y 5 → área 18 (f ≥ 0). &nbsp; C) x·(√x − 3) entre 1 y 4 → la integral da −101/10 y la función está por debajo del eje, así que el área es <b>101/10</b>. &nbsp; D) x·eˣ entre 0 y 1 → 1. &nbsp; E) sen²(5x) entre 0 y π/2 → π/4. &nbsp; F) √(25 − x²) entre 0 y 5 → 25π/4 (cuarto de círculo).</p>
       </section>`,
     errores: "<b>Errores típicos:</b> integrar de a a b sin mirar el signo cuando la curva cruza el eje (la integral resta y da otro número); dar un área negativa (el área siempre es positiva: usá el valor absoluto del tramo); partir el intervalo en un cero que está fuera de [a, b]; olvidarse de evaluar F en los dos extremos de cada tramo; en x·eˣ, mezclar los signos de la primitiva eˣ(x − 1); confundir e⁻³ con −e³.",
     videosConcepto: [
@@ -2445,6 +2783,14 @@ const CONTENIDO = {
         { id: "q20", q: "Área entre <b>y = x³</b> y el eje x, entre x = −1 y x = 1. Podés escribir 1/2.", tipo: "num", v: 0.5, pista: "La integral da 0 porque se cancelan. Calculá cada mitad con valor absoluto: ∫₀¹ x³ dx = 1/4.", sol: ["Tramo [−1, 0]: −1/4 → área 1/4", "Tramo [0, 1]: 1/4", "1/4 + 1/4 = <b>1/2</b>"] },
         { id: "q21", q: "Área entre <b>y = sen x</b> y el eje x, entre 0 y 2π. (La integral da 0, ¿y el área?)", tipo: "num", v: 4, pista: "La primitiva de sen x es −cos x. Con cos 0 = 1, cos π = −1 y cos 2π = 1: de 0 a π la integral vale 2; de π a 2π vale −2.", sol: ["∫₀^π sen x dx = [−cos x] = 1 + 1 = 2", "De π a 2π da −2 → área 2", "2 + 2 = <b>4</b>"] },
         { id: "q22", q: "Para calcular el área bajo una curva que cruza el eje x en c, entre a y b, hago…", tipo: "mc", ops: ["∫ₐᵇ f", "|∫ₐᵇ f|", "∫ₐᶜ f − ∫꜀ᵇ f siempre", "|∫ₐᶜ f| + |∫꜀ᵇ f|"], ok: 3, pista: "Se parte en c y cada tramo va con valor absoluto.", sol: ["Partir en c, valor absoluto de cada tramo y sumar", "<b>|∫ₐᶜ f| + |∫꜀ᵇ f|</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Las actividades de la clase de integral definida vistas como área: ¿cambia de signo? ¿cuánto vale el área?", items: [
+        { id: "ap1", q: "Ejemplo de la cátedra: ∫₀³ (x³ − 6x) dx da −27/4, pero la curva cruza el eje x en x = √6 ≈ 2,45. Hallá el <b>área</b> total entre la curva y el eje, entre 0 y 3. Podés escribir 45/4.", tipo: "num", v: 45 / 4, pista: "Partí en el cero √6: de 0 a √6 la función es negativa y de √6 a 3 es positiva. F(x) = x⁴/4 − 3x².", sol: ["F(√6) = 36/4 − 18 = −9, F(0) = 0, F(3) = −27/4","Tramo [0 ; √6]: ∫ = −9 − 0 = −9 → área 9","Tramo [√6 ; 3]: ∫ = −27/4 − (−9) = 9/4 → área 9/4","9 + 9/4 = <b>45/4</b>"] },
+        { id: "ap2", q: "En el ejemplo anterior, ¿en qué x del intervalo (0 ; 3) se anula <b>x³ − 6x</b>?", tipo: "mc", ops: ["x = 6","x = √6","x = 3","x = 2"], ok: 1, pista: "Sacá factor común: x³ − 6x = x·(x² − 6) = 0.", sol: ["x·(x² − 6) = 0","x = 0 o x² = 6","Dentro de (0 ; 3): <b>x = √6 ≈ 2,45</b>"] },
+        { id: "ap3", q: "Actividad A de la cátedra: hallá el <b>área</b> bajo f(x) = x + 1 entre x = −1 y x = 5. (La recta no baja del eje en ese intervalo.)", tipo: "num", v: 18, pista: "Como f ≥ 0 en todo el intervalo, el área es la integral: F(5) − F(−1) con F(x) = x²/2 + x.", sol: ["f(−1) = 0 y después sube: no es negativa","F(5) − F(−1) = 35/2 − (−1/2)","<b>18</b>"] },
+        { id: "ap4", q: "Actividad C de la cátedra: ∫₁⁴ x·(√x − 3) dx da −101/10. ¿Cuál es el <b>área</b> entre la curva y el eje x en [1 ; 4]?", tipo: "mc", ops: ["−101/10","101/10","−56/5","101/5"], ok: 1, pista: "¿La curva está por encima o por debajo del eje en [1 ; 4]? Si está debajo, el área es el opuesto de la integral.", sol: ["√x ≤ 2 en [1 ; 4], así que √x − 3 es negativo","La función está debajo del eje: la integral da negativa","Área = |−101/10| = <b>101/10</b>"] },
+        { id: "ap5", q: "Actividad E de la cátedra: hallá el <b>área</b> bajo y = sen²(5x) entre 0 y π/2. (sen² nunca es negativo.) Escribilo con π.", tipo: "num", v: Math.PI / 4, conPi: true, pista: "Como sen²(5x) ≥ 0, el área es la integral: ∫₀^(π/2) sen²(5x) dx = F(π/2) − F(0) con F(x) = x/2 − sen(10x)/20.", sol: ["F(π/2) = π/4 − sen(5π)/20 = π/4","F(0) = 0","<b>π/4</b>"] },
+        { id: "ap6", q: "Actividad F de la cátedra: hallá el <b>área</b> entre y = √(25 − x²) y el eje x, entre 0 y 5. Es un cuarto de círculo de radio 5. Escribilo con π.", tipo: "num", v: 25 * Math.PI / 4, conPi: true, pista: "Área de un círculo: π·r². Un cuarto: π·r²/4 con r = 5.", sol: ["π·5²/4","<b>25π/4</b>","(Coincide con la integral por la fila 8 de la tabla.)"] },
       ] },
     ],
     puedo: [
@@ -2764,6 +3110,17 @@ const CONTENIDO = {
         <p><b>f(x) = x³ − 12x.</b> f′ = 3x² − 12 = 3(x² − 4) = 0 → x = −2 y x = 2. Signos: f′(−3) = 15 (+), f′(0) = −12 (−), f′(3) = 15 (+). Máximo en x = −2 con f = −8 + 24 = <b>16</b>; mínimo en x = 2 con f = 8 − 24 = <b>−16</b>.</p>
         <p><b>f(x) = −x² + 4x.</b> f′ = −2x + 4 = 0 → x = 2. f′(0) = 4 (+) y f′(3) = −2 (−). De + a −: máximo en x = 2 con f = −4 + 8 = <b>4</b>.</p>
         <p><b>f(x) = x³.</b> f′ = 3x² = 0 → x = 0. Pero f′(−1) = 3 (+) y f′(1) = 3 (+): no hay cambio de signo, así que en x = 0 <b>no hay ni máximo ni mínimo</b>, aunque sea punto crítico.</p>
+      </section>
+      <section><h3>Los ejemplos y las actividades de la cátedra (clases 7 y 10), resueltos</h3>
+        <p><b>Clase 7, ejemplo 1: f(x) = x² − 2x − 3.</b> 1º paso: f′(x) = 2x − 2. 2º paso: 2x − 2 = 0 → 2x = 2 → x = 2 : 2 → x = 1. 3º paso: el punto crítico es x = 1, con f(1) = 1² − 2·1 − 3 = −4: <b>(1 ; −4)</b>. (Es el vértice de la parábola.)</p>
+        <p><b>Clase 7, actividades</b> (hallar los puntos críticos y graficar): 1) f(x) = x³ − 3x²: f′ = 3x² − 6x = 3x·(x − 2) → puntos críticos <b>(0 ; 0)</b> y <b>(2 ; −4)</b>. &nbsp; 2) f(x) = x² + 2x + 2: f′ = 2x + 2 → <b>(−1 ; 1)</b>. &nbsp; 3) f(x) = −x² + 4x + 5: f′ = −2x + 4 → <b>(2 ; 9)</b>. &nbsp; 4) f(x) = 3x·eˣ: producto, f′ = 3eˣ + 3x·eˣ = 3eˣ·(1 + x) → x = −1 (eˣ nunca es 0), <b>(−1 ; −3/e)</b> con −3/e ≈ −1,10.</p>
+        <p><b>Clase 10, ejemplo: f(x) = x³/3 − x.</b> 1º paso: f′(x) = x² − 1 = 0 → x² = 1 → |x| = 1 → x = −1 o x = 1. 2º paso: se analiza el signo de f′ en los intervalos limitados por −1 y 1. Tabla de signos:</p>
+        <div class="tabla-wrap"><table>
+          <thead><tr><th></th><th>(−∞ ; −1)</th><th>−1</th><th>(−1 ; 1)</th><th>1</th><th>(1 ; +∞)</th></tr></thead>
+          <tbody><tr><td class="m">f′(x)</td><td class="m">f′(−2) = 3 (+)</td><td class="m">0</td><td class="m">f′(0) = −1 (−)</td><td class="m">0</td><td class="m">f′(2) = 3 (+)</td></tr></tbody></table></div>
+        <p>La función crece en (−∞ ; −1) ∪ (1 ; +∞) y decrece en (−1 ; 1). Puntos críticos: f(−1) = (−1)³/3 − (−1) = 2/3 → <b>(−1 ; 2/3)</b> (máximo relativo) y f(1) = 1/3 − 1 = −2/3 → <b>(1 ; −2/3)</b> (mínimo relativo).</p>
+        <p><b>Clase 10, actividades</b> (puntos críticos y crecimiento): 1) x³ − 3x²: crece en (−∞ ; 0) ∪ (2 ; +∞), decrece en (0 ; 2); máximo (0 ; 0), mínimo (2 ; −4). &nbsp; 2) x⁴ − 2x²: f′ = 4x·(x − 1)·(x + 1); decrece en (−∞ ; −1) ∪ (0 ; 1), crece en (−1 ; 0) ∪ (1 ; +∞); mínimos (−1 ; −1) y (1 ; −1), máximo (0 ; 0). &nbsp; 3) x² − 12x + 5: decrece en (−∞ ; 6), crece en (6 ; +∞); mínimo (6 ; −31). &nbsp; 4) x⁴/4 − 4x³: f′ = x²·(x − 12); decrece en (−∞ ; 12), crece en (12 ; +∞); mínimo (12 ; −1728), y en x = 0 hay punto crítico pero no hay extremo. &nbsp; 5) (2 − x)³: f′ = −3·(2 − x)² ≤ 0; decrece en todo ℝ; x = 2 es punto crítico (f = 0) pero no es extremo.</p>
+        <p class="tip">Escritura de la cátedra: «la función f crece en … y decrece en …» y después «puntos críticos: en x = … entonces f(…) = …». Las flechas ↗ y ↘ que dibuja la cátedra son lo mismo que el signo + o − de f′.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> calcular la altura reemplazando en f′ en vez de en f; olvidar el signo de b o de c al usar la resolvente (en 3x² − 2x − 8, b = −2 y c = −8); no dividir por 2a (todo el numerador va sobre 2a); probar el signo en un número que está justo en el punto crítico (hay que probar un número de cada TRAMO); decir que hay máximo o mínimo sin mirar el cambio de signo; confundir el eje: el punto crítico es el valor de x, y la altura es el valor de f.",
     videosConcepto: [
@@ -2817,6 +3174,22 @@ const CONTENIDO = {
         { id: "n29", q: "Con <b>f(x) = |x|</b>, en x = 0 la derivada no existe (a la izquierda la pendiente es −1 y a la derecha es +1). Según la definición de la cátedra, x = 0 es…", tipo: "mc", ops: ["no es punto crítico, porque f′(0) no existe", "un punto crítico: f′ no existe y x = 0 está en el dominio", "un punto de inflexión", "un máximo absoluto"], ok: 1, pista: "Punto crítico: f′(x) = 0 o bien f′ no existe.", sol: ["f′(0) no existe y f(0) = 0 está definida", "<b>Es un punto crítico</b> (y de hecho es un mínimo)"] },
         { id: "n30", q: "Con <b>f(x) = x³ − 3x</b> (f′(x) = 3x² − 3 = 3(x − 1)(x + 1), puntos críticos x = −1 y x = 1), ¿en qué intervalo <b>decrece</b>?", tipo: "mc", ops: ["(−∞, −1) y (1, +∞)", "(−1, 1)", "(−∞, 1)", "(1, +∞)"], ok: 1, pista: "Probá un número en cada intervalo: f′(−2) = 9, f′(0) = −3, f′(2) = 9.", sol: ["f′(−2) = 9 (+), f′(0) = −3 (−), f′(2) = 9 (+)", "La función f crece en (−∞, −1) y en (1, +∞)", "<b>La función f decrece en (−1, 1)</b>"] },
         { id: "n31", q: "Con esa misma f, en x = −1 hay un máximo relativo. ¿Cuánto vale <b>f(−1)</b>?", tipo: "num", v: 2, pista: "(−1)³ − 3·(−1) = −1 + 3.", sol: ["f(−1) = −1 + 3", "= <b>2</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Ejemplos y actividades de las clases 7 (puntos críticos) y 10 (crecimiento y decrecimiento)", items: [
+        { id: "ap1", q: "Clase 7, ejemplo 1: <b>f(x) = x² − 2x − 3</b>. Su derivada es 2x − 2 y el punto crítico es x = 1. ¿Cuánto vale la altura <b>f(1)</b>?", tipo: "num", v: -4, pista: "Reemplazá x = 1 en f (no en f′).", sol: ["f(1) = 1² − 2·1 − 3","= 1 − 2 − 3","<b>−4</b>: el punto crítico es (1 ; −4)"] },
+        { id: "ap2", q: "Clase 7, actividad 1: <b>f(x) = x³ − 3x²</b>. Tiene dos puntos críticos: x = 0 y otro más. ¿Cuánto vale el otro?", tipo: "num", v: 2, pista: "f′(x) = 3x² − 6x = 3x·(x − 2) = 0.", sol: ["f′(x) = 3x² − 6x = 3x·(x − 2)","x = 0 o x − 2 = 0","El otro es <b>x = 2</b>"] },
+        { id: "ap3", q: "Con f(x) = x³ − 3x² (clase 7, actividad 1), ¿cuánto vale la altura del punto crítico x = 2, o sea <b>f(2)</b>?", tipo: "num", v: -4, pista: "Reemplazá en f: 2³ − 3·2².", sol: ["f(2) = 8 − 3·4 = 8 − 12","<b>−4</b>: el punto es (2 ; −4). Y el otro es (0 ; 0)."] },
+        { id: "ap4", q: "Clase 7, actividad 2: <b>f(x) = x² + 2x + 2</b>. ¿En qué x tiene su punto crítico?", tipo: "num", v: -1, pista: "f′(x) = 2x + 2 = 0.", sol: ["f′(x) = 2x + 2","2x + 2 = 0 → 2x = −2","<b>x = −1</b>"] },
+        { id: "ap5", q: "Con f(x) = x² + 2x + 2, ¿cuánto vale la altura del punto crítico, <b>f(−1)</b>?", tipo: "num", v: 1, pista: "Reemplazá x = −1 en f: (−1)² + 2·(−1) + 2.", sol: ["f(−1) = 1 − 2 + 2","<b>1</b>: el punto crítico es (−1 ; 1) (un mínimo: es una parábola con las ramas hacia arriba)"] },
+        { id: "ap6", q: "Clase 7, actividad 3: <b>f(x) = −x² + 4x + 5</b>. Su punto crítico es x = 2. ¿Cuánto vale la altura <b>f(2)</b>?", tipo: "num", v: 9, pista: "Reemplazá x = 2 en f.", sol: ["f′(x) = −2x + 4 = 0 → x = 2","f(2) = −4 + 8 + 5","<b>9</b>: el punto crítico es (2 ; 9) (un máximo)"] },
+        { id: "ap7", q: "Clase 7, actividad 4: la derivada de <b>f(x) = 3x·eˣ</b> es… (es un producto)", tipo: "mc", ops: ["3eˣ","3x·eˣ","3eˣ·(1 + x)","3eˣ − 3x"], ok: 2, pista: "Producto u·v con u = 3x y v = eˣ: u′·v + u·v′ = 3·eˣ + 3x·eˣ. Sacá factor común 3eˣ.", sol: ["(3x)′·eˣ + 3x·(eˣ)′ = 3eˣ + 3x·eˣ","Factor común: <b>3eˣ·(1 + x)</b>"] },
+        { id: "ap8", q: "Con f(x) = 3x·eˣ, f′(x) = 3eˣ·(1 + x). ¿Cuál es el punto crítico (x ; y)? (eˣ nunca es 0.)", tipo: "mc", ops: ["(0 ; 0)","(−1 ; −3/e)","(1 ; 3e)","(−1 ; 3/e)"], ok: 1, pista: "f′ = 0 solo si 1 + x = 0. Después reemplazá en f: 3·(−1)·e⁻¹.", sol: ["1 + x = 0 → x = −1","f(−1) = 3·(−1)·e⁻¹ = −3/e ≈ −1,10","<b>(−1 ; −3/e)</b>"] },
+        { id: "ap9", q: "Clase 10, ejemplo: <b>f(x) = x³/3 − x</b>, con f′(x) = x² − 1 y puntos críticos x = −1 y x = 1. ¿En qué intervalos crece?", tipo: "mc", ops: ["(−1 ; 1)","(−∞ ; −1) ∪ (1 ; +∞)","(−∞ ; 1)","(−∞ ; 0) ∪ (0 ; +∞)"], ok: 1, pista: "Probá un número de cada tramo en f′: f′(−2) = 3 (+), f′(0) = −1 (−), f′(2) = 3 (+).", sol: ["f′(−2) = 3 > 0 → crece","f′(0) = −1 < 0 → decrece","f′(2) = 3 > 0 → crece","Crece en <b>(−∞ ; −1) ∪ (1 ; +∞)</b> y decrece en (−1 ; 1)"] },
+        { id: "ap10", q: "Clase 10, actividad 1: <b>f(x) = x³ − 3x²</b> (f′(x) = 3x² − 6x, puntos críticos x = 0 y x = 2). ¿En qué intervalo decrece?", tipo: "mc", ops: ["(−∞ ; 0)","(0 ; 2)","(2 ; +∞)","(−∞ ; 2)"], ok: 1, pista: "Probá f′(−1) = 9 (+), f′(1) = −3 (−), f′(3) = 9 (+).", sol: ["f′(−1) = 3 + 6 = 9 → crece","f′(1) = 3 − 6 = −3 → decrece","f′(3) = 27 − 18 = 9 → crece","Decrece en <b>(0 ; 2)</b>: máximo en (0 ; 0), mínimo en (2 ; −4)"] },
+        { id: "ap11", q: "Clase 10, actividad 2: <b>f(x) = x⁴ − 2x²</b>, con f′(x) = 4x³ − 4x = 4x·(x − 1)·(x + 1) (puntos críticos −1, 0 y 1). ¿En qué intervalos decrece?", tipo: "mc", ops: ["(−1 ; 0) ∪ (1 ; +∞)","(−1 ; 1)","(−∞ ; −1) ∪ (0 ; 1)","(−∞ ; 0)"], ok: 2, pista: "Probá f′(−2) = −24, f′(−1/2) = 3/2, f′(1/2) = −3/2, f′(2) = 24.", sol: ["f′(−2) = −24 (−): decrece","f′(−0,5) = 1,5 (+): crece","f′(0,5) = −1,5 (−): decrece","f′(2) = 24 (+): crece","Decrece en <b>(−∞ ; −1) ∪ (0 ; 1)</b>; mínimos en (−1 ; −1) y (1 ; −1), máximo en (0 ; 0)"] },
+        { id: "ap12", q: "Clase 10, actividad 3: <b>f(x) = x² − 12x + 5</b>. Su punto crítico es x = 6. ¿Cuánto vale el mínimo, <b>f(6)</b>?", tipo: "num", v: -31, pista: "Reemplazá x = 6 en f: 36 − 72 + 5.", sol: ["f′(x) = 2x − 12 = 0 → x = 6","f(6) = 36 − 72 + 5","<b>−31</b>: mínimo en (6 ; −31)"] },
+        { id: "ap13", q: "Clase 10, actividad 4: <b>f(x) = x⁴/4 − 4x³</b>, con f′(x) = x³ − 12x² = x²·(x − 12). En x = 0…", tipo: "mc", ops: ["Hay un máximo relativo","Hay un mínimo relativo","No hay máximo ni mínimo: f′ no cambia de signo en 0","No es un punto crítico"], ok: 2, pista: "Probá f′(−1) y f′(1): x² es positivo y (x − 12) es negativo en los dos.", sol: ["f′(−1) = −1 − 12 = −13 (−)","f′(1) = 1 − 12 = −11 (−)","No cambia de signo: x = 0 es punto crítico pero NO es extremo","El mínimo está en x = 12: f(12) = −1728"] },
+        { id: "ap14", q: "Clase 10, actividad 5: <b>f(x) = (2 − x)³</b>, con f′(x) = −3·(2 − x)². ¿Qué pasa?", tipo: "mc", ops: ["Crece en todo ℝ","Tiene un mínimo en x = 2","Decrece en todo ℝ y x = 2 es punto crítico pero no es máximo ni mínimo","Tiene un máximo en x = 2"], ok: 2, pista: "(2 − x)² nunca es negativo, y con el −3 adelante f′ ≤ 0.", sol: ["f′(x) = −3·(2 − x)² ≤ 0 siempre","f′ = 0 solo en x = 2, y no cambia de signo","Decrece en todo ℝ; f(2) = 0 no es ni máximo ni mínimo"] },
       ] },
     ],
     puedo: [
@@ -2880,6 +3253,14 @@ const CONTENIDO = {
         <p><span class="formula">f″(a) = 0 → el criterio no decide: usá la tabla de signos de f′</span></p>
         <p>Ejemplo: f(x) = x³ − x² − 8x + 12 tiene puntos críticos x = 2 y x = −4/3, y f″(x) = 6x − 2. Entonces f″(2) = 10 &gt; 0 → <b>mínimo</b> en x = 2. Y f″(−4/3) = −8 − 2 = −10 &lt; 0 → <b>máximo</b> en x = −4/3. Es lo mismo que te dio la tabla de signos.</p>
         <p class="tip">Ojo: se reemplaza el punto crítico en f″, no en f′ (ahí da 0) ni en f.</p>
+      </section>
+      <section><h3>Las actividades de la cátedra (clase 9), resueltas</h3>
+        <p>La consigna es «hallar los puntos de inflexión e indicar su concavidad». Recordá los nombres de tu cátedra: f″ &lt; 0 → cóncava (∩), f″ &gt; 0 → convexa (U).</p>
+        <p><b>a) f(x) = x⁴ − 8x³.</b> f′ = 4x³ − 24x², f″ = 12x² − 48x = 12x·(x − 4) = 0 → x = 0 y x = 4. Signos de f″: f″(−1) = 60 (+), f″(1) = −36 (−), f″(5) = 60 (+). Puntos de inflexión: <b>(0 ; 0)</b> y <b>(4 ; −256)</b>. Convexa en (−∞ ; 0) y (4 ; +∞), cóncava en (0 ; 4).</p>
+        <p><b>b) f(x) = x³/6 − x² + 1.</b> f′ = x²/2 − 2x, f″ = x − 2 = 0 → x = 2. f″(0) = −2 (−), f″(3) = 1 (+). Punto de inflexión: <b>(2 ; −5/3)</b> (f(2) = 8/6 − 4 + 1 = −5/3). Cóncava en (−∞ ; 2), convexa en (2 ; +∞).</p>
+        <p><b>c) f(x) = x⁴ − 3x³ − x + 1.</b> f′ = 4x³ − 9x² − 1, f″ = 12x² − 18x = 6x·(2x − 3) = 0 → x = 0 y x = 3/2. f″(−1) = 30 (+), f″(1) = −6 (−), f″(2) = 12 (+). Puntos de inflexión: <b>(0 ; 1)</b> y <b>(3/2 ; −89/16)</b> (f(3/2) = 81/16 − 81/8 − 3/2 + 1 = −89/16). Convexa en (−∞ ; 0) y (3/2 ; +∞), cóncava en (0 ; 3/2).</p>
+        <p><b>d) f(x) = 3x⁴ − 4x³.</b> f′ = 12x³ − 12x², f″ = 36x² − 24x = 12x·(3x − 2) = 0 → x = 0 y x = 2/3. f″(−1) = 60 (+), f″(1/3) = −4 (−), f″(1) = 12 (+). Puntos de inflexión: <b>(0 ; 0)</b> y <b>(2/3 ; −16/27)</b> (f(2/3) = 16/27 − 32/27). Convexa en (−∞ ; 0) y (2/3 ; +∞), cóncava en (0 ; 2/3).</p>
+        <p class="tip">En a), c) y d) pasa lo mismo: f″ es una parábola con las ramas hacia arriba y dos raíces; es positiva afuera de las raíces y negativa en el medio. Por eso hay dos inflexiones y el tramo del medio es el cóncavo. En b), f″ es una recta: hay una sola inflexión.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> pensar que f″ = 0 ya es inflexión sin revisar el cambio de signo (x⁴ en x = 0); confundir los nombres: f″ &gt; 0 es convexa (U) y f″ &lt; 0 es cóncava (∩); derivar una sola vez en lugar de dos; usar el criterio de la segunda derivada reemplazando en f′ o en f; olvidar calcular la altura en f cuando te piden el punto (x, y).",
     videosConcepto: [
@@ -2929,6 +3310,22 @@ const CONTENIDO = {
         { id: "o25", q: "El punto de inflexión de f(x) = x³, escrito como punto (x; f(x)), es…", tipo: "mc", ops: ["(0; 1)", "(0; 0)", "(1; 1)", "(1; 0)"], ok: 1, pista: "x = 0 y f(0) = 0³.", sol: ["x = 0 y f(0) = 0", "<b>El punto es (0; 0)</b>"] },
         { id: "o26", q: "Para <b>f(x) = x³ + 9x</b> (el ejemplo de tu cátedra), f″(x) = 6x. En el tramo (−∞; 0), por ejemplo en x = −1 (f″(−1) = −6), la gráfica de f es…", tipo: "mc", ops: ["convexa (U)", "cóncava (∩)", "una recta", "siempre convexa"], ok: 1, pista: "f″(−1) = 6·(−1) = −6, negativa: en tu cátedra f″ &lt; 0 es cóncava.", sol: ["f′(x) = 3x² + 9 y f″(x) = 6x", "f″(−1) = −6 &lt; 0", "<b>En (−∞; 0) la gráfica de f es cóncava (∩)</b>"] },
         { id: "o27", q: "Para <b>f(x) = x³ + 9x</b>, ¿cuál es el punto de inflexión y cómo es la gráfica a su derecha?", tipo: "mc", ops: ["(0; 9): convexa (U) a la derecha", "(0; 0): convexa (U) a la derecha", "(0; 0): cóncava (∩) a la derecha", "no tiene inflexión porque f″ no cambia de signo"], ok: 1, pista: "f″(x) = 6x = 0 en x = 0, y f(0) = 0. Probá f″(1).", sol: ["f″(x) = 6x = 0 → x = 0 y f(0) = 0", "f″(1) = 6 &gt; 0: a la derecha es convexa; a la izquierda f″(−1) = −6 es cóncava: cambia", "<b>Inflexión en (0; 0); en (0; +∞) la gráfica es convexa (U)</b>"] },
+      ] },
+      { titulo: "Actividades de la cátedra", nota: "Las actividades a, b, c y d de la clase 9 (concavidad e inflexión). Con fracciones: −5/3, 3/2, −89/16, −16/27", items: [
+        { id: "ap1", q: "Actividad a de la cátedra: calculá la derivada segunda de <b>f(x) = x⁴ − 8x³</b>.", tipo: "expr", f: x => 12 * x * x - 48 * x, pista: "f′ = 4x³ − 24x². Derivá otra vez.", sol: ["f′(x) = 4x³ − 24x²","<b>f″(x) = 12x² − 48x</b>"] },
+        { id: "ap2", q: "Con f″(x) = 12x² − 48x = 12x·(x − 4) (actividad a), f″ vale 0 en x = 0 y en otro valor. ¿Cuánto vale el otro?", tipo: "num", v: 4, pista: "Sacá factor común 12x: 12x·(x − 4) = 0.", sol: ["12x = 0 → x = 0","x − 4 = 0 → <b>x = 4</b>","f″ cambia de signo en los dos: son puntos de inflexión"] },
+        { id: "ap3", q: "Actividad a: ¿cuánto vale la altura del punto de inflexión x = 4, o sea <b>f(4)</b>, con f(x) = x⁴ − 8x³?", tipo: "num", v: -256, pista: "Reemplazá en f: 4⁴ − 8·4³.", sol: ["f(4) = 256 − 8·64 = 256 − 512","<b>−256</b>: el punto es (4 ; −256). El otro es (0 ; 0)."] },
+        { id: "ap4", q: "Actividad a: f″(x) = 12x·(x − 4). En el tramo (0 ; 4), por ejemplo en x = 1 (f″(1) = −36), la gráfica de x⁴ − 8x³ es…", tipo: "mc", ops: ["Convexa (U), porque f″ > 0","Cóncava (∩), porque f″ < 0","Cóncava (∩), porque f″ > 0","Convexa (U), porque f″ < 0"], ok: 1, pista: "En tu cátedra: cóncava = f″ < 0 (∩) y convexa = f″ > 0 (U).", sol: ["f″(1) = 12 − 48 = −36 < 0","Con f″ negativa la gráfica es <b>cóncava (∩)</b> en (0 ; 4)"] },
+        { id: "ap5", q: "Actividad b de la cátedra: calculá la derivada segunda de <b>f(x) = x³/6 − x² + 1</b>.", tipo: "expr", f: x => x - 2, pista: "f′ = 3x²/6 − 2x = x²/2 − 2x. Derivá otra vez.", sol: ["f′(x) = x²/2 − 2x","<b>f″(x) = x − 2</b>"] },
+        { id: "ap6", q: "Actividad b: ¿en qué x vale f″(x) = x − 2 igual a 0 (el punto de inflexión)?", tipo: "num", v: 2, pista: "Resolvé x − 2 = 0.", sol: ["x − 2 = 0","<b>x = 2</b>","f″(0) = −2 (−) y f″(3) = 1 (+): cambia de signo"] },
+        { id: "ap7", q: "Actividad b: ¿cuánto vale la altura del punto de inflexión, <b>f(2)</b>? Escribilo como fracción (−5/3).", tipo: "num", v: -5 / 3, pista: "Reemplazá x = 2 en f(x) = x³/6 − x² + 1: 8/6 − 4 + 1.", sol: ["f(2) = 8/6 − 4 + 1 = 4/3 − 3","<b>−5/3</b>: el punto es (2 ; −5/3)"] },
+        { id: "ap8", q: "Actividad b: f″(x) = x − 2. ¿Cómo es la gráfica de x³/6 − x² + 1?", tipo: "mc", ops: ["Convexa (U) en (−∞ ; 2) y cóncava (∩) en (2 ; +∞)","Convexa (U) en todo ℝ","Cóncava (∩) en (−∞ ; 2) y convexa (U) en (2 ; +∞)","Cóncava (∩) en todo ℝ"], ok: 2, pista: "Probá f″(0) = −2 y f″(3) = 1.", sol: ["f″(0) = −2 < 0 → cóncava (∩) a la izquierda de 2","f″(3) = 1 > 0 → convexa (U) a la derecha de 2"] },
+        { id: "ap9", q: "Actividad c de la cátedra: calculá la derivada segunda de <b>f(x) = x⁴ − 3x³ − x + 1</b>.", tipo: "expr", f: x => 12 * x * x - 18 * x, pista: "f′ = 4x³ − 9x² − 1. Derivá otra vez (el −1 desaparece).", sol: ["f′(x) = 4x³ − 9x² − 1","<b>f″(x) = 12x² − 18x</b>"] },
+        { id: "ap10", q: "Actividad c: f″(x) = 12x² − 18x = 6x·(2x − 3) vale 0 en x = 0 y en otro valor. ¿Cuánto vale el otro? Escribilo como fracción o decimal (3/2).", tipo: "num", v: 3 / 2, pista: "Resolvé 2x − 3 = 0.", sol: ["2x − 3 = 0 → 2x = 3","<b>x = 3/2</b>"] },
+        { id: "ap11", q: "Actividad c: ¿cuánto vale la altura del punto de inflexión x = 3/2, o sea <b>f(3/2)</b>? Escribilo como fracción (−89/16).", tipo: "num", v: -89 / 16, pista: "Reemplazá x = 3/2 en x⁴ − 3x³ − x + 1: (3/2)⁴ = 81/16 y (3/2)³ = 27/8.", sol: ["f(3/2) = 81/16 − 3·27/8 − 3/2 + 1","= 81/16 − 162/16 − 24/16 + 16/16","<b>−89/16</b>: el punto es (3/2 ; −89/16). El otro es (0 ; 1)."] },
+        { id: "ap12", q: "Actividad d de la cátedra: calculá la derivada segunda de <b>f(x) = 3x⁴ − 4x³</b>.", tipo: "expr", f: x => 36 * x * x - 24 * x, pista: "f′ = 12x³ − 12x². Derivá otra vez.", sol: ["f′(x) = 12x³ − 12x²","<b>f″(x) = 36x² − 24x</b>"] },
+        { id: "ap13", q: "Actividad d: f″(x) = 12x·(3x − 2) vale 0 en x = 0 y en x = 2/3. ¿Cuánto vale la altura <b>f(2/3)</b>? Escribilo como fracción (−16/27).", tipo: "num", v: -16 / 27, pista: "3·(2/3)⁴ − 4·(2/3)³ = 3·16/81 − 4·8/27.", sol: ["3·16/81 = 16/27","4·8/27 = 32/27","16/27 − 32/27 = <b>−16/27</b>: el punto es (2/3 ; −16/27). El otro es (0 ; 0)."] },
+        { id: "ap14", q: "Actividad d: en el tramo (2/3 ; +∞), por ejemplo en x = 1 (f″(1) = 12), la gráfica de 3x⁴ − 4x³ es…", tipo: "mc", ops: ["Cóncava (∩), porque f″ < 0","Cóncava (∩), porque f″ > 0","Convexa (U), porque f″ < 0","Convexa (U), porque f″ > 0"], ok: 3, pista: "En tu cátedra: convexa = f″ > 0 (U).", sol: ["f″(1) = 36 − 24 = 12 > 0","Con f″ positiva la gráfica es <b>convexa (U)</b> en (2/3 ; +∞)"] },
       ] },
     ],
     puedo: [
