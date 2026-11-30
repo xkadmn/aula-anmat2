@@ -329,6 +329,19 @@ const TEMAS = [
   { id: "t17", num: "17", grupo: "examen", fecha: "2026-11-25", ej: "Extra", titulo: "Puntos críticos, crecimiento y extremos" },
   { id: "t18", num: "18", grupo: "examen", fecha: "2026-11-27", ej: "Extra", titulo: "Concavidad e inflexión", alias: "concavidad" },
   { id: "s3", num: "S3", grupo: "simulacro", fecha: "2026-11-24", ej: "Todos", titulo: "Simulacro 3: tu último final" },
+  { id: "s1", num: "S1", grupo: "simulacro", fecha: "2026-12-02", ej: "Todos", titulo: "Simulacro 1: final 2 de la foto" },
+  { id: "s2", num: "S2", grupo: "simulacro", fecha: "2026-12-03", ej: "Todos", titulo: "Simulacro 2: final 1 de la foto" },
+  { id: "s4", num: "S4", grupo: "simulacro", fecha: "2026-12-04", ej: "Todos", titulo: "Simulacro 4: final completo A" },
+  { id: "s5", num: "S5", grupo: "simulacro", fecha: "2026-12-05", ej: "Todos", titulo: "Simulacro 5: final completo B" },
+  { id: "s6", num: "S6", grupo: "simulacro", fecha: "2026-12-06", ej: "Todos", titulo: "Simulacro 6: una función, varios ítems A" },
+  { id: "s7", num: "S7", grupo: "simulacro", fecha: "2026-12-07", ej: "Todos", titulo: "Simulacro 7: una función, varios ítems B" },
+  { id: "pt1", num: "T1", grupo: "simulacro", fecha: "2026-12-01", ej: "Ej. 1", titulo: "Por tipo 1: trigonométrica, 3 niveles" },
+  { id: "pt2", num: "T2", grupo: "simulacro", fecha: "2026-12-02", ej: "Ej. 2", titulo: "Por tipo 2: recta tangente y normal, 3 niveles" },
+  { id: "pt3", num: "T3", grupo: "simulacro", fecha: "2026-12-03", ej: "Ej. 3", titulo: "Por tipo 3: integral indefinida, 3 niveles" },
+  { id: "pt4", num: "T4", grupo: "simulacro", fecha: "2026-12-04", ej: "Ej. 4", titulo: "Por tipo 4: Barrow, 3 niveles" },
+  { id: "pt5", num: "T5", grupo: "simulacro", fecha: "2026-12-05", ej: "Ej. 5", titulo: "Por tipo 5: área bajo la curva y por partes, 3 niveles" },
+  { id: "pt6", num: "T6", grupo: "simulacro", fecha: "2026-12-06", ej: "Ej. 6", titulo: "Por tipo 6: área entre curvas, 3 niveles" },
+  { id: "pt7", num: "T7", grupo: "simulacro", fecha: "2026-12-07", ej: "Extra", titulo: "Por tipo 7: puntos críticos y concavidad, 3 niveles" },
 ];
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -2897,6 +2910,887 @@ const CONTENIDO = {
       { id: "e1803", q: "Explicá el criterio de la segunda derivada con el ejemplo x³ − x² − 8x + 12.", modelo: "En un punto crítico a (f′(a) = 0) se mira el signo de f″(a): si es positivo hay un mínimo, si es negativo hay un máximo, y si es cero el criterio no decide. Acá f″(x) = 6x − 2, entonces f″(2) = 10 > 0 (mínimo en x = 2) y f″(−4/3) = −10 < 0 (máximo en x = −4/3)." },
     ],
   },
+  pt7: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Son seis ejercicios en tres niveles: guiado (1 punto cada uno), como el final (1,5 puntos) y con trampas (2 puntos). Recién al terminar cargá tus resultados abajo y después mirá la resolución. Las fracciones podés escribirlas como −4/3 y las expresiones con x^2 para x².",
+    origen: "Mini-simulacro del ejercicio extra que salió en el último final: puntos críticos, crecimiento y decrecimiento, extremos relativos y concavidad de funciones polinómicas. Pasos: 1) ordenar f sin perder términos, 2) derivar, 3) f′ = 0 (factor común o resolvente), 4) tabla de signos de f′, 5) f(x) en cada punto crítico, 6) f″ para la concavidad y la inflexión. Las trampas del nivel 3: perder un término al ordenar f, resolver mal la resolvente, un punto crítico que no es extremo y los signos de los valores negativos.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Sea f(x) = x² − 6x + 5. Hallar el punto crítico y calcular la altura f(x) en ese punto.",
+        res: `<p>Derivada: f′(x) = 2x − 6.</p>
+              <p>Puntos críticos: f′(x) = 0 → 2x − 6 = 0 → <b>x = 3</b>.</p>
+              <p>Altura: f(3) = 9 − 18 + 5 = <b>−4</b>. El punto es (3 ; −4).</p>
+              <p>Tabla de signos: a la izquierda de 3, f′ &lt; 0 (decrece); a la derecha, f′ &gt; 0 (crece). Es un <b>mínimo</b>.</p>
+              <p class="ojo"><b>Error típico:</b> decir «el extremo es x = 3» y no calcular f(3). Un extremo es un punto: tiene x <b>y</b> altura f(x).</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Sea f(x) = x³ − 3x². Calcular f′(x), hallar los puntos críticos con factor común y clasificarlos (máximo o mínimo) con su altura.",
+        res: `<p>f′(x) = 3x² − 6x.</p>
+              <p>f′(x) = 0 → factor común: 3x(x − 2) = 0 → <b>x = 0 y x = 2</b>.</p>
+              <p>Tabla de signos de f′ = 3x(x − 2): si x &lt; 0, da (−)(−) = +; entre 0 y 2, (+)(−) = −; si x &gt; 2, (+)(+) = +.</p>
+              <p>f crece en (−∞ ; 0), decrece en (0 ; 2) y crece en (2 ; +∞).</p>
+              <p>En x = 0, f′ pasa de + a −: <b>máximo</b>, f(0) = 0 → (0 ; 0). En x = 2, pasa de − a +: <b>mínimo</b>, f(2) = 8 − 12 = −4 → (2 ; −4).</p>
+              <p class="ojo"><b>Error típico:</b> dividir los dos lados por x y perder la solución x = 0. Con 3x² − 6x = 0 no se simplifica: se saca factor común.</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Sea f(x) = x³ − x² − 8x + 12. Hallar los puntos críticos y los intervalos de crecimiento y decrecimiento con la tabla de signos de f′.",
+        res: `<p>f′(x) = 3x² − 2x − 8 = 0. Resolvente con a = 3, b = −2, c = −8:</p>
+              <p>x = (2 ± √(4 − 4·3·(−8)))/6 = (2 ± √(4 + 96))/6 = (2 ± 10)/6 → <b>x = 2 y x = −4/3</b>.</p>
+              <p>f′ es una parábola que abre hacia arriba (a = 3 &gt; 0): es positiva afuera de las raíces y negativa entre ellas. Verifico con x = 0: f′(0) = −8 &lt; 0 ✓.</p>
+              <p>Tabla: (−∞ ; −4/3): f′ &gt; 0 → <b>crece</b>. (−4/3 ; 2): f′ &lt; 0 → <b>decrece</b>. (2 ; +∞): f′ &gt; 0 → <b>crece</b>.</p>
+              <p class="ojo"><b>Error típico:</b> perder el −x² al ordenar f (en el final te pasó con x³ + 12 − x² − 8x). Entonces f′ queda 3x² − 8 y los puntos críticos son otros. Ordená de mayor a menor grado, y contá los términos antes y después.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Con la misma f(x) = x³ − x² − 8x + 12: calcular la altura f(x) de cada extremo relativo, hallar f″(x) y el punto de inflexión.",
+        res: `<p>Extremos (puntos críticos del ejercicio 3: x = −4/3 máximo y x = 2 mínimo).</p>
+              <p>f(2) = 8 − 4 − 16 + 12 = <b>0</b> → mínimo en (2 ; 0).</p>
+              <p>f(−4/3) = (−4/3)³ − (−4/3)² − 8·(−4/3) + 12 = −64/27 − 16/9 + 32/3 + 12 = (−64 − 48 + 288 + 324)/27 = <b>500/27</b> ≈ 18,5 → máximo en (−4/3 ; 500/27).</p>
+              <p>Segunda derivada: f″(x) = 6x − 2. Se anula en 6x − 2 = 0 → <b>x = 1/3</b>.</p>
+              <p>Concavidad: si x &lt; 1/3, f″ &lt; 0 → cóncava hacia abajo; si x &gt; 1/3, f″ &gt; 0 → cóncava hacia arriba. Cambia: hay <b>inflexión en x = 1/3</b>.</p>
+              <p class="ojo"><b>Error típico:</b> en f(−4/3) el término −x² es −(−4/3)²: primero se eleva al cuadrado (da 16/9) y recién después se aplica el menos (−16/9). Y −8·(−4/3) = +32/3, no −32/3. Poné cada número negativo entre paréntesis al reemplazar.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea g(x) = 2x³ + 5 − 3x² − 12x (ordenarla primero). Hallar g′(x), los puntos críticos, la altura de cada extremo y el punto de inflexión.",
+        res: `<p>Ordeno <b>sin perder términos</b> (cuatro términos): g(x) = 2x³ − 3x² − 12x + 5.</p>
+              <p>g′(x) = 6x² − 6x − 12 = 6(x² − x − 2). Resolvente en x² − x − 2 = 0: x = (1 ± √(1 + 8))/2 = (1 ± 3)/2 → <b>x = 2 y x = −1</b>.</p>
+              <p>Tabla de signos de g′: parábola hacia arriba → + para x &lt; −1, − entre −1 y 2, + para x &gt; 2. Entonces máximo en x = −1 y mínimo en x = 2.</p>
+              <p>Alturas: g(−1) = 2·(−1)³ − 3·(−1)² − 12·(−1) + 5 = −2 − 3 + 12 + 5 = <b>12</b>. g(2) = 16 − 12 − 24 + 5 = <b>−15</b>.</p>
+              <p>Segunda derivada: g″(x) = 12x − 6 = 0 → <b>x = 1/2</b> (inflexión: − a la izquierda, + a la derecha).</p>
+              <p class="ojo"><b>Error típico:</b> perder un término al ordenar (por ejemplo olvidar −3x²) y que quede g′ = 6x² − 12, con puntos críticos que no son. También en la resolvente: el −b de b = −1 es +1, no −1. Y con (−1)² = 1 pero (−1)³ = −1: cuidá cada signo.</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea h(x) = x⁴ − 4x³. Hallar los puntos críticos con factor común, decidir cuáles son extremos relativos (con su altura) y hallar los puntos de inflexión con h″.",
+        res: `<p>h′(x) = 4x³ − 12x² = 0 → factor común: 4x²(x − 3) = 0 → <b>x = 0 y x = 3</b>.</p>
+              <p>Tabla de signos de h′ = 4x²(x − 3): 4x² es siempre ≥ 0, así que el signo lo da (x − 3). Para x &lt; 0: −. Entre 0 y 3: −. Para x &gt; 3: +.</p>
+              <p>En x = 0, h′ <b>no cambia de signo</b> (− y −): es punto crítico pero <b>no es extremo</b>. En x = 3, pasa de − a +: <b>mínimo</b>, h(3) = 81 − 108 = <b>−27</b>.</p>
+              <p>h″(x) = 12x² − 24x = 12x(x − 2) = 0 → x = 0 y x = 2. Signos de h″: + si x &lt; 0, − entre 0 y 2, + si x &gt; 2. Cambia en los dos: <b>inflexión en x = 0 y x = 2</b> (alturas h(0) = 0 y h(2) = −16).</p>
+              <p class="ojo"><b>Error típico:</b> decir que x = 0 es máximo o mínimo solo porque h′(0) = 0. Hay que mirar si h′ cambia de signo. Acá no cambia: la función sigue bajando.</p>` },
+    ],
+    grupos: [
+      { titulo: "Nivel 1 · guiado", nota: "Números como −4 o fracciones como −4/3", items: [
+        { id: "pt7a1", ej: 1, q: "Ej. 1: punto crítico de f(x) = x² − 6x + 5 (x = …)", tipo: "num", v: 3, pista: "Resolvé f′(x) = 2x − 6 = 0.", sol: ["2x − 6 = 0 → <b>x = 3</b>"] },
+        { id: "pt7a2", ej: 1, q: "Ej. 1: altura del punto crítico, f(3)", tipo: "num", v: -4, pista: "Reemplazá x = 3 en f.", sol: ["9 − 18 + 5 = <b>−4</b>"] },
+        { id: "pt7a3", ej: 2, q: "Ej. 2: f′(x) para f(x) = x³ − 3x², escrita sin paréntesis", tipo: "expr", f: x => 3 * x ** 2 - 6 * x, pista: "Derivá cada término.", sol: ["<b>3x² − 6x</b>"] },
+        { id: "pt7a4", ej: 2, q: "Ej. 2: extremos de f(x) = x³ − 3x²", tipo: "mc", ops: ["Mínimo en x = 0 y máximo en x = 2", "Máximo en (0 ; 0) y mínimo en (2 ; −4)", "Máximo en (0 ; 0) y máximo en (2 ; −4)", "Mínimo en (0 ; 0) y mínimo en (2 ; 4)"], ok: 1, pista: "Tabla de signos de 3x(x − 2) y después f(0) y f(2).", sol: ["+, −, +: máximo en (0 ; 0), mínimo en (2 ; −4)"] },
+      ] },
+      { titulo: "Nivel 2 · como el final", nota: "Función del final: f(x) = x³ − x² − 8x + 12", items: [
+        { id: "pt7a5", ej: 3, q: "Ej. 3: puntos críticos de f(x) = x³ − x² − 8x + 12", tipo: "mc", ops: ["x = −2 y x = 4/3", "x = 2 y x = −4/3", "x = 2 y x = 4/3", "x = −2 y x = −4/3"], ok: 1, pista: "Resolvente de 3x² − 2x − 8 = 0.", sol: ["(2 ± 10)/6 → <b>x = 2 y x = −4/3</b>"] },
+        { id: "pt7a6", ej: 3, q: "Ej. 3: crecimiento y decrecimiento", tipo: "mc", ops: ["Crece en (−4/3 ; 2) y decrece afuera", "Decrece en (−∞ ; 2) y crece en (2 ; +∞)", "Crece en (−∞ ; −4/3) y (2 ; +∞); decrece en (−4/3 ; 2)", "Siempre crece"], ok: 2, pista: "f′ es una parábola hacia arriba con raíces −4/3 y 2.", sol: ["+ , − , +: <b>crece en (−∞ ; −4/3) y (2 ; +∞), decrece en (−4/3 ; 2)</b>"] },
+        { id: "pt7a7", ej: 4, q: "Ej. 4: altura del mínimo, f(2)", tipo: "num", v: 0, pista: "8 − 4 − 16 + 12.", sol: ["f(2) = <b>0</b>"] },
+        { id: "pt7a8", ej: 4, q: "Ej. 4: altura del máximo, f(−4/3) (como fracción)", tipo: "num", v: 500 / 27, pista: "Reemplazá con paréntesis. Común denominador 27.", sol: ["(−64 − 48 + 288 + 324)/27 = <b>500/27</b>"] },
+        { id: "pt7a9", ej: 4, q: "Ej. 4: f″(x) = … (sin paréntesis)", tipo: "expr", f: x => 6 * x - 2, pista: "Derivá f′(x) = 3x² − 2x − 8.", sol: ["<b>6x − 2</b>"] },
+        { id: "pt7a10", ej: 4, q: "Ej. 4: x del punto de inflexión", tipo: "num", v: 1 / 3, pista: "Resolvé f″(x) = 0.", sol: ["6x − 2 = 0 → <b>x = 1/3</b>"] },
+      ] },
+      { titulo: "Nivel 3 · con trampas", nota: "Ordená primero la función y no pierdas términos", items: [
+        { id: "pt7a11", ej: 5, q: "Ej. 5: g′(x) para g(x) = 2x³ + 5 − 3x² − 12x", tipo: "expr", f: x => 6 * x ** 2 - 6 * x - 12, pista: "Cuatro términos: 2x³, −3x², −12x y 5.", sol: ["<b>6x² − 6x − 12</b>"] },
+        { id: "pt7a12", ej: 5, q: "Ej. 5: puntos críticos de g", tipo: "mc", ops: ["x = −2 y x = 1", "x = −1 y x = 2", "x = 1 y x = 2", "x = −1 y x = −2"], ok: 1, pista: "Dividí por 6: x² − x − 2 = 0 y resolvente.", sol: ["(1 ± 3)/2 → <b>x = 2 y x = −1</b>"] },
+        { id: "pt7a13", ej: 5, q: "Ej. 5: altura del máximo, g(−1)", tipo: "num", v: 12, pista: "Cuidado: (−1)³ = −1 y (−1)² = 1.", sol: ["−2 − 3 + 12 + 5 = <b>12</b>"] },
+        { id: "pt7a14", ej: 5, q: "Ej. 5: altura del mínimo, g(2)", tipo: "num", v: -15, pista: "16 − 12 − 24 + 5.", sol: ["<b>−15</b>"] },
+        { id: "pt7a15", ej: 5, q: "Ej. 5: x del punto de inflexión de g", tipo: "num", v: 0.5, pista: "g″(x) = 12x − 6 = 0.", sol: ["<b>x = 1/2</b>"] },
+        { id: "pt7a16", ej: 6, q: "Ej. 6: puntos críticos de h(x) = x⁴ − 4x³", tipo: "mc", ops: ["x = 3", "x = 0 y x = 3", "x = 0 y x = 4", "x = −3 y x = 3"], ok: 1, pista: "h′ = 4x³ − 12x²: factor común 4x².", sol: ["4x²(x − 3) = 0 → <b>x = 0 y x = 3</b>"] },
+        { id: "pt7a17", ej: 6, q: "Ej. 6: extremos relativos de h", tipo: "mc", ops: ["Máximo en x = 0 y mínimo en x = 3", "Mínimo en x = 0 y mínimo en x = 3", "Solo un mínimo, en x = 3 (en x = 0 no hay extremo)", "Solo un máximo, en x = 0"], ok: 2, pista: "Mirá si h′ cambia de signo en cada punto crítico.", sol: ["En 0, h′ es − a ambos lados: no hay extremo. En 3 pasa de − a +: <b>mínimo</b>"] },
+        { id: "pt7a18", ej: 6, q: "Ej. 6: altura del mínimo, h(3)", tipo: "num", v: -27, pista: "3⁴ − 4·3³ = 81 − 108.", sol: ["<b>−27</b>"] },
+        { id: "pt7a19", ej: 6, q: "Ej. 6: puntos de inflexión de h", tipo: "mc", ops: ["Solo x = 2", "Solo x = 0", "x = 0 y x = 2", "x = 0 y x = 3"], ok: 2, pista: "h″ = 12x² − 24x = 12x(x − 2) y su tabla de signos.", sol: ["h″ cambia de signo en 0 y en 2: <b>x = 0 y x = 2</b>"] },
+      ] },
+    ],
+  },
+  pt6: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Son seis ejercicios en tres niveles: guiado (1 punto cada uno), como el final (1,5 puntos) y con trampas (2 puntos). Recién al terminar cargá tus resultados abajo y después mirá la resolución. En las expresiones escribí x^2 para x².",
+    origen: "Mini-simulacro del Ej. 6 del final: área entre dos curvas. Siempre los mismos pasos: 1) igualar las curvas para hallar los cortes, 2) ver cuál está arriba en cada tramo, 3) plantear la integral de (arriba − abajo) y 4) calcular. Las trampas del nivel 3 son elegir mal cuál curva está arriba, un menos delante de un paréntesis y no resolver bien la ecuación de los cortes.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular el área encerrada entre la parábola y = x² y la recta y = x + 2. Dar los dos puntos de corte y el área.",
+        res: `<p>1) Cortes: x² = x + 2 → x² − x − 2 = 0. Resolvente con a = 1, b = −1, c = −2: x = (1 ± √(1 + 8))/2 = (1 ± 3)/2 → <b>x = 2 y x = −1</b>.</p>
+              <p>2) Quién está arriba: elijo x = 0 (entre −1 y 2). Parábola: 0. Recta: 2. La recta está arriba.</p>
+              <p>3) Integral: ∫ de −1 a 2 de [(x + 2) − x²] dx.</p>
+              <p>4) Primitiva: F(x) = x²/2 + 2x − x³/3. F(2) = 2 + 4 − 8/3 = 10/3. F(−1) = 1/2 − 2 + 1/3 = −7/6.</p>
+              <p>Área = 10/3 − (−7/6) = 20/6 + 7/6 = 27/6 = <b>9/2</b>.</p>
+              <p class="ojo"><b>Error típico:</b> restar al revés (parábola − recta) y obtener −9/2. El área da positiva solo si restás arriba − abajo. Si te dio negativa, probablemente invertiste el orden.</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular el área encerrada entre la parábola y = x² y la recta y = 2x. Indicar cuál curva está arriba entre los cortes.",
+        res: `<p>Cortes: x² = 2x → x² − 2x = 0 → x(x − 2) = 0 → <b>x = 0 y x = 2</b> (factor común).</p>
+              <p>Quién está arriba: con x = 1, la parábola da 1 y la recta da 2. <b>La recta y = 2x</b> está arriba.</p>
+              <p>Integral: ∫ de 0 a 2 de (2x − x²) dx = [x² − x³/3] de 0 a 2 = (4 − 8/3) − 0 = <b>4/3</b>.</p>
+              <p class="ojo"><b>Error típico:</b> decidir cuál está arriba mirando solo el dibujo o la fórmula. Reemplazá un x del medio en las dos curvas y comparás los números: es seguro.</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular el área encerrada entre f(x) = x³ − 2x + 4 y g(x) = 4 + 2x, entre x = −2 y x = 0. Hallar los cortes, decir cuál curva está arriba, plantear la integral y calcular.",
+        res: `<p>1) Cortes: x³ − 2x + 4 = 4 + 2x → x³ − 4x = 0 → factor común: x(x² − 4) = 0 → x(x − 2)(x + 2) = 0 → <b>x = −2, x = 0 y x = 2</b>.</p>
+              <p>2) Entre −2 y 0 elijo x = −1. f(−1) = −1 + 2 + 4 = 5 y g(−1) = 4 − 2 = 2. Está arriba la <b>cúbica f</b>.</p>
+              <p>3) Integral: ∫ de −2 a 0 de [f − g] dx = ∫ de −2 a 0 de (x³ − 4x) dx. Cuidado: se resta g <b>completa</b>: (x³ − 2x + 4) − (4 + 2x) = x³ − 4x.</p>
+              <p>4) Primitiva: F(x) = x⁴/4 − 2x². F(0) = 0. F(−2) = <b>(−2)⁴</b>/4 − 2·(−2)² = 16/4 − 8 = −4.</p>
+              <p>Área = F(0) − F(−2) = 0 − (−4) = <b>4</b>.</p>
+              <p class="ojo"><b>Error típico:</b> (−2)⁴ = 16 (positivo), pero −2⁴ = −16. Con el exponente par y paréntesis el resultado es positivo. Y en la resta, (x³ − 2x + 4) − (4 + 2x): el menos cambia el signo de los dos términos del paréntesis.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular el área encerrada entre las parábolas y = x² − 2x e y = −x² + 4x. Hallar los cortes, plantear la integral y calcular.",
+        res: `<p>1) Cortes: x² − 2x = −x² + 4x → 2x² − 6x = 0 → 2x(x − 3) = 0 → <b>x = 0 y x = 3</b>.</p>
+              <p>2) Con x = 1: x² − 2x = −1 y −x² + 4x = 3. Está arriba y = −x² + 4x.</p>
+              <p>3) Integrando: (−x² + 4x) − (x² − 2x) = <b>−2x² + 6x</b>. Integral de 0 a 3.</p>
+              <p>4) F(x) = −2x³/3 + 3x². F(3) = −18 + 27 = 9. F(0) = 0.</p>
+              <p>Área = <b>9</b>.</p>
+              <p class="ojo"><b>Error típico:</b> al restar un paréntesis con varios términos, −(x² − 2x) = −x² + 2x (los dos cambian). Escribirlo −x² − 2x es perder un signo y el resultado cambia por completo.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Calcular el área total encerrada entre y = x³ e y = 3x² − 2x. Hallar los cortes, decir cuál está arriba en cada tramo y plantear la integral del primer tramo.",
+        res: `<p>1) Cortes: x³ = 3x² − 2x → x³ − 3x² + 2x = 0 → factor común: x(x² − 3x + 2) = 0. Resolvente en x² − 3x + 2: x = (3 ± √(9 − 8))/2 = (3 ± 1)/2 → 2 y 1. Cortes: <b>x = 0, x = 1 y x = 2</b>.</p>
+              <p>2) <b>Hay dos tramos y la curva de arriba cambia.</b> Con x = 0,5: la cúbica da 0,125 y la parábola 3·0,25 − 1 = −0,25 → arriba la cúbica. Con x = 1,5: la cúbica da 3,375 y la parábola 6,75 − 3 = 3,75 → arriba la parábola.</p>
+              <p>3) Tramo 1 (de 0 a 1): cúbica − parábola = <b>x³ − 3x² + 2x</b>. Tramo 2 (de 1 a 2): parábola − cúbica = −x³ + 3x² − 2x.</p>
+              <p>4) F(x) = x⁴/4 − x³ + x². F(0) = 0, F(1) = 1/4 − 1 + 1 = 1/4, F(2) = 4 − 8 + 4 = 0.</p>
+              <p>Tramo 1: F(1) − F(0) = 1/4. Tramo 2: −(F(2) − F(1)) = −(0 − 1/4) = 1/4.</p>
+              <p>Área total = 1/4 + 1/4 = <b>1/2</b>.</p>
+              <p class="ojo"><b>Error típico:</b> integrar x³ − 3x² + 2x de 0 a 2 de una sola vez: da 0 (1/4 − 1/4), porque la segunda parte tiene signo opuesto. Cuando las curvas se cruzan, hay que partir en cada corte y usar arriba − abajo en cada tramo.</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Calcular el área encerrada entre las parábolas y = −x² + x + 6 e y = x² − x − 6. Hallar los cortes, decir cuál está arriba, plantear la integral y calcular.",
+        res: `<p>1) Cortes: −x² + x + 6 = x² − x − 6 → 0 = 2x² − 2x − 12 → x² − x − 6 = 0. Resolvente con a = 1, b = −1, c = −6: x = (1 ± √(1 + 24))/2 = (1 ± 5)/2 → <b>x = 3 y x = −2</b>.</p>
+              <p>2) Con x = 0: −x² + x + 6 = 6 y x² − x − 6 = −6. Está arriba <b>y = −x² + x + 6</b> (abre hacia abajo).</p>
+              <p>3) Integrando: (−x² + x + 6) − (x² − x − 6) = −x² + x + 6 <b>− x² + x + 6</b> = <b>−2x² + 2x + 12</b>. Integral de −2 a 3.</p>
+              <p>4) F(x) = −2x³/3 + x² + 12x. F(3) = −18 + 9 + 36 = 27. F(−2) = −2·(−8)/3 + 4 − 24 = 16/3 − 20 = −44/3.</p>
+              <p>Área = 27 − (−44/3) = 81/3 + 44/3 = <b>125/3</b>.</p>
+              <p class="ojo"><b>Error típico:</b> el menos delante del paréntesis: −(x² − x − 6) = −x² + x + 6. Si dejás −x² − x − 6, el integrando está mal. Y en F(−2): (−2)³ = −8, entonces −2·(−8)/3 = +16/3.</p>` },
+    ],
+    grupos: [
+      { titulo: "Nivel 1 · guiado", nota: "Las fracciones, simplificadas (por ejemplo 9/2)", items: [
+        { id: "pt6a1", ej: 1, q: "Ej. 1: corte menor entre y = x² e y = x + 2 (x = …)", tipo: "num", v: -1, pista: "Resolvé x² − x − 2 = 0 con la resolvente.", sol: ["(1 ± 3)/2 → <b>x = −1</b>"] },
+        { id: "pt6a2", ej: 1, q: "Ej. 1: corte mayor (x = …)", tipo: "num", v: 2, pista: "Resolvé x² − x − 2 = 0 con la resolvente.", sol: ["(1 + 3)/2 = <b>2</b>"] },
+        { id: "pt6a3", ej: 1, q: "Ej. 1: área encerrada", tipo: "frac", v: [9, 2], pista: "∫ de −1 a 2 de (x + 2 − x²) dx.", sol: ["10/3 + 7/6 = <b>9/2</b>"] },
+        { id: "pt6a4", ej: 2, q: "Ej. 2: entre x = 0 y x = 2, ¿cuál curva está arriba?", tipo: "mc", ops: ["La parábola y = x²", "La recta y = 2x", "Se cruzan en x = 1", "Están a la misma altura"], ok: 1, pista: "Reemplazá x = 1 en las dos curvas.", sol: ["En x = 1: parábola 1, recta 2 → <b>la recta</b>"] },
+        { id: "pt6a5", ej: 2, q: "Ej. 2: área encerrada entre y = x² e y = 2x", tipo: "frac", v: [4, 3], pista: "∫ de 0 a 2 de (2x − x²) dx.", sol: ["4 − 8/3 = <b>4/3</b>"] },
+      ] },
+      { titulo: "Nivel 2 · como el final", nota: "Para el integrando usá x^3 para x³. Ejemplo: x^3-4x", items: [
+        { id: "pt6a6", ej: 3, q: "Ej. 3: puntos de corte entre f(x) = x³ − 2x + 4 y g(x) = 4 + 2x", tipo: "mc", ops: ["x = −2 y x = 2", "x = 0 y x = 2", "x = −2, x = 0 y x = 2", "x = −2 y x = 0"], ok: 2, pista: "Igualá y pasá todo de un lado: x³ − 4x = 0. Factor común.", sol: ["x(x − 2)(x + 2) = 0 → <b>x = −2, x = 0 y x = 2</b>"] },
+        { id: "pt6a7", ej: 3, q: "Ej. 3: entre x = −2 y x = 0, ¿cuál está arriba?", tipo: "mc", ops: ["g(x) = 4 + 2x (la recta)", "f(x) = x³ − 2x + 4 (la cúbica)", "Están a la misma altura", "Cambia en x = −1"], ok: 1, pista: "Evaluá las dos en x = −1.", sol: ["f(−1) = 5 y g(−1) = 2 → <b>la cúbica</b>"] },
+        { id: "pt6a8", ej: 3, q: "Ej. 3: el integrando (arriba − abajo), simplificado", tipo: "expr", f: x => x ** 3 - 4 * x, pista: "(x³ − 2x + 4) − (4 + 2x).", sol: ["<b>x³ − 4x</b>"] },
+        { id: "pt6a9", ej: 3, q: "Ej. 3: área entre −2 y 0", tipo: "num", v: 4, pista: "F(x) = x⁴/4 − 2x². F(−2) usa (−2)⁴ = 16.", sol: ["0 − (−4) = <b>4</b>"] },
+        { id: "pt6a10", ej: 4, q: "Ej. 4: cortes entre y = x² − 2x e y = −x² + 4x", tipo: "mc", ops: ["x = −3 y x = 0", "x = 0 y x = 3", "x = 0 y x = 2", "x = 1 y x = 3"], ok: 1, pista: "2x² − 6x = 0 → factor común.", sol: ["2x(x − 3) = 0 → <b>x = 0 y x = 3</b>"] },
+        { id: "pt6a11", ej: 4, q: "Ej. 4: el integrando (arriba − abajo), simplificado", tipo: "expr", f: x => -2 * x ** 2 + 6 * x, pista: "Arriba es −x² + 4x. Restá el paréntesis completo.", sol: ["(−x² + 4x) − (x² − 2x) = <b>−2x² + 6x</b>"] },
+        { id: "pt6a12", ej: 4, q: "Ej. 4: área encerrada", tipo: "num", v: 9, pista: "F(x) = −2x³/3 + 3x² entre 0 y 3.", sol: ["F(3) − F(0) = 27 − 18 = <b>9</b>"] },
+      ] },
+      { titulo: "Nivel 3 · con trampas", nota: "Cuál está arriba puede cambiar de un tramo a otro; el menos delante de un paréntesis cambia todos los signos", items: [
+        { id: "pt6a13", ej: 5, q: "Ej. 5: cortes entre y = x³ e y = 3x² − 2x", tipo: "mc", ops: ["x = 0 y x = 1", "x = 0 y x = 2", "x = 0, x = 1 y x = 2", "x = 1 y x = 2"], ok: 2, pista: "x³ − 3x² + 2x = 0: sacá x factor común y resolvé la cuadrática que queda.", sol: ["x(x² − 3x + 2) = 0 → <b>x = 0, 1 y 2</b>"] },
+        { id: "pt6a14", ej: 5, q: "Ej. 5: entre x = 1 y x = 2, ¿cuál está arriba?", tipo: "mc", ops: ["La cúbica y = x³", "La parábola y = 3x² − 2x", "Están a la misma altura", "Depende del punto"], ok: 1, pista: "Evaluá las dos en x = 1,5.", sol: ["x³ = 3,375 y 3x² − 2x = 3,75 → <b>la parábola</b>"] },
+        { id: "pt6a15", ej: 5, q: "Ej. 5: integrando del tramo de 0 a 1 (arriba − abajo)", tipo: "expr", f: x => x ** 3 - 3 * x ** 2 + 2 * x, pista: "Entre 0 y 1 está arriba la cúbica.", sol: ["x³ − (3x² − 2x) = <b>x³ − 3x² + 2x</b>"] },
+        { id: "pt6a16", ej: 5, q: "Ej. 5: área total encerrada", tipo: "frac", v: [1, 2], pista: "Dos tramos, cada uno vale 1/4.", sol: ["1/4 + 1/4 = <b>1/2</b>"] },
+        { id: "pt6a17", ej: 6, q: "Ej. 6: cortes entre y = −x² + x + 6 e y = x² − x − 6", tipo: "mc", ops: ["x = −3 y x = 2", "x = −2 y x = 3", "x = −2 y x = 6", "x = −6 y x = 1"], ok: 1, pista: "Igualá: x² − x − 6 = 0. Resolvente.", sol: ["(1 ± 5)/2 → <b>x = −2 y x = 3</b>"] },
+        { id: "pt6a18", ej: 6, q: "Ej. 6: el integrando (arriba − abajo), simplificado", tipo: "expr", f: x => -2 * x ** 2 + 2 * x + 12, pista: "Arriba es −x² + x + 6. −(x² − x − 6) = −x² + x + 6.", sol: ["<b>−2x² + 2x + 12</b>"] },
+        { id: "pt6a19", ej: 6, q: "Ej. 6: área encerrada", tipo: "frac", v: [125, 3], pista: "F(x) = −2x³/3 + x² + 12x. F(3) = 27; F(−2) = −44/3.", sol: ["27 + 44/3 = <b>125/3</b>"] },
+      ] },
+    ],
+  },
+  pt5: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Son seis ejercicios en tres niveles: guiado (1 punto cada uno), como el final (1,5 puntos) y con trampas (2 puntos). Recién al terminar cargá tus resultados abajo y después mirá la resolución. Usá calculadora en los ejercicios con e.",
+    origen: "Mini-simulacro del Ej. 5 del final: integración por partes y área bajo la curva. Para elegir u usá ILATE: Inversas, Logarítmicas, Algebraicas, Trigonométricas, Exponenciales (la que aparece primero en la lista es u). Las trampas del nivel 3 son las que te salieron mal: el signo del área cuando la función es negativa, un menos delante de un paréntesis y terminar la evaluación con los dos límites.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular ∫ x·eˣ dx por partes.",
+        res: `<p>Con ILATE: x es <b>A</b>lgebraica y eˣ es <b>E</b>xponencial. La A viene antes que la E, así que <b>u = x</b> y dv = eˣ dx.</p>
+              <p>Entonces du = dx y v = eˣ.</p>
+              <p>Fórmula: ∫ u dv = u·v − ∫ v du → ∫ x·eˣ dx = x·eˣ − ∫ eˣ dx = x·eˣ − eˣ + C = <b>(x − 1)·eˣ + C</b>.</p>
+              <p>Verificación: derivo (x − 1)eˣ → 1·eˣ + (x − 1)eˣ = x·eˣ ✓.</p>
+              <p class="ojo"><b>Error típico:</b> elegir u = eˣ. Entonces v = x²/2 y la integral que queda (∫ x²/2 · eˣ dx) es más difícil que la de antes. Si al elegir u la integral nueva se complica, elegiste al revés.</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular el área bajo f(x) = x·eˣ entre x = 0 y x = 1.",
+        res: `<p>En [0 ; 1], x ≥ 0 y eˣ &gt; 0, así que f ≥ 0: el área es la integral tal cual.</p>
+              <p>Primitiva (ejercicio 1): F(x) = (x − 1)eˣ.</p>
+              <p>F(1) = (1 − 1)·e = 0. F(0) = (0 − 1)·e⁰ = −1.</p>
+              <p>Área = F(1) − F(0) = 0 − (−1) = <b>1</b>.</p>
+              <p class="ojo"><b>Error típico:</b> dejar la cuenta en F(1) = 0 y olvidarte de F(0). La evaluación se termina siempre con <b>los dos límites</b>: F(b) − F(a).</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular el área bajo la curva de f(x) = −x·eˣ entre x = −3 y x = 0. Dar la primitiva y el valor del área con calculadora.",
+        res: `<p>Primero el signo: en [−3 ; 0], x ≤ 0, entonces −x ≥ 0 y f ≥ 0. Está por encima del eje: el área es la integral.</p>
+              <p>Por partes (ILATE: x algebraica, eˣ exponencial → u = x): ∫ x·eˣ dx = (x − 1)eˣ. El menos de adelante se queda: ∫ −x·eˣ dx = −(x − 1)eˣ = <b>(1 − x)·eˣ + C</b>.</p>
+              <p>F(0) = (1 − 0)·e⁰ = 1.</p>
+              <p>F(−3) = (1 − (−3))·e⁻³ = 4e⁻³.</p>
+              <p>Área = F(0) − F(−3) = 1 − 4e⁻³ = 1 − 4/e³ ≈ 1 − 0,1991 = <b>0,8009</b>.</p>
+              <p class="ojo"><b>Error típico:</b> un menos delante de un paréntesis. −(x − 1)eˣ es (1 − x)eˣ, no (−x − 1)eˣ. Distribuí el signo a <b>todo</b> lo que está adentro.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular el área bajo f(x) = x·cos x entre x = 0 y x = π/2.",
+        res: `<p>Con ILATE: x es <b>A</b>lgebraica y cos x es <b>T</b>rigonométrica. La A va antes: u = x, dv = cos x dx → du = dx, v = sen x.</p>
+              <p>∫ x·cos x dx = x·sen x − ∫ sen x dx = x·sen x − (−cos x) = <b>x·sen x + cos x + C</b>.</p>
+              <p>Signo: en [0 ; π/2] el coseno es positivo y x ≥ 0, así que f ≥ 0.</p>
+              <p>F(π/2) = (π/2)·1 + 0 = π/2. F(0) = 0·0 + 1 = 1.</p>
+              <p>Área = π/2 − 1 ≈ <b>0,5708</b>.</p>
+              <p class="ojo"><b>Error típico:</b> el signo de −∫ sen x dx. La integral de sen x es −cos x, y con el menos de la fórmula queda +cos x. Verificá derivando: (x·sen x + cos x)′ = sen x + x·cos x − sen x = x·cos x ✓.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea f(x) = x·cos x en [0 ; π]. Indicar en qué x del intervalo f cambia de signo, calcular la integral ∫ de 0 a π de x·cos x dx y calcular el <b>área</b> encerrada entre f y el eje x.",
+        res: `<p>Primitiva (ejercicio 4): F(x) = x·sen x + cos x. Valores: F(0) = 1, F(π/2) = π/2, F(π) = π·0 + (−1) = −1.</p>
+              <p>Cambio de signo: x·cos x = 0 en (0 ; π] solo si cos x = 0 → <b>x = π/2</b>. En [0 ; π/2] f ≥ 0 y en [π/2 ; π] f ≤ 0.</p>
+              <p>Integral (con signo): F(π) − F(0) = −1 − 1 = <b>−2</b>. Esto <b>no</b> es el área: una parte suma y la otra resta.</p>
+              <p>Área = ∫ de 0 a π/2 (f) − ∫ de π/2 a π (f), partiendo el intervalo:</p>
+              <p>• de 0 a π/2: F(π/2) − F(0) = π/2 − 1.</p>
+              <p>• de π/2 a π: F(π) − F(π/2) = −1 − π/2 (negativa) → su área es 1 + π/2.</p>
+              <p>Área total = (π/2 − 1) + (1 + π/2) = <b>π</b> ≈ 3,1416.</p>
+              <p class="ojo"><b>Error típico:</b> dar −2 como área. Un área nunca es negativa. Cuando la función cambia de signo, hay que buscar dónde corta el eje, partir el intervalo y poner el signo contrario a la parte que quedó debajo del eje.</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea f(x) = x·eˣ en [−3 ; 1]. Calcular con calculadora la integral ∫ de −3 a 1 de x·eˣ dx y el <b>área</b> encerrada entre f y el eje x.",
+        res: `<p>Primitiva (ejercicio 1): F(x) = (x − 1)eˣ.</p>
+              <p>Signo: f = x·eˣ tiene el signo de x. En [−3 ; 0] es negativa (debajo del eje) y en [0 ; 1] es positiva. Hay que partir en x = 0.</p>
+              <p>Valores: F(1) = 0. F(0) = −1. F(−3) = (−3 − 1)e⁻³ = <b>−4e⁻³</b> ≈ −0,1991.</p>
+              <p>Integral con signo: F(1) − F(−3) = 0 − (−4e⁻³) = 4e⁻³ ≈ <b>0,1991</b>.</p>
+              <p>Parte de −3 a 0: F(0) − F(−3) = −1 + 4e⁻³ ≈ −0,8009 (negativa) → área 1 − 4e⁻³ ≈ 0,8009.</p>
+              <p>Parte de 0 a 1: F(1) − F(0) = 0 − (−1) = 1.</p>
+              <p>Área total = (1 − 4e⁻³) + 1 = 2 − 4e⁻³ ≈ <b>1,8009</b>.</p>
+              <p class="ojo"><b>Error típico:</b> perder el signo al restar F(−3): F(1) − F(−3) = 0 <b>− (−4e⁻³)</b> = +4e⁻³ (un menos delante de un paréntesis cambia el signo de lo de adentro). Y después, no dar 0,1991 como área: la parte debajo del eje se suma con el signo cambiado.</p>` },
+    ],
+    grupos: [
+      { titulo: "Nivel 1 · guiado", nota: "Primitiva sin el + C. Escribí e^x para eˣ, por ejemplo (x-1)e^x", items: [
+        { id: "pt5a1", ej: 1, q: "Ej. 1: ∫ x·eˣ dx = … (sin + C)", tipo: "expr", f: x => (x - 1) * Math.exp(x), salvoConstante: true, pista: "ILATE: u = x, dv = eˣ dx. Queda x·eˣ − ∫ eˣ dx.", sol: ["u = x, v = eˣ → x·eˣ − eˣ = <b>(x − 1)eˣ + C</b>"] },
+        { id: "pt5a2", ej: 2, q: "Ej. 2: área bajo x·eˣ entre 0 y 1", tipo: "num", v: 1, pista: "F(x) = (x − 1)eˣ. Calculá F(1) − F(0).", sol: ["F(1) − F(0) = 0 − (−1) = <b>1</b>"] },
+      ] },
+      { titulo: "Nivel 2 · como el final", nota: "Con e usá decimales (error máximo 0,005). Con π podés escribir pi", items: [
+        { id: "pt5a3", ej: 3, q: "Ej. 3: ∫ −x·eˣ dx = … (sin + C; escribí e^x)", tipo: "expr", f: x => (1 - x) * Math.exp(x), salvoConstante: true, pista: "Es el opuesto de la primitiva de x·eˣ: −(x − 1)eˣ.", sol: ["−(x − 1)eˣ = <b>(1 − x)eˣ + C</b>"] },
+        { id: "pt5a4", ej: 3, q: "Ej. 3: área bajo −x·eˣ entre −3 y 0 (decimal)", tipo: "num", v: 1 - 4 * Math.exp(-3), tol: 0.005, pista: "F(0) − F(−3) con F(x) = (1 − x)eˣ. F(−3) = 4e⁻³.", sol: ["1 − 4e⁻³ ≈ <b>0,8009</b>"] },
+        { id: "pt5a5", ej: 4, q: "Ej. 4: una primitiva de x·cos x es…", tipo: "mc", ops: ["x·sen x − cos x", "x·sen x + cos x", "x·cos x + sen x", "−x·sen x + cos x"], ok: 1, pista: "u = x, dv = cos x dx. Derivá cada opción para controlar.", sol: ["x·sen x − ∫ sen x dx = <b>x·sen x + cos x</b>"] },
+        { id: "pt5a6", ej: 4, q: "Ej. 4: área bajo x·cos x entre 0 y π/2 (exacto con pi o decimal)", tipo: "num", v: Math.PI / 2 - 1, tol: 0.005, pista: "F(π/2) − F(0) = π/2 − 1.", sol: ["π/2 − 1 ≈ <b>0,5708</b>"] },
+      ] },
+      { titulo: "Nivel 3 · con trampas", nota: "Cuidado con el signo del área y con la evaluación en los dos límites", items: [
+        { id: "pt5a7", ej: 5, q: "Ej. 5: ¿en qué x de (0 ; π) cambia de signo x·cos x?", tipo: "mc", ops: ["x = π/4", "x = π/2", "x = π", "En ninguno"], ok: 1, pista: "x·cos x = 0 con x ≠ 0 pide cos x = 0.", sol: ["cos x = 0 → <b>x = π/2</b>"] },
+        { id: "pt5a8", ej: 5, q: "Ej. 5: ∫ de 0 a π de x·cos x dx (con signo)", tipo: "num", v: -2, pista: "F(π) − F(0) con F = x·sen x + cos x. F(π) = −1 y F(0) = 1.", sol: ["−1 − 1 = <b>−2</b>"] },
+        { id: "pt5a9", ej: 5, q: "Ej. 5: área entre x·cos x y el eje x, de 0 a π (exacto con pi o decimal)", tipo: "num", v: Math.PI, tol: 0.005, pista: "Partí en π/2 y cambiá el signo de la parte que queda debajo del eje.", sol: ["(π/2 − 1) + (1 + π/2) = <b>π</b>"] },
+        { id: "pt5a10", ej: 6, q: "Ej. 6: ∫ de −3 a 1 de x·eˣ dx (con signo, decimal)", tipo: "num", v: 4 * Math.exp(-3), tol: 0.005, pista: "F(1) − F(−3) = 0 − (−4e⁻³).", sol: ["4e⁻³ ≈ <b>0,1991</b>"] },
+        { id: "pt5a11", ej: 6, q: "Ej. 6: área entre x·eˣ y el eje x, de −3 a 1 (decimal)", tipo: "num", v: 2 - 4 * Math.exp(-3), tol: 0.005, pista: "Partí en x = 0: de −3 a 0 está debajo del eje (cambiá el signo).", sol: ["(1 − 4e⁻³) + 1 = 2 − 4e⁻³ ≈ <b>1,8009</b>"] },
+      ] },
+    ],
+  },
+  pt4: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Los dos primeros ejercicios son guiados (nivel 1), los dos siguientes son como el final (nivel 2) y los dos últimos tienen las trampas que te salieron mal (nivel 3). En cada uno terminá Barrow: F(b) − F(a). Recién al terminar cargá tus resultados abajo para corregirlos y después mirá la resolución. Las fracciones escribilas como 50/3 y los negativos con el signo menos.",
+    origen: "Mini-simulacro del tipo de ejercicio 4 del final: integral definida con la regla de Barrow. Son 6 ejercicios en tres niveles (guiado, como el final y con trampas) que suman 9 puntos; se aprueba con 5,4.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular con la regla de Barrow: ∫ de 1 a 3 de (x² + 2x) dx.",
+        res: `<p>Primitiva: F(x) = x³/3 + x² (x² → x³/3 y 2x → x²).</p>
+              <p>F(3) = 27/3 + 9 = 9 + 9 = <b>18</b>.</p>
+              <p>F(1) = 1/3 + 1 = <b>4/3</b>.</p>
+              <p>Barrow: F(3) − F(1) = 18 − 4/3 = 54/3 − 4/3 = <b>50/3</b>.</p>
+              <p class="ojo"><b>Error típico:</b> quedarte en F(3) y no restar F(1). Barrow siempre es F(b) − F(a): las dos evaluaciones y la resta.</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular con la regla de Barrow: ∫ de −1 a 2 de (3x² − 2x) dx.",
+        res: `<p>Primitiva: F(x) = x³ − x² (3x² → x³ y −2x → −x²).</p>
+              <p>F(2) = 8 − 4 = <b>4</b>.</p>
+              <p>F(−1) = (−1)³ − (−1)² = −1 − 1 = <b>−2</b>.</p>
+              <p>Barrow: F(2) − F(−1) = 4 − (−2) = 4 + 2 = <b>6</b>.</p>
+              <p class="ojo"><b>Error típico:</b> restar mal el valor negativo: 4 − (−2) es 4 + 2 = 6, no 2. Escribí el paréntesis.</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular con la regla de Barrow: ∫ de −2 a 1 de −(x − 2)(x + 3) dx. (Primero distribuí.)",
+        res: `<p>Distribuyo primero: (x − 2)(x + 3) = x² + 3x − 2x − 6 = x² + x − 6. Con el menos de adelante, que cambia el signo de <b>todos</b> los términos: −x² − x + 6.</p>
+              <p>Primitiva: F(x) = −x³/3 − x²/2 + 6x.</p>
+              <p>F(1) = −1/3 − 1/2 + 6 = −2/6 − 3/6 + 36/6 = <b>31/6</b>.</p>
+              <p>F(−2) = −(−8)/3 − 4/2 + 6(−2) = 8/3 − 2 − 12 = 8/3 − 14 = <b>−34/3</b>.</p>
+              <p>Barrow: F(1) − F(−2) = 31/6 − (−34/3) = 31/6 + 68/6 = 99/6 = <b>33/2</b>.</p>
+              <p class="ojo"><b>Error típico:</b> aplicar el menos de adelante solo al primer término (−x² + x − 6). Un menos delante de un producto o paréntesis cambia el signo de todo lo que está adentro.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular con la regla de Barrow: ∫ de −2 a 2 de (x³ − x² − 4x + 4) dx.",
+        res: `<p>Primitiva: F(x) = x⁴/4 − x³/3 − 2x² + 4x.</p>
+              <p>F(2) = 16/4 − 8/3 − 2·4 + 4·2 = 4 − 8/3 − 8 + 8 = 4 − 8/3 = <b>4/3</b>.</p>
+              <p>F(−2) = (−2)⁴/4 − (−2)³/3 − 2·(−2)² + 4·(−2) = 16/4 + 8/3 − 8 − 8 = 4 + 8/3 − 16 = −12 + 8/3 = <b>−28/3</b>.</p>
+              <p>Barrow: F(2) − F(−2) = 4/3 − (−28/3) = 4/3 + 28/3 = 32/3.</p>
+              <p>Resultado: <b>32/3</b> (≈ 10,67).</p>
+              <p class="ojo"><b>Error típico:</b> escribir −2⁴ en lugar de (−2)⁴: da −16 en vez de 16. Con un número negativo elevado a una potencia, siempre entre paréntesis.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Calcular con la regla de Barrow: ∫ de −2 a 3 de (x³ − 3x² + 2) dx.",
+        res: `<p>Primitiva: F(x) = x⁴/4 − x³ + 2x.</p>
+              <p>F(3) = 81/4 − 27 + 6 = 81/4 − 21 = 81/4 − 84/4 = <b>−3/4</b>.</p>
+              <p>F(−2) = <b>(−2)⁴</b>/4 − <b>(−2)³</b> + 2(−2) = 16/4 − (−8) − 4 = 4 + 8 − 4 = <b>8</b>.</p>
+              <p>Barrow: F(3) − F(−2) = −3/4 − 8 = −3/4 − 32/4 = <b>−35/4</b>.</p>
+              <p class="ojo"><b>Error típico:</b> tres trampas juntas: (−2)⁴ = 16 y no −16; −(−2)³ = −(−8) = +8 (el menos del término por el menos del cubo); y terminar la resta F(3) − F(−2) en lugar de quedarte en F(3).</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea f(x) = x² − 2x − 3. Calcular con la regla de Barrow las integrales de f entre 0 y 3, entre 3 y 4 y entre 0 y 4.",
+        res: `<p>Primitiva: F(x) = x³/3 − x² − 3x. Valores: F(0) = 0, F(3) = 9 − 9 − 9 = <b>−9</b> y F(4) = 64/3 − 16 − 12 = 64/3 − 28 = <b>−20/3</b>.</p>
+              <p>Entre 0 y 3: F(3) − F(0) = <b>−9</b>. Es negativa porque f = (x + 1)(x − 3) está por debajo del eje entre −1 y 3.</p>
+              <p>Entre 3 y 4: F(4) − F(3) = −20/3 − (−9) = −20/3 + 27/3 = <b>7/3</b>. Es positiva: pasado x = 3, f está por encima del eje.</p>
+              <p>Entre 0 y 4: F(4) − F(0) = <b>−20/3</b>, que también es −9 + 7/3 = −27/3 + 7/3 = −20/3 ✓.</p>
+              <p class="ojo"><b>Error típico:</b> como la integral cambia de signo, dos partes se compensan: no confundas la integral con el área. La integral suma con signo (lo de abajo del eje resta); el área sería 9 + 7/3 si se pidiera.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Las fracciones como 50/3 y los negativos con el signo menos (por ejemplo -35/4)", items: [
+        { id: "pt4a", ej: 1, q: "Ej. 1: F(3), con F la primitiva de x² + 2x (sin constante)", tipo: "num", v: 18, pista: "F(x) = x³/3 + x².", sol: ["27/3 + 9 = <b>18</b>"] },
+        { id: "pt4b", ej: 1, q: "Ej. 1: F(1)", tipo: "num", v: 4 / 3, pista: "1/3 + 1.", sol: ["<b>4/3</b>"] },
+        { id: "pt4c", ej: 1, q: "Ej. 1: resultado de la integral entre 1 y 3", tipo: "num", v: 50 / 3, pista: "F(3) − F(1).", sol: ["18 − 4/3 = <b>50/3</b>"] },
+        { id: "pt4d", ej: 2, q: "Ej. 2: F(−1), con F la primitiva de 3x² − 2x (sin constante)", tipo: "num", v: -2, pista: "F(x) = x³ − x². (−1)³ = −1 y (−1)² = 1.", sol: ["−1 − 1 = <b>−2</b>"] },
+        { id: "pt4e", ej: 2, q: "Ej. 2: resultado de la integral entre −1 y 2", tipo: "num", v: 6, pista: "F(2) − F(−1) = 4 − (−2).", sol: ["4 + 2 = <b>6</b>"] },
+        { id: "pt4f", ej: 3, q: "Ej. 3: −(x − 2)(x + 3) ya distribuido, como expresión en x", tipo: "expr", f: x => -(x * x) - x + 6, pista: "(x − 2)(x + 3) = x² + x − 6. Cambiale el signo a todo.", sol: ["<b>−x² − x + 6</b>"] },
+        { id: "pt4g", ej: 3, q: "Ej. 3: F(1), con F(x) = −x³/3 − x²/2 + 6x", tipo: "num", v: 31 / 6, pista: "−1/3 − 1/2 + 6, común denominador 6.", sol: ["−2/6 − 3/6 + 36/6 = <b>31/6</b>"] },
+        { id: "pt4h", ej: 3, q: "Ej. 3: F(−2)", tipo: "num", v: -34 / 3, pista: "−(−2)³/3 − (−2)²/2 + 6(−2) = 8/3 − 2 − 12.", sol: ["8/3 − 14 = <b>−34/3</b>"] },
+        { id: "pt4i", ej: 3, q: "Ej. 3: resultado de la integral entre −2 y 1", tipo: "num", v: 33 / 2, pista: "F(1) − F(−2) = 31/6 + 68/6.", sol: ["99/6 = <b>33/2</b>"] },
+        { id: "pt4j", ej: 4, q: "Ej. 4: F(2), con F(x) = x⁴/4 − x³/3 − 2x² + 4x", tipo: "num", v: 4 / 3, pista: "4 − 8/3 − 8 + 8.", sol: ["<b>4/3</b>"] },
+        { id: "pt4k", ej: 4, q: "Ej. 4: F(−2)", tipo: "num", v: -28 / 3, pista: "(−2)⁴ = 16 y (−2)³ = −8: cuidá los signos.", sol: ["4 + 8/3 − 8 − 8 = <b>−28/3</b>"] },
+        { id: "pt4l", ej: 4, q: "Ej. 4: resultado de la integral entre −2 y 2", tipo: "num", v: 32 / 3, pista: "F(2) − F(−2) = 4/3 + 28/3.", sol: ["<b>32/3</b>"] },
+        { id: "pt4m", ej: 5, q: "Ej. 5: F(3), con F(x) = x⁴/4 − x³ + 2x", tipo: "num", v: -3 / 4, pista: "81/4 − 27 + 6.", sol: ["81/4 − 21 = <b>−3/4</b>"] },
+        { id: "pt4n", ej: 5, q: "Ej. 5: F(−2)", tipo: "num", v: 8, pista: "(−2)⁴/4 − (−2)³ + 2(−2) = 4 + 8 − 4.", sol: ["<b>8</b>"] },
+        { id: "pt4o", ej: 5, q: "Ej. 5: resultado de la integral entre −2 y 3", tipo: "num", v: -35 / 4, pista: "F(3) − F(−2) = −3/4 − 8.", sol: ["−3/4 − 32/4 = <b>−35/4</b>"] },
+        { id: "pt4p", ej: 6, q: "Ej. 6: integral de x² − 2x − 3 entre 0 y 3", tipo: "num", v: -9, pista: "F(x) = x³/3 − x² − 3x. F(3) − F(0).", sol: ["9 − 9 − 9 = <b>−9</b>"] },
+        { id: "pt4q", ej: 6, q: "Ej. 6: integral de x² − 2x − 3 entre 3 y 4", tipo: "num", v: 7 / 3, pista: "F(4) − F(3) con F(4) = −20/3.", sol: ["−20/3 + 9 = <b>7/3</b>"] },
+        { id: "pt4r", ej: 6, q: "Ej. 6: integral de x² − 2x − 3 entre 0 y 4", tipo: "num", v: -20 / 3, pista: "F(4) − F(0). También es la suma de las dos anteriores.", sol: ["<b>−20/3</b>"] },
+      ] },
+    ],
+  },
+  pt3: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Los dos primeros ejercicios son guiados (nivel 1), los dos siguientes son como el final (nivel 2) y los dos últimos tienen las trampas que te salieron mal (nivel 3). Verificá cada resultado derivando, como en el examen. Recién al terminar cargá tus resultados abajo para corregirlos y después mirá la resolución. Las primitivas escribilas sin el + C (por ejemplo 2x^3-1/x).",
+    origen: "Mini-simulacro del tipo de ejercicio 3 del final: integral indefinida (propiedades de potencias, sustitución lineal y u′/u con logaritmo). Son 6 ejercicios en tres niveles (guiado, como el final y con trampas) que suman 9 puntos; se aprueba con 5,4.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular ∫ 5·eˣ·e³ dx y verificar derivando.",
+        res: `<p>Propiedad de potencias de igual base: eᵃ·eᵇ = eᵃ⁺ᵇ. Entonces eˣ·e³ = e<sup>x+3</sup> y la integral queda ∫ 5e<sup>x+3</sup> dx.</p>
+              <p>Con u = x + 3 es du = dx, así que la primitiva de e<sup>x+3</sup> es ella misma. El 5 sale multiplicando:</p>
+              <p>∫ 5·eˣ·e³ dx = <b>5e<sup>x+3</sup> + C</b>.</p>
+              <p>Verificación: (5e<sup>x+3</sup>)′ = 5e<sup>x+3</sup>·1 = 5·eˣ·e³ ✓.</p>
+              <p class="ojo"><b>Error típico:</b> multiplicar los exponentes (e<sup>3x</sup>). Cuando se multiplican potencias de la misma base, los exponentes se <b>suman</b>.</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Calcular ∫ (6x² + 1/x²) dx y verificar derivando.",
+        res: `<p>Reescribo con potencias: 1/x² = x⁻². Entonces la integral es ∫ (6x² + x⁻²) dx.</p>
+              <p>Término a término (se suma 1 al exponente y se divide por el nuevo): ∫6x² dx = 6x³/3 = 2x³ y ∫x⁻² dx = x⁻¹/(−1) = −1/x.</p>
+              <p>Resultado: <b>2x³ − 1/x + C</b>.</p>
+              <p>Verificación: (2x³ − x⁻¹)′ = 6x² + x⁻² = 6x² + 1/x² ✓.</p>
+              <p class="ojo"><b>Error típico:</b> escribir x⁻¹/(−1) como +1/x. Dividir por −1 cambia el signo: queda −1/x.</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular ∫ 2e⁻ˣ·e²⁺³ˣ dx y verificar derivando.",
+        res: `<p>Primero junto las potencias: e<sup>−x</sup>·e<sup>2+3x</sup> = e<sup>−x+2+3x</sup> = e<sup>2x+2</sup>. La integral queda ∫ 2e<sup>2x+2</sup> dx.</p>
+              <p>Sustitución: u = 2x + 2 → du = 2 dx. El 2 de adelante con el dx es justo du: ∫ eᵘ du = eᵘ.</p>
+              <p>Resultado: <b>e<sup>2x+2</sup> + C</b>.</p>
+              <p>Verificación: (e<sup>2x+2</sup>)′ = e<sup>2x+2</sup>·2 = 2e<sup>2x+2</sup> = 2e⁻ˣ·e²⁺³ˣ ✓ (la cadena aporta el ·2).</p>
+              <p class="ojo"><b>Error típico:</b> quedarte con 2e<sup>2x+2</sup>. Al derivar eso aparece un 4: la integral de e<sup>2x+2</sup> lleva dividido por 2, y ese 2 cancela el 2 de adelante.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Calcular ∫ 3(1 + 3x)² dx y verificar derivando.",
+        res: `<p>Sustitución: u = 1 + 3x → du = 3 dx. El 3 de adelante con el dx es justo du.</p>
+              <p>∫ u² du = u³/3. Volviendo a x:</p>
+              <p><b>(1 + 3x)³/3 + C</b>.</p>
+              <p>Verificación: derivo (1 + 3x)³/3 → 3(1 + 3x)²·3/3 = 3(1 + 3x)² ✓ (la cadena aporta el ·3 de adentro).</p>
+              <p class="ojo"><b>Error típico:</b> quedarte con (1 + 3x)³ sin dividir por 3, como si adentro hubiera una x sola. Al derivar aparece un 9 en lugar del 3 de adelante. La verificación derivando lo detecta.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Calcular ∫ (4 − 2x)³ dx. Después verificá derivando tu resultado F y calculá F′(1).",
+        res: `<p>Sustitución: u = 4 − 2x → du = −2 dx → dx = −du/2.</p>
+              <p>∫ u³·(−du/2) = −(1/2)·u⁴/4 = −u⁴/8. Volviendo a x:</p>
+              <p><b>−(4 − 2x)⁴/8 + C</b>.</p>
+              <p>Verificación: F′(x) = −4(4 − 2x)³·(−2)/8 = 8(4 − 2x)³/8 = (4 − 2x)³ ✓. En x = 1: F′(1) = (4 − 2)³ = 2³ = <b>8</b>.</p>
+              <p class="ojo"><b>Error típico:</b> el 2 de adentro tiene un menos: la derivada de 4 − 2x es −2, no 2. Si te olvidás ese signo, el resultado te queda (4 − 2x)⁴/8, con el signo cambiado, y al derivar te da −(4 − 2x)³.</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Calcular ∫ (6x − 3)/(x² − x + 2) dx. Después verificá derivando tu resultado F y calculá F′(1).",
+        res: `<p>Reconozco la forma u′/u: el denominador es u = x² − x + 2 y su derivada es u′ = 2x − 1. El numerador no es u′ sino 6x − 3 = <b>3</b>(2x − 1) = 3u′.</p>
+              <p>Entonces ∫ 3u′/u dx = 3·ln|u| + C. Como x² − x + 2 nunca es negativo (su discriminante 1 − 8 es negativo), no hace falta el valor absoluto:</p>
+              <p><b>3·ln(x² − x + 2) + C</b>.</p>
+              <p>Verificación: F′(x) = 3·(2x − 1)/(x² − x + 2) = (6x − 3)/(x² − x + 2) ✓. En x = 1: F′(1) = (6 − 3)/(1 − 1 + 2) = 3/2 = <b>1,5</b>.</p>
+              <p class="ojo"><b>Error típico:</b> escribir ln(x² − x + 2) y olvidar el 3 (la derivada de lo de adentro no es 6x − 3 sino 2x − 1). Siempre comparás: ¿el numerador es exactamente u′ o un múltiplo? Si es un múltiplo, ese número sale afuera.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Las primitivas sin el + C; las potencias con ^ (por ejemplo (1+3x)^3/3); las fracciones como 3/2", items: [
+        { id: "pt3a", ej: 1, q: "Ej. 1: ∫ 5·eˣ·e³ dx = …", tipo: "mc", ops: ["5e<sup>3x</sup> + C", "5e<sup>x+3</sup> + C", "5e<sup>x</sup> + 3 + C", "e<sup>5x+3</sup> + C"], ok: 1, pista: "eˣ·e³ = e<sup>x+3</sup>: los exponentes se suman.", sol: ["eˣ·e³ = e<sup>x+3</sup>", "<b>5e<sup>x+3</sup> + C</b>"] },
+        { id: "pt3b", ej: 2, q: "Ej. 2: ∫ (6x² + 1/x²) dx = … (sin el + C)", tipo: "expr", f: x => 2 * x ** 3 - 1 / x, salvoConstante: true, pista: "1/x² = x⁻². ∫x⁻² dx = x⁻¹/(−1).", sol: ["6x³/3 = 2x³ y x⁻¹/(−1) = −1/x", "<b>2x³ − 1/x + C</b>"] },
+        { id: "pt3c", ej: 3, q: "Ej. 3: ∫ 2e⁻ˣ·e²⁺³ˣ dx = …", tipo: "mc", ops: ["2e<sup>2x+2</sup> + C", "e<sup>2x+2</sup> + C", "e<sup>2x+2</sup>/2 + C", "e<sup>2x</sup> + C"], ok: 1, pista: "Juntá los exponentes: −x + 2 + 3x = 2x + 2. Después u = 2x + 2, du = 2dx.", sol: ["e<sup>−x</sup>·e<sup>2+3x</sup> = e<sup>2x+2</sup>", "u = 2x + 2, du = 2 dx", "<b>e<sup>2x+2</sup> + C</b>"] },
+        { id: "pt3d", ej: 4, q: "Ej. 4: ∫ 3(1 + 3x)² dx = … (sin el + C)", tipo: "expr", f: x => (1 + 3 * x) ** 3 / 3, salvoConstante: true, pista: "u = 1 + 3x, du = 3 dx. Queda ∫u² du.", sol: ["∫u² du = u³/3", "<b>(1 + 3x)³/3 + C</b>"] },
+        { id: "pt3e", ej: 5, q: "Ej. 5: ∫ (4 − 2x)³ dx = … (sin el + C)", tipo: "expr", f: x => -((4 - 2 * x) ** 4) / 8, salvoConstante: true, pista: "u = 4 − 2x, dx = −du/2. −(1/2)·u⁴/4.", sol: ["dx = −du/2", "−(1/2)·u⁴/4 = −u⁴/8", "<b>−(4 − 2x)⁴/8 + C</b>"] },
+        { id: "pt3f", ej: 5, q: "Ej. 5: verificación, F′(1) de tu resultado", tipo: "num", v: 8, pista: "F′(x) tiene que dar (4 − 2x)³. Reemplazá x = 1.", sol: ["F′(1) = (4 − 2)³ = <b>8</b>"] },
+        { id: "pt3g", ej: 6, q: "Ej. 6: ∫ (6x − 3)/(x² − x + 2) dx = …", tipo: "mc", ops: ["ln(x² − x + 2) + C", "3 ln(x² − x + 2) + C", "(6x − 3)·ln(x² − x + 2) + C", "3/(x² − x + 2) + C"], ok: 1, pista: "u = x² − x + 2, u′ = 2x − 1. El numerador es 3u′.", sol: ["6x − 3 = 3(2x − 1) = 3u′", "<b>3 ln(x² − x + 2) + C</b>"] },
+        { id: "pt3h", ej: 6, q: "Ej. 6: verificación, F′(1) de tu resultado", tipo: "num", v: 1.5, pista: "F′(x) tiene que dar (6x − 3)/(x² − x + 2). Reemplazá x = 1.", sol: ["(6 − 3)/(1 − 1 + 2) = <b>3/2</b>"] },
+      ] },
+    ],
+  },
+  pt2: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Los dos primeros ejercicios son guiados (nivel 1), los dos siguientes son como el final (nivel 2) y los dos últimos tienen las trampas que te salieron mal (nivel 3). En cada uno hallá la pendiente, el punto y las dos ecuaciones. Recién al terminar cargá tus resultados abajo para corregirlos y después mirá la resolución. Las ecuaciones escribilas como -8x+12 o x/8+12, con las fracciones como 31/8.",
+    origen: "Mini-simulacro del tipo de ejercicio 2 del final: recta tangente y recta normal. Son 6 ejercicios en tres niveles (guiado, como el final y con trampas) que suman 9 puntos; se aprueba con 5,4.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Sea f(x) = x² − 3x + 1. Hallar la pendiente, el punto y las ecuaciones de la recta tangente y de la recta normal en x = 2.",
+        res: `<p>Punto: f(2) = 2² − 3·2 + 1 = 4 − 6 + 1 = −1 → el punto es (2 ; −1).</p>
+              <p>Derivada: f′(x) = 2x − 3. Pendiente de la tangente: m = f′(2) = 4 − 3 = <b>1</b>.</p>
+              <p>Tangente: y − (−1) = 1·(x − 2) → y + 1 = x − 2 → <b>y = x − 3</b>.</p>
+              <p>Normal: pendiente −1/m = −1/1 = −1. Entonces y + 1 = −1·(x − 2) → y + 1 = −x + 2 → <b>y = −x + 1</b>.</p>
+              <p class="ojo"><b>Error típico:</b> escribir y − (−1) como y − 1. Con el punto (2 ; −1), el menos del −1 se transforma en un +: es y + 1.</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Sea f(x) = (x − 1)(x + 3). Hallar la pendiente, el punto y las ecuaciones de la recta tangente y de la recta normal en x = −2.",
+        res: `<p>Punto: f(−2) = (−2 − 1)(−2 + 3) = (−3)(1) = −3 → el punto es (−2 ; −3).</p>
+              <p>Derivada con la regla del producto: f′(x) = 1·(x + 3) + (x − 1)·1 = 2x + 2. Pendiente: m = f′(−2) = −4 + 2 = <b>−2</b>.</p>
+              <p>Tangente: y + 3 = −2(x + 2) → y + 3 = −2x − 4 → <b>y = −2x − 7</b>.</p>
+              <p>Normal: pendiente −1/(−2) = 1/2. Entonces y + 3 = (1/2)(x + 2) → y = x/2 + 1 − 3 → <b>y = x/2 − 2</b>.</p>
+              <p class="ojo"><b>Error típico:</b> en x = −2, escribir y − (−3) = −2(x − 2): el x₀ también es negativo, así que queda (x − (−2)) = (x + 2).</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Sea f(x) = (x − 4)/(x + 2). Hallar la pendiente, el punto y las ecuaciones de la recta tangente y de la recta normal en x = −1.",
+        res: `<p>Punto: f(−1) = (−1 − 4)/(−1 + 2) = −5/1 = −5 → el punto es (−1 ; −5).</p>
+              <p>Derivada con la regla del cociente: f′(x) = [1·(x + 2) − (x − 4)·1]/(x + 2)² = [x + 2 − x + 4]/(x + 2)² = 6/(x + 2)². Pendiente: m = f′(−1) = 6/1² = <b>6</b>.</p>
+              <p>Tangente: y + 5 = 6(x + 1) → y = 6x + 6 − 5 → <b>y = 6x + 1</b>.</p>
+              <p>Normal: pendiente −1/6. Entonces y + 5 = −(1/6)(x + 1) → y = −x/6 − 1/6 − 5 → <b>y = −x/6 − 31/6</b>.</p>
+              <p class="ojo"><b>Error típico:</b> en el numerador del cociente, olvidar el paréntesis: (x + 2) − (x − 4) = x + 2 − x + 4 = 6. Si escribís x + 2 − x − 4 perdés el signo del 4 y da −2.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Sea f(x) = (4 − 2x)². Hallar la pendiente, el punto y las ecuaciones de la recta tangente y de la recta normal en x = 1.",
+        res: `<p>Punto: f(1) = (4 − 2)² = 2² = 4 → el punto es (1 ; 4).</p>
+              <p>Derivada con la regla de la cadena: f′(x) = 2(4 − 2x)·(−2) = −4(4 − 2x). Pendiente: m = f′(1) = −4·2 = <b>−8</b>.</p>
+              <p>Tangente: y − 4 = −8(x − 1) → y = −8x + 8 + 4 → <b>y = −8x + 12</b>.</p>
+              <p>Normal: pendiente −1/(−8) = 1/8. Entonces y − 4 = (1/8)(x − 1) → y = x/8 − 1/8 + 4 → <b>y = x/8 + 31/8</b>.</p>
+              <p class="ojo"><b>Error típico:</b> derivar solo la potencia (2(4 − 2x)) y olvidar la derivada de lo de adentro, que es −2. Sin ese −2 la pendiente te da 4 en lugar de −8.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea f(x) = x³ + 12 − x² − 8x. Hallar la pendiente, el punto y las ecuaciones de la recta tangente y de la recta normal en x = 0.",
+        res: `<p>Primero ordeno, <b>sin perder términos</b>: f(x) = x³ − x² − 8x + 12.</p>
+              <p>Punto: f(0) = 12 → el punto es (0 ; 12).</p>
+              <p>Derivada: f′(x) = 3x² − 2x − 8. Pendiente: m = f′(0) = <b>−8</b>.</p>
+              <p>Tangente: y − 12 = −8(x − 0) → <b>y = −8x + 12</b>.</p>
+              <p>Normal: pendiente −1/(−8) = 1/8. Entonces y − 12 = (1/8)(x − 0) → <b>y = x/8 + 12</b>.</p>
+              <p class="ojo"><b>Error típico:</b> al ordenar, perder el −x² (la derivada queda sin el −2x) y quedarte sin escribir la ecuación de la normal. En x = 0 el término perdido no cambia la pendiente, pero en otro punto sí: acostumbrate a ordenar completo.</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea f(x) = −(2 − 3x)². Hallar la pendiente, el punto y las ecuaciones de la recta tangente y de la recta normal en x = 1.",
+        res: `<p>Punto: f(1) = −(2 − 3)² = −(−1)² = −1. El menos de adelante se aplica <b>después</b> de elevar al cuadrado: (−1)² = 1 y recién ahí el signo: −1. El punto es (1 ; −1).</p>
+              <p>Derivada: la cadena sobre (2 − 3x)² da 2(2 − 3x)·(−3); y el menos de adelante se mantiene: f′(x) = −2(2 − 3x)(−3) = 6(2 − 3x). Pendiente: m = f′(1) = 6·(−1) = <b>−6</b>.</p>
+              <p>Tangente: y + 1 = −6(x − 1) → y = −6x + 6 − 1 → <b>y = −6x + 5</b>.</p>
+              <p>Normal: pendiente −1/(−6) = 1/6. Entonces y + 1 = (1/6)(x − 1) → y = x/6 − 1/6 − 1 → <b>y = x/6 − 7/6</b>.</p>
+              <p class="ojo"><b>Error típico:</b> calcular −(−1)² como +1 (tratar el menos como parte de la base). Un menos delante de un paréntesis se aplica al final. Además, no te olvides del −3 de la derivada de lo de adentro.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Las ecuaciones como -8x+12 o x/8+12 (podés poner y=); las fracciones como 31/8", items: [
+        { id: "pt2a", ej: 1, q: "Ej. 1: pendiente de la tangente de x² − 3x + 1 en x = 2", tipo: "num", v: 1, pista: "f′(x) = 2x − 3, evaluá en 2.", sol: ["m = f′(2) = <b>1</b>"] },
+        { id: "pt2b", ej: 1, q: "Ej. 1: ordenada del punto, f(2)", tipo: "num", v: -1, pista: "f(2) = 4 − 6 + 1.", sol: ["f(2) = <b>−1</b>"] },
+        { id: "pt2c", ej: 1, q: "Ej. 1: recta tangente, y = …", tipo: "expr", f: x => x - 3, pista: "y − (−1) = 1·(x − 2).", sol: ["<b>y = x − 3</b>"] },
+        { id: "pt2d", ej: 1, q: "Ej. 1: recta normal, y = …", tipo: "expr", f: x => -x + 1, pista: "Pendiente −1/m = −1.", sol: ["<b>y = −x + 1</b>"] },
+        { id: "pt2e", ej: 2, q: "Ej. 2: pendiente de la tangente de (x − 1)(x + 3) en x = −2", tipo: "num", v: -2, pista: "Producto: f′(x) = (x + 3) + (x − 1) = 2x + 2.", sol: ["m = f′(−2) = <b>−2</b>"] },
+        { id: "pt2f", ej: 2, q: "Ej. 2: ordenada del punto, f(−2)", tipo: "num", v: -3, pista: "(−2 − 1)(−2 + 3).", sol: ["(−3)(1) = <b>−3</b>"] },
+        { id: "pt2g", ej: 2, q: "Ej. 2: recta tangente, y = …", tipo: "expr", f: x => -2 * x - 7, pista: "y + 3 = −2(x + 2).", sol: ["<b>y = −2x − 7</b>"] },
+        { id: "pt2h", ej: 2, q: "Ej. 2: recta normal, y = …", tipo: "expr", f: x => x / 2 - 2, pista: "Pendiente −1/(−2) = 1/2.", sol: ["<b>y = x/2 − 2</b>"] },
+        { id: "pt2i", ej: 3, q: "Ej. 3: pendiente de la tangente de (x − 4)/(x + 2) en x = −1", tipo: "num", v: 6, pista: "Cociente: [(x + 2) − (x − 4)]/(x + 2)².", sol: ["f′(x) = 6/(x + 2)² → m = <b>6</b>"] },
+        { id: "pt2j", ej: 3, q: "Ej. 3: ordenada del punto, f(−1)", tipo: "num", v: -5, pista: "(−1 − 4)/(−1 + 2).", sol: ["−5/1 = <b>−5</b>"] },
+        { id: "pt2k", ej: 3, q: "Ej. 3: recta tangente, y = …", tipo: "expr", f: x => 6 * x + 1, pista: "y + 5 = 6(x + 1).", sol: ["<b>y = 6x + 1</b>"] },
+        { id: "pt2l", ej: 3, q: "Ej. 3: recta normal, y = …", tipo: "expr", f: x => -x / 6 - 31 / 6, pista: "Pendiente −1/6; y + 5 = −(x + 1)/6.", sol: ["<b>y = −x/6 − 31/6</b>"] },
+        { id: "pt2m", ej: 4, q: "Ej. 4: pendiente de la tangente de (4 − 2x)² en x = 1", tipo: "num", v: -8, pista: "Cadena: 2(4 − 2x)·(−2).", sol: ["f′(1) = −4·2 = <b>−8</b>"] },
+        { id: "pt2n", ej: 4, q: "Ej. 4: ordenada del punto, f(1)", tipo: "num", v: 4, pista: "(4 − 2)².", sol: ["2² = <b>4</b>"] },
+        { id: "pt2o", ej: 4, q: "Ej. 4: recta tangente, y = …", tipo: "expr", f: x => -8 * x + 12, pista: "y − 4 = −8(x − 1).", sol: ["<b>y = −8x + 12</b>"] },
+        { id: "pt2p", ej: 4, q: "Ej. 4: recta normal, y = …", tipo: "expr", f: x => x / 8 + 31 / 8, pista: "Pendiente 1/8; y − 4 = (x − 1)/8.", sol: ["<b>y = x/8 + 31/8</b>"] },
+        { id: "pt2q", ej: 5, q: "Ej. 5: pendiente de la tangente de x³ + 12 − x² − 8x en x = 0", tipo: "num", v: -8, pista: "Ordená primero; f′(x) = 3x² − 2x − 8.", sol: ["f′(0) = <b>−8</b>"] },
+        { id: "pt2r", ej: 5, q: "Ej. 5: ordenada del punto, f(0)", tipo: "num", v: 12, pista: "Reemplazá x = 0.", sol: ["f(0) = <b>12</b>"] },
+        { id: "pt2s", ej: 5, q: "Ej. 5: recta tangente, y = …", tipo: "expr", f: x => -8 * x + 12, pista: "y − 12 = −8(x − 0).", sol: ["<b>y = −8x + 12</b>"] },
+        { id: "pt2t", ej: 5, q: "Ej. 5: recta normal, y = …", tipo: "expr", f: x => x / 8 + 12, pista: "Pendiente −1/(−8) = 1/8.", sol: ["<b>y = x/8 + 12</b>"] },
+        { id: "pt2u", ej: 6, q: "Ej. 6: pendiente de la tangente de −(2 − 3x)² en x = 1", tipo: "num", v: -6, pista: "f′(x) = −2(2 − 3x)(−3) = 6(2 − 3x).", sol: ["f′(1) = 6·(−1) = <b>−6</b>"] },
+        { id: "pt2v", ej: 6, q: "Ej. 6: ordenada del punto, f(1)", tipo: "num", v: -1, pista: "−(2 − 3)² = −(−1)²: primero el cuadrado.", sol: ["−(1) = <b>−1</b>"] },
+        { id: "pt2w", ej: 6, q: "Ej. 6: recta tangente, y = …", tipo: "expr", f: x => -6 * x + 5, pista: "y + 1 = −6(x − 1).", sol: ["<b>y = −6x + 5</b>"] },
+        { id: "pt2x", ej: 6, q: "Ej. 6: recta normal, y = …", tipo: "expr", f: x => x / 6 - 7 / 6, pista: "Pendiente 1/6; y + 1 = (x − 1)/6.", sol: ["<b>y = x/6 − 7/6</b>"] },
+      ] },
+    ],
+  },
+  pt1: {
+    simulacro: true,
+    minutos: 30,
+    aprueba: 5.4,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 30 minutos. Los dos primeros ejercicios son guiados (nivel 1), los dos siguientes son como el final (nivel 2) y los dos últimos tienen las trampas de signos que te salieron mal (nivel 3). Recién al terminar cargá tus resultados abajo para corregirlos y después mirá la resolución. Con π escribí pi (por ejemplo 3pi/2) y las fracciones como 3/2.",
+    origen: "Mini-simulacro del tipo de ejercicio 1 del final: amplitud, período y desfase de A·sen(Bx + C) o A·cos(Bx + C). Son 6 ejercicios en tres niveles (guiado, como el final y con trampas) que suman 9 puntos; se aprueba con 5,4.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Sea y = 3·sen(2x + π/2). Indicar amplitud, período y desfase.",
+        res: `<p>Tiene sen, así que es del tipo A·sen(Bx + C). Comparo con la forma y leo: A = 3, B = 2, C = π/2.</p>
+              <p>Amplitud = |A| = |3| = <b>3</b>.</p>
+              <p>Período = 2π/|B| = 2π/2 = <b>π</b>.</p>
+              <p>Desfase = −C/B = −(π/2)/2 = <b>−π/4</b>. Es negativo: la curva se corre π/4 hacia la izquierda.</p>
+              <p class="ojo"><b>Error típico:</b> escribir C/B en lugar de −C/B. El desfase lleva el signo menos adelante: con +π/2 adentro, el corrimiento es hacia la izquierda y da negativo.</p>` },
+      { n: 2, pts: 1, enunciado: "<b>Nivel 1 · guiado.</b> Sea y = −2·cos(4x − π). Indicar amplitud, período y desfase.",
+        res: `<p>Tiene cos: A·cos(Bx + C) con A = −2, B = 4, C = −π (el menos de adentro es parte de C).</p>
+              <p>Amplitud = |A| = |−2| = <b>2</b>.</p>
+              <p>Período = 2π/|4| = 2π/4 = <b>π/2</b>.</p>
+              <p>Desfase = −C/B = −(−π)/4 = <b>π/4</b> (a la derecha).</p>
+              <p class="ojo"><b>Error típico:</b> dejar la amplitud en −2. La amplitud es una distancia y nunca es negativa: el signo de A solo da vuelta la curva, no cambia la amplitud.</p>` },
+      { n: 3, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Sea y = −3·sen(π/6 − 3x). Indicar amplitud, período y desfase.",
+        res: `<p>Primero ordeno lo de adentro como Bx + C, sin perder términos: π/6 − 3x = −3x + π/6. Entonces A = −3, B = −3, C = π/6.</p>
+              <p>Amplitud = |−3| = <b>3</b>.</p>
+              <p>Período = 2π/|B| = 2π/|−3| = 2π/3. Va con el valor absoluto: <b>2π/3</b>.</p>
+              <p>Desfase = −C/B = −(π/6)/(−3) = (π/6)/3 = <b>π/18</b>. Los dos menos se cancelan y da positivo.</p>
+              <p class="ojo"><b>Error típico:</b> usar B = −3 sin valor absoluto en el período (te da −2π/3, un período negativo) o tomar B = 3 y olvidarte de que el −3x tiene signo.</p>` },
+      { n: 4, pts: 1.5, enunciado: "<b>Nivel 2 · como el final.</b> Sea y = −½·cos(π − x/2). Indicar amplitud, período y desfase.",
+        res: `<p>Ordeno: π − x/2 = −(1/2)x + π. Entonces A = −1/2, B = −1/2, C = π.</p>
+              <p>Amplitud = |−1/2| = <b>1/2</b>.</p>
+              <p>Período = 2π/|−1/2| = 2π/(1/2) = 2π·2 = <b>4π</b>. Dividir por 1/2 es multiplicar por 2.</p>
+              <p>Desfase = −C/B = −π/(−1/2) = π/(1/2) = <b>2π</b>.</p>
+              <p class="ojo"><b>Error típico:</b> hacer 2π/(1/2) = π (dividiste por 2 en lugar de multiplicar). Con una fracción abajo, el período se agranda.</p>` },
+      { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea y = 2 − 5·sen(π/2 − 3x). Indicar amplitud, período, desfase, la línea media (D) y el valor mínimo de la función.",
+        res: `<p>Ordeno todo: y = −5·sen(−3x + π/2) + 2. Entonces A = −5, B = −3, C = π/2 y D = 2 (el 2 que estaba adelante es el corrimiento vertical).</p>
+              <p>Amplitud = |−5| = <b>5</b>.</p>
+              <p>Período = 2π/|−3| = <b>2π/3</b>.</p>
+              <p>Desfase = −C/B = −(π/2)/(−3) = <b>π/6</b>.</p>
+              <p>Línea media: y = <b>2</b>. La función oscila 5 hacia arriba y 5 hacia abajo de esa línea: máximo = 2 + 5 = 7 y mínimo = 2 − 5 = <b>−3</b>.</p>
+              <p class="ojo"><b>Error típico:</b> leer el 2 como parte del argumento o tomar A = 5 (perdiste el menos). Cuando el término suelto está adelante («2 − 5·sen…»), es D, y el menos queda pegado al 5.</p>` },
+      { n: 6, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea y = −1 − (3/2)·cos(π − (2/3)x). Indicar amplitud, período, desfase, la línea media (D) y el valor máximo de la función.",
+        res: `<p>Ordeno: y = −(3/2)·cos(−(2/3)x + π) − 1. Entonces A = −3/2, B = −2/3, C = π y D = −1.</p>
+              <p>Amplitud = |−3/2| = <b>3/2</b>.</p>
+              <p>Período = 2π/|−2/3| = 2π/(2/3) = 2π·(3/2) = <b>3π</b>.</p>
+              <p>Desfase = −C/B = −π/(−2/3) = π·(3/2) = <b>3π/2</b>.</p>
+              <p>Línea media: y = <b>−1</b>. Máximo = D + |A| = −1 + 3/2 = <b>1/2</b> (y el mínimo es −1 − 3/2 = −5/2).</p>
+              <p class="ojo"><b>Error típico:</b> pasar de 2π/(2/3) a π/3 (dividir mal la fracción) o calcular el máximo como 3/2 sin sumar D. El máximo es D + |A|, no solo |A|.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi (por ejemplo 3pi/2); las fracciones como 3/2; los negativos con el signo menos", items: [
+        { id: "pt1a", ej: 1, q: "Ej. 1: amplitud de y = 3·sen(2x + π/2)", tipo: "num", v: 3, pista: "|A| con A = 3.", sol: ["Amplitud = <b>3</b>"] },
+        { id: "pt1b", ej: 1, q: "Ej. 1: período", tipo: "num", v: Math.PI, conPi: true, pista: "2π/|B| con B = 2.", sol: ["2π/2 = <b>π</b>"] },
+        { id: "pt1c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: -Math.PI / 4, conPi: true, pista: "−C/B con C = π/2 y B = 2.", sol: ["−(π/2)/2 = <b>−π/4</b>"] },
+        { id: "pt1d", ej: 2, q: "Ej. 2: amplitud de y = −2·cos(4x − π)", tipo: "num", v: 2, pista: "La amplitud es |A|: nunca negativa.", sol: ["|−2| = <b>2</b>"] },
+        { id: "pt1e", ej: 2, q: "Ej. 2: período", tipo: "num", v: Math.PI / 2, conPi: true, pista: "2π/|4|.", sol: ["2π/4 = <b>π/2</b>"] },
+        { id: "pt1f", ej: 2, q: "Ej. 2: desfase", tipo: "num", v: Math.PI / 4, conPi: true, pista: "−C/B con C = −π y B = 4.", sol: ["−(−π)/4 = <b>π/4</b>"] },
+        { id: "pt1g", ej: 3, q: "Ej. 3: amplitud de y = −3·sen(π/6 − 3x)", tipo: "num", v: 3, pista: "|A| con A = −3.", sol: ["|−3| = <b>3</b>"] },
+        { id: "pt1h", ej: 3, q: "Ej. 3: período", tipo: "num", v: 2 * Math.PI / 3, conPi: true, pista: "Ordená: −3x + π/6, B = −3. Usá |B|.", sol: ["2π/|−3| = <b>2π/3</b>"] },
+        { id: "pt1i", ej: 3, q: "Ej. 3: desfase", tipo: "num", v: Math.PI / 18, conPi: true, pista: "−C/B con C = π/6 y B = −3. Dos signos menos.", sol: ["−(π/6)/(−3) = <b>π/18</b>"] },
+        { id: "pt1j", ej: 4, q: "Ej. 4: amplitud de y = −½·cos(π − x/2)", tipo: "num", v: 0.5, pista: "|A| con A = −1/2.", sol: ["|−1/2| = <b>1/2</b>"] },
+        { id: "pt1k", ej: 4, q: "Ej. 4: período", tipo: "num", v: 4 * Math.PI, conPi: true, pista: "B = −1/2. 2π dividido 1/2 es 2π por 2.", sol: ["2π/(1/2) = <b>4π</b>"] },
+        { id: "pt1l", ej: 4, q: "Ej. 4: desfase", tipo: "num", v: 2 * Math.PI, conPi: true, pista: "−C/B con C = π y B = −1/2.", sol: ["−π/(−1/2) = <b>2π</b>"] },
+        { id: "pt1m", ej: 5, q: "Ej. 5: amplitud de y = 2 − 5·sen(π/2 − 3x)", tipo: "num", v: 5, pista: "|A| con A = −5.", sol: ["|−5| = <b>5</b>"] },
+        { id: "pt1n", ej: 5, q: "Ej. 5: período", tipo: "num", v: 2 * Math.PI / 3, conPi: true, pista: "B = −3, usá |B|.", sol: ["2π/3"] },
+        { id: "pt1o", ej: 5, q: "Ej. 5: desfase", tipo: "num", v: Math.PI / 6, conPi: true, pista: "−C/B con C = π/2 y B = −3.", sol: ["−(π/2)/(−3) = <b>π/6</b>"] },
+        { id: "pt1p", ej: 5, q: "Ej. 5: línea media (D)", tipo: "num", v: 2, pista: "Es el término suelto que está fuera de la función sen.", sol: ["D = <b>2</b>"] },
+        { id: "pt1q", ej: 5, q: "Ej. 5: valor mínimo de la función", tipo: "num", v: -3, pista: "Mínimo = D − |A|.", sol: ["2 − 5 = <b>−3</b>"] },
+        { id: "pt1r", ej: 6, q: "Ej. 6: amplitud de y = −1 − (3/2)·cos(π − (2/3)x)", tipo: "num", v: 1.5, pista: "|A| con A = −3/2.", sol: ["|−3/2| = <b>3/2</b>"] },
+        { id: "pt1s", ej: 6, q: "Ej. 6: período", tipo: "num", v: 3 * Math.PI, conPi: true, pista: "B = −2/3. 2π dividido 2/3 es 2π por 3/2.", sol: ["2π/(2/3) = <b>3π</b>"] },
+        { id: "pt1t", ej: 6, q: "Ej. 6: desfase", tipo: "num", v: 3 * Math.PI / 2, conPi: true, pista: "−C/B con C = π y B = −2/3.", sol: ["−π/(−2/3) = <b>3π/2</b>"] },
+        { id: "pt1u", ej: 6, q: "Ej. 6: línea media (D)", tipo: "num", v: -1, pista: "Es el término suelto, con su signo.", sol: ["D = <b>−1</b>"] },
+        { id: "pt1v", ej: 6, q: "Ej. 6: valor máximo de la función", tipo: "num", v: 0.5, pista: "Máximo = D + |A|.", sol: ["−1 + 3/2 = <b>1/2</b>"] },
+      ] },
+    ],
+  },
+  s7: {
+    simulacro: true,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Se usa una sola función f(x) en varios ejercicios: copiala bien, ordenada y sin perder ningún término. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Anotá el puntaje en la hoja Simulacros del Excel (fila Simulacro 7).",
+    origen: "Simulacro armado para vos con el estilo de tu último final: una función f(x) = x³ − x² − 16x + 16 = (x − 1)(x + 4)(x − 4) (con tres raíces enteras) para derivadas, tangente y normal, puntos críticos, concavidad, Barrow y áreas, más una trigonométrica y las integrales por sustitución (con ln) y por partes.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "Sea g(x) = −2·cos(4x − π). Indicar amplitud, período y desfase.",
+        res: `<p>Es una función trigonométrica (tiene cos): A = −2, B = 4, C = −π.</p>
+              <p>Amplitud = |−2| = <b>2</b>. Período = 2π/|4| = <b>π/2</b>. Desfase = −C/B = −(−π)/4 = <b>π/4</b> (a la derecha).</p>
+              <p class="ojo"><b>Error típico a evitar:</b> aplicar estas fórmulas a un polinomio como f(x) = x³ − x² − 16x + 16. Amplitud, período y desfase solo valen para y = A·sen(Bx + C) o y = A·cos(Bx + C). Y la amplitud es siempre positiva: |A|, aunque A sea negativo.</p>` },
+      { n: 2, pts: 2, enunciado: "a) Derivar: h(x) = 2x⁴ − 3x² + 5x − 7 (tabla), p(x) = (x² + 1)(x − 3) (producto) y q(x) = (2x − 1)⁵ (cadena). b) Sea f(x) = −16x + x³ + 16 − x²: hallar la recta tangente y la recta normal en x = 0.",
+        res: `<p><b>a)</b> Tabla: h'(x) = 8x³ − 6x + 5. Producto: p'(x) = 2x·(x − 3) + (x² + 1)·1 = 2x² − 6x + x² + 1 = <b>3x² − 6x + 1</b>. Cadena: q'(x) = 5(2x − 1)⁴·<b>2</b> = <b>10(2x − 1)⁴</b>.</p>
+              <p><b>b)</b> Ordeno, <b>sin perder términos</b>: f(x) = x³ − x² − 16x + 16. Punto: f(0) = 16 → (0 ; 16). Derivada: f'(x) = 3x² − 2x − 16, así que m = f'(0) = −16.</p>
+              <p>Tangente: y − 16 = −16(x − 0) → <b>y = −16x + 16</b>. Normal: m = −1/(−16) = 1/16 → <b>y = x/16 + 16</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> copiar y ordenar mal f y perder un término (por ejemplo, el −x²): en x = 0 no cambia el punto ni la pendiente, pero después arruina los puntos críticos y la concavidad. Y en la cadena, no te olvides de multiplicar por la derivada de adentro (el 2).</p>` },
+      { n: 3, pts: 2, enunciado: "Para f(x) = x³ − x² − 16x + 16: hallar los puntos críticos, los intervalos de crecimiento y decrecimiento (con tabla de signos), los extremos relativos, la concavidad y los puntos de inflexión (con f″).",
+        res: `<p>f'(x) = 3x² − 2x − 16 = 0. Resolvente con a = 3, b = −2, c = −16:</p>
+              <p>x = (2 ± √(4 + 192))/6 = (2 ± 14)/6 → <b>x = 8/3</b> y <b>x = −2</b>.</p>
+              <p>Tabla de signos de f'(x) = 3(x + 2)(x − 8/3): (−∞ ; −2): f'(−3) = 27 + 6 − 16 = 17 &gt; 0 → <b>crece</b>. (−2 ; 8/3): f'(0) = −16 &lt; 0 → <b>decrece</b>. (8/3 ; +∞): f'(3) = 27 − 6 − 16 = 5 &gt; 0 → <b>crece</b>.</p>
+              <p>f''(x) = 6x − 2. f''(−2) = −14 &lt; 0 → <b>máximo relativo en (−2 ; 36)</b>, porque f(−2) = −8 − 4 + 32 + 16 = 36. f''(8/3) = 14 &gt; 0 → <b>mínimo relativo en (8/3 ; −400/27)</b>, porque f(8/3) = 512/27 − 64/9 − 128/3 + 16 = (512 − 192 − 1152 + 432)/27 = −400/27.</p>
+              <p>Inflexión: f''(x) = 6x − 2 = 0 → <b>x = 1/3</b>. Para x &lt; 1/3, f'' &lt; 0: cóncava hacia abajo; para x &gt; 1/3, f'' &gt; 0: cóncava hacia arriba. Punto de inflexión: f(1/3) = 1/27 − 1/9 − 16/3 + 16 = 286/27 → (1/3 ; 286/27).</p>
+              <p class="ojo"><b>Error típico a evitar:</b> equivocarte en la resolvente de f'(x) = 0: con b = −2, el −b es +2 y el denominador es 2a = 6; √(b² − 4ac) = √(4 + 192) = 14 (el −4ac suma, porque c es negativo). Controlá reemplazando: 3·(−2)² − 2·(−2) − 16 = 12 + 4 − 16 = 0 ✓.</p>` },
+      { n: 4, pts: 1.5, enunciado: "a) Integrar ∫ (4x³ − 6x² + 5) dx. b) Calcular aplicando la regla de Barrow: ∫ de −4 a 4 de (x³ − x² − 16x + 16) dx.",
+        res: `<p><b>a)</b> Inmediata, término a término: ∫ 4x³ dx = x⁴, ∫ −6x² dx = −2x³, ∫ 5 dx = 5x. Resultado: <b>x⁴ − 2x³ + 5x + C</b>.</p>
+              <p><b>b)</b> Primitiva: F(x) = x⁴/4 − x³/3 − 8x² + 16x.</p>
+              <p>F(4) = 64 − 64/3 − 128 + 64 = <b>−64/3</b>.</p>
+              <p>F(−4) = <b>(−4)⁴</b>/4 − <b>(−4)³</b>/3 − 8·<b>(−4)²</b> + 16·(−4) = 64 + 64/3 − 128 − 64 = −128 + 64/3 = <b>−320/3</b>.</p>
+              <p>F(4) − F(−4) = −64/3 + 320/3 = <b>256/3</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> escribir −4⁴ en lugar de (−4)⁴ (da −256 en vez de 256), o no terminar Barrow: hay que calcular los dos valores, F(4) y F(−4), y restarlos. Siempre reemplazar con paréntesis.</p>` },
+      { n: 5, pts: 1.5, enunciado: "a) Integrar por sustitución ∫ 4x/(2x² + 3) dx. b) Integrar por partes ∫ x·eˣ dx y calcular ∫ de 0 a 1 de x·eˣ dx. Verificar derivando.",
+        res: `<p><b>a)</b> u = 2x² + 3 → du = 4x dx. Entonces ∫ 4x/(2x² + 3) dx = ∫ du/u = ln|u| + C = <b>ln(2x² + 3) + C</b> (no hace falta el módulo porque 2x² + 3 &gt; 0). Verificación: (ln(2x² + 3))' = 4x/(2x² + 3) ✓.</p>
+              <p><b>b)</b> Partes: ∫ u dv = u·v − ∫ v du. Elijo u = x (se simplifica al derivar) y dv = eˣ dx → du = dx, v = eˣ. ∫ x·eˣ dx = x·eˣ − ∫ eˣ dx = <b>(x − 1)·eˣ + C</b>. Verificación: ((x − 1)eˣ)' = eˣ + (x − 1)eˣ = x·eˣ ✓.</p>
+              <p>Definida: [(x − 1)eˣ] de 0 a 1 = 0·e − (−1)·1 = <b>1</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> en la sustitución, no ver que la derivada de adentro (4x) es justo el numerador; y la integral de du/u es un logaritmo, no una potencia. En partes, elegir mal u y dv (si ponés u = eˣ y dv = x dx, la cosa se complica en vez de simplificarse).</p>` },
+      { n: 6, pts: 2, enunciado: "a) Calcular el área bajo la curva f(x) = x³ − x² − 16x + 16 entre x = −4 y x = 0. b) Calcular el área encerrada entre f y la recta horizontal y = 36 (la que pasa por el máximo relativo).",
+        res: `<p><b>a)</b> En (−4 ; 0), f es positiva (f(−1) = −1 − 1 + 16 + 16 = 30 &gt; 0), así que el área es la integral. Con F(x) = x⁴/4 − x³/3 − 8x² + 16x: F(0) = 0 y F(−4) = −320/3. Área = 0 − (−320/3) = <b>320/3</b>.</p>
+              <p><b>b)</b> Intersecciones: x³ − x² − 16x + 16 = 36 → x³ − x² − 16x − 20 = 0. Por Ruffini con x = −2: = (x + 2)²(x − 5). Entonces <b>x = −2</b> (doble, es el máximo) y <b>x = 5</b>.</p>
+              <p>Entre −2 y 5 el techo es la recta (f(0) = 16 &lt; 36). Área = ∫ de −2 a 5 de [36 − f(x)] dx = ∫ de −2 a 5 de (x + 2)²(5 − x) dx. Con u = x + 2 (de 0 a 7): ∫ de 0 a 7 de (7u² − u³) du = 7·343/3 − 2401/4 = 2401/3 − 2401/4 = <b>2401/12</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> restar al revés (f − techo) y obtener un área negativa, o integrar f entre los puntos donde cambia de signo sin separar los tramos. Para el área bajo la curva mirá el signo de f en el intervalo; para el área entre curvas, techo − piso.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como -16x+16; las integrales sin el + C; las fracciones como -64/3", items: [
+        { id: "s7a", ej: 1, q: "Ej. 1: amplitud de g(x) = −2·cos(4x − π)", tipo: "num", v: 2, pista: "|A| (siempre positiva).", sol: ["|−2| = <b>2</b>"] },
+        { id: "s7b", ej: 1, q: "Ej. 1: período", tipo: "num", v: Math.PI / 2, conPi: true, pista: "2π/|B| con B = 4.", sol: ["2π/4 = <b>π/2</b>"] },
+        { id: "s7c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: Math.PI / 4, conPi: true, pista: "−C/B con C = −π y B = 4.", sol: ["−(−π)/4 = <b>π/4</b>"] },
+        { id: "s7d", ej: 2, q: "Ej. 2: h'(x) para h(x) = 2x⁴ − 3x² + 5x − 7", tipo: "expr", f: x => 8 * x ** 3 - 6 * x + 5, pista: "Tabla: bajo el exponente y multiplico.", sol: ["<b>h'(x) = 8x³ − 6x + 5</b>"] },
+        { id: "s7e", ej: 2, q: "Ej. 2: p'(x) para p(x) = (x² + 1)(x − 3)", tipo: "expr", f: x => 3 * x * x - 6 * x + 1, pista: "(u·v)' = u'·v + u·v'.", sol: ["2x(x − 3) + (x² + 1) = <b>3x² − 6x + 1</b>"] },
+        { id: "s7f", ej: 2, q: "Ej. 2: q'(x) para q(x) = (2x − 1)⁵", tipo: "expr", f: x => 10 * (2 * x - 1) ** 4, pista: "Cadena: derivada de afuera por derivada de adentro (2).", sol: ["5(2x − 1)⁴·2 = <b>10(2x − 1)⁴</b>"] },
+        { id: "s7g", ej: 2, q: "Ej. 2: recta tangente a f en x = 0, y = …", tipo: "expr", f: x => -16 * x + 16, pista: "Punto (0 ; 16) y pendiente f'(0).", sol: ["f(0) = 16, f'(0) = −16", "<b>y = −16x + 16</b>"] },
+        { id: "s7h", ej: 2, q: "Ej. 2: recta normal a f en x = 0, y = …", tipo: "expr", f: x => x / 16 + 16, pista: "Pendiente −1/m con m = −16.", sol: ["<b>y = x/16 + 16</b>"] },
+        { id: "s7i", ej: 3, q: "Ej. 3: punto crítico menor (valor de x)", tipo: "num", v: -2, pista: "Resolvé 3x² − 2x − 16 = 0.", sol: ["(2 − 14)/6", "<b>x = −2</b>"] },
+        { id: "s7j", ej: 3, q: "Ej. 3: punto crítico mayor (valor de x)", tipo: "num", v: 8 / 3, pista: "Resolvé 3x² − 2x − 16 = 0.", sol: ["(2 + 14)/6 = 16/6", "<b>x = 8/3</b>"] },
+        { id: "s7k", ej: 3, q: "Ej. 3: ¿dónde decrece f?", tipo: "mc", ops: ["En (−∞ ; −2) y en (8/3 ; +∞)", "En (−∞ ; 8/3)", "En (−2 ; 8/3)", "En (−2 ; +∞)"], ok: 2, pista: "Signo de f'(x) en cada intervalo: probá x = 0.", sol: ["f'(0) = −16 &lt; 0: <b>decrece en (−2 ; 8/3)</b>"] },
+        { id: "s7l", ej: 3, q: "Ej. 3: ¿cómo se clasifican los puntos críticos?", tipo: "mc", ops: ["Mínimo en x = −2 y máximo en x = 8/3", "Máximo en x = −2 y mínimo en x = 8/3", "Los dos son máximos", "Ninguno es extremo"], ok: 1, pista: "f''(x) = 6x − 2: evaluá en cada punto.", sol: ["f''(−2) &lt; 0: <b>máximo</b>; f''(8/3) &gt; 0: <b>mínimo</b>"] },
+        { id: "s7m", ej: 3, q: "Ej. 3: valor del máximo relativo, f(−2)", tipo: "num", v: 36, pista: "Reemplazá x = −2 en x³ − x² − 16x + 16.", sol: ["−8 − 4 + 32 + 16 = <b>36</b>"] },
+        { id: "s7n", ej: 3, q: "Ej. 3: valor del mínimo relativo, f(8/3)", tipo: "num", v: -400 / 27, pista: "Denominador común 27.", sol: ["(512 − 192 − 1152 + 432)/27 = <b>−400/27</b>"] },
+        { id: "s7o", ej: 3, q: "Ej. 3: abscisa del punto de inflexión", tipo: "num", v: 1 / 3, pista: "f''(x) = 6x − 2 = 0.", sol: ["<b>x = 1/3</b>"] },
+        { id: "s7p", ej: 3, q: "Ej. 3: concavidad de f", tipo: "mc", ops: ["Cóncava hacia arriba para x &lt; 1/3 y hacia abajo para x &gt; 1/3", "Cóncava hacia abajo para x &lt; 1/3 y hacia arriba para x &gt; 1/3", "Siempre cóncava hacia arriba", "Siempre cóncava hacia abajo"], ok: 1, pista: "Signo de f''(x) = 6x − 2.", sol: ["f'' &lt; 0 si x &lt; 1/3 (abajo) y f'' &gt; 0 si x &gt; 1/3 (arriba)"] },
+        { id: "s7q", ej: 4, q: "Ej. 4: ∫ (4x³ − 6x² + 5) dx = … (sin el + C)", tipo: "expr", f: x => x ** 4 - 2 * x ** 3 + 5 * x, salvoConstante: true, pista: "Sumo 1 al exponente y divido: 4x³ → x⁴, −6x² → −2x³, 5 → 5x.", sol: ["<b>x⁴ − 2x³ + 5x + C</b>"] },
+        { id: "s7r", ej: 4, q: "Ej. 4: F(4) para F(x) = x⁴/4 − x³/3 − 8x² + 16x", tipo: "num", v: -64 / 3, pista: "64 − 64/3 − 128 + 64.", sol: ["<b>−64/3</b>"] },
+        { id: "s7s", ej: 4, q: "Ej. 4: F(−4)", tipo: "num", v: -320 / 3, pista: "Con paréntesis: (−4)⁴ = 256 y (−4)³ = −64.", sol: ["64 + 64/3 − 128 − 64 = <b>−320/3</b>"] },
+        { id: "s7t", ej: 4, q: "Ej. 4: resultado de la integral de f entre −4 y 4", tipo: "num", v: 256 / 3, pista: "F(4) − F(−4).", sol: ["−64/3 + 320/3 = <b>256/3</b>"] },
+        { id: "s7u", ej: 5, q: "Ej. 5: ∫ 4x/(2x² + 3) dx = …", tipo: "mc", ops: ["(2x² + 3)²/2 + C", "ln(4x) + C", "ln(2x² + 3) + C", "2x²/(2x² + 3) + C"], ok: 2, pista: "u = 2x² + 3, du = 4x dx: queda ∫ du/u.", sol: ["∫ du/u = <b>ln(2x² + 3) + C</b>"] },
+        { id: "s7v", ej: 5, q: "Ej. 5: ∫ x·eˣ dx = … (sin el + C; la constante e se escribe e, por ejemplo 2*e^x)", tipo: "expr", f: x => (x - 1) * Math.exp(x), salvoConstante: true, pista: "Partes con u = x y dv = eˣ dx.", sol: ["x·eˣ − eˣ = <b>(x − 1)·eˣ + C</b>"] },
+        { id: "s7w", ej: 5, q: "Ej. 5: ∫ de 0 a 1 de x·eˣ dx", tipo: "num", v: 1, pista: "[(x − 1)eˣ] de 0 a 1.", sol: ["0·e − (−1)·1 = <b>1</b>"] },
+        { id: "s7x", ej: 6, q: "Ej. 6: área bajo f entre x = −4 y x = 0", tipo: "frac", v: [320, 3], pista: "f es positiva ahí: F(0) − F(−4).", sol: ["0 − (−320/3) = <b>320/3</b>"] },
+        { id: "s7y", ej: 6, q: "Ej. 6: menor abscisa de intersección entre f y y = 36", tipo: "num", v: -2, pista: "x³ − x² − 16x − 20 = 0, Ruffini con −2.", sol: ["(x + 2)²(x − 5) = 0 → <b>x = −2</b>"] },
+        { id: "s7z", ej: 6, q: "Ej. 6: mayor abscisa de intersección entre f y y = 36", tipo: "num", v: 5, pista: "La otra raíz de (x + 2)²(x − 5) = 0.", sol: ["<b>x = 5</b>"] },
+        { id: "s7aa", ej: 6, q: "Ej. 6: entre las dos abscisas, ¿qué curva es el techo?", tipo: "mc", ops: ["f(x), la cúbica", "Ninguna: no hay región encerrada", "Cambia en el medio", "La recta y = 36"], ok: 3, pista: "Probá x = 0: f(0) = 16.", sol: ["f(0) = 16 &lt; 36: el techo es <b>y = 36</b>"] },
+        { id: "s7ab", ej: 6, q: "Ej. 6: el área encerrada entre f y y = 36", tipo: "frac", v: [2401, 12], pista: "∫ de −2 a 5 de (36 − f(x)) dx = ∫ de 0 a 7 de (7u² − u³) du.", sol: ["2401/3 − 2401/4 = <b>2401/12</b>"] },
+      ] },
+    ],
+  },
+  s6: {
+    simulacro: true,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Se usa una sola función f(x) en varios ejercicios: copiala bien, ordenada y sin perder ningún término. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Anotá el puntaje en la hoja Simulacros del Excel (fila Simulacro 6).",
+    origen: "Simulacro armado para vos con el estilo de tu último final: una función f(x) = x³ − 3x² − 9x + 27 = (x − 3)²(x + 3) (con raíz doble) para la tangente y normal, los puntos críticos, Barrow y el área, más una trigonométrica y una sustitución.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "Sea g(x) = 5·sen(3x + π/2). Indicar amplitud, período y desfase.",
+        res: `<p>Es una función trigonométrica (tiene sen): A = 5, B = 3, C = π/2.</p>
+              <p>Amplitud = |5| = <b>5</b>. Período = 2π/|3| = <b>2π/3</b>. Desfase = −C/B = −(π/2)/3 = <b>−π/6</b> (a la izquierda).</p>
+              <p class="ojo"><b>Error típico a evitar:</b> aplicar estas fórmulas a un polinomio como f(x) = x³ − 3x² − 9x + 27. Amplitud, período y desfase solo valen para y = A·sen(Bx + C) o y = A·cos(Bx + C). Antes de calcular, mirá el tipo de función: con sen o cos, fórmulas trigonométricas; si es un polinomio, derivadas e integrales.</p>` },
+      { n: 2, pts: 2, enunciado: "Sea f(x) = −9x + x³ + 27 − 3x². Hallar la ecuación de la recta tangente y de la recta normal en x = 2.",
+        res: `<p>Primero ordeno, <b>sin perder términos</b> (son cuatro): f(x) = x³ − 3x² − 9x + 27.</p>
+              <p>Punto: f(2) = 8 − 12 − 18 + 27 = 5 → (2 ; 5). Derivada: f'(x) = 3x² − 6x − 9, así que m = f'(2) = 12 − 12 − 9 = −9.</p>
+              <p>Tangente: y − 5 = −9(x − 2) → y = −9x + 18 + 5 → <b>y = −9x + 23</b>.</p>
+              <p>Normal: pendiente −1/m = 1/9 → y − 5 = (1/9)(x − 2) → y = x/9 − 2/9 + 45/9 → <b>y = x/9 + 43/9</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> copiar y ordenar mal la función y perder un término (por ejemplo, olvidar el −3x²). Si lo perdés, f(2) y f'(2) dan otros valores y todo lo que sigue queda mal. Después de ordenar, contá los términos: tienen que ser los mismos que en el enunciado.</p>` },
+      { n: 3, pts: 2, enunciado: "Para f(x) = x³ − 3x² − 9x + 27: hallar los puntos críticos, los intervalos de crecimiento y decrecimiento (con tabla de signos) y los máximos y mínimos relativos.",
+        res: `<p>f'(x) = 3x² − 6x − 9 = 0. Resolvente con a = 3, b = −6, c = −9:</p>
+              <p>x = (6 ± √(36 + 108))/6 = (6 ± 12)/6 → <b>x = 3</b> y <b>x = −1</b>. (Si sacás factor común 3: 3(x² − 2x − 3) = 3(x − 3)(x + 1).)</p>
+              <p>Tabla de signos de f'(x) = 3(x + 1)(x − 3):</p>
+              <p>(−∞ ; −1): f'(−2) = 15 &gt; 0 → <b>crece</b>. (−1 ; 3): f'(0) = −9 &lt; 0 → <b>decrece</b>. (3 ; +∞): f'(4) = 15 &gt; 0 → <b>crece</b>.</p>
+              <p>En x = −1 pasa de crecer a decrecer: <b>máximo relativo</b>, f(−1) = −1 − 3 + 9 + 27 = <b>32</b>. En x = 3 pasa de decrecer a crecer: <b>mínimo relativo</b>, f(3) = 27 − 27 − 27 + 27 = <b>0</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> equivocarte en la resolvente de f'(x) = 0. Con b = −6, el −b es +6 (no −6), y el denominador es 2a = 6. Controlá siempre reemplazando: 3·(−1)² − 6·(−1) − 9 = 3 + 6 − 9 = 0 ✓.</p>` },
+      { n: 4, pts: 1.5, enunciado: "Calcular aplicando la regla de Barrow: ∫ de −1 a 3 de (x³ − 3x² − 9x + 27) dx.",
+        res: `<p>Primitiva: F(x) = x⁴/4 − x³ − 9x²/2 + 27x.</p>
+              <p>F(3) = 81/4 − 27 − 81/2 + 81 = 81/4 − 81/2 + 54 = 81/4 − 162/4 + 216/4 = <b>135/4</b>.</p>
+              <p>F(−1) = <b>(−1)⁴</b>/4 − <b>(−1)³</b> − 9·<b>(−1)²</b>/2 + 27·(−1) = 1/4 + 1 − 9/2 − 27 = 1/4 + 4/4 − 18/4 − 108/4 = <b>−121/4</b>.</p>
+              <p>F(3) − F(−1) = 135/4 + 121/4 = 256/4 = <b>64</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> no terminar Barrow (calcular solo F(3) y dejarlo ahí) o escribir −1⁴ en lugar de (−1)⁴ (da −1 en vez de 1) y −x³ con x = −1 sin cuidar el doble signo. Siempre: reemplazar con paréntesis y terminar con F(b) − F(a).</p>` },
+      { n: 5, pts: 1.5, enunciado: "Integrar ∫ 6x(x² − 4)³ dx. Verificar el resultado derivando.",
+        res: `<p>Sustitución: u = x² − 4 → du = 2x dx. Entonces 6x dx = 3·(2x dx) = 3 du.</p>
+              <p>∫ 6x(x² − 4)³ dx = 3·∫ u³ du = 3·u⁴/4 + C = <b>3(x² − 4)⁴/4 + C</b>.</p>
+              <p>Verificación: derivo 3(x² − 4)⁴/4 → 3·4(x² − 4)³·(2x)/4 = 6x(x² − 4)³ ✓. En x = 1 vale 6·1·(−3)³ = −162.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> en la sustitución, elegir mal u o olvidarte de la derivada de adentro. Lo de adentro del paréntesis es u = x² − 4 y su derivada 2x tiene que aparecer afuera; sobra el factor 3 que sale como constante. Verificá siempre derivando: la regla de la cadena aporta el 2x.</p>` },
+      { n: 6, pts: 2, enunciado: "Calcular el área encerrada entre f(x) = x³ − 3x² − 9x + 27 y la recta horizontal y = 32 (la que pasa por el máximo relativo).",
+        res: `<p>Intersecciones: x³ − 3x² − 9x + 27 = 32 → x³ − 3x² − 9x − 5 = 0. Por Ruffini con x = −1: x³ − 3x² − 9x − 5 = (x + 1)²(x − 5). Entonces <b>x = −1</b> (doble, es donde la recta toca el máximo) y <b>x = 5</b>.</p>
+              <p>Entre −1 y 5 la recta es el techo: con x = 0, f(0) = 27 &lt; 32.</p>
+              <p>Área = ∫ de −1 a 5 de [32 − f(x)] dx = ∫ de −1 a 5 de (−x³ + 3x² + 9x + 5) dx = [−x⁴/4 + x³ + 9x²/2 + 5x] de −1 a 5.</p>
+              <p>En 5: −625/4 + 125 + 225/2 + 25 = −625/4 + 500/4 + 450/4 + 100/4 = 425/4. En −1: −1/4 − 1 + 9/2 − 5 = −1/4 − 4/4 + 18/4 − 20/4 = −7/4.</p>
+              <p>Área = 425/4 − (−7/4) = 432/4 = <b>108</b>.</p>
+              <p class="ojo"><b>Error típico a evitar:</b> restar al revés (f − techo) y obtener un área negativa, o no escribir (−1)⁴ con paréntesis al evaluar. Primero identificá quién es el techo, después restá techo − piso y terminá Barrow con F(5) − F(−1).</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como -9x+23; las integrales sin el + C; las fracciones como 135/4", items: [
+        { id: "s6a", ej: 1, q: "Ej. 1: amplitud de g(x) = 5·sen(3x + π/2)", tipo: "num", v: 5, pista: "|A|.", sol: ["Amplitud = <b>5</b>"] },
+        { id: "s6b", ej: 1, q: "Ej. 1: período", tipo: "num", v: 2 * Math.PI / 3, conPi: true, pista: "2π/|B| con B = 3.", sol: ["2π/3 = <b>2π/3</b>"] },
+        { id: "s6c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: -Math.PI / 6, conPi: true, pista: "−C/B con C = π/2 y B = 3.", sol: ["−(π/2)/3 = <b>−π/6</b>"] },
+        { id: "s6d", ej: 2, q: "Ej. 2: recta tangente en x = 2, y = …", tipo: "expr", f: x => -9 * x + 23, pista: "Punto (2 ; 5) y pendiente f'(2).", sol: ["f(2) = 5, f'(2) = −9", "<b>y = −9x + 23</b>"] },
+        { id: "s6e", ej: 2, q: "Ej. 2: recta normal en x = 2, y = …", tipo: "expr", f: x => x / 9 + 43 / 9, pista: "Pendiente −1/m con m = −9.", sol: ["y − 5 = (1/9)(x − 2)", "<b>y = x/9 + 43/9</b>"] },
+        { id: "s6f", ej: 3, q: "Ej. 3: punto crítico menor (valor de x)", tipo: "num", v: -1, pista: "Resolvé 3x² − 6x − 9 = 0.", sol: ["(6 ± 12)/6", "<b>x = −1</b>"] },
+        { id: "s6g", ej: 3, q: "Ej. 3: punto crítico mayor (valor de x)", tipo: "num", v: 3, pista: "Resolvé 3x² − 6x − 9 = 0.", sol: ["(6 + 12)/6", "<b>x = 3</b>"] },
+        { id: "s6h", ej: 3, q: "Ej. 3: ¿dónde crece f?", tipo: "mc", ops: ["En (−1 ; 3)", "En (−∞ ; −1) y en (3 ; +∞)", "En (−∞ ; 3)", "En (−1 ; +∞)"], ok: 1, pista: "Signo de f'(x) = 3(x + 1)(x − 3) en cada intervalo.", sol: ["f' &gt; 0 en (−∞ ; −1) y en (3 ; +∞): <b>crece ahí</b>; decrece en (−1 ; 3)"] },
+        { id: "s6i", ej: 3, q: "Ej. 3: ¿cómo se clasifican los puntos críticos?", tipo: "mc", ops: ["Mínimo en x = −1 y máximo en x = 3", "Máximo en x = −1 y mínimo en x = 3", "Los dos son mínimos", "Ninguno es extremo"], ok: 1, pista: "Mirá cómo cambia el signo de f' en cada punto.", sol: ["En −1 pasa de + a −: <b>máximo</b>; en 3 pasa de − a +: <b>mínimo</b>"] },
+        { id: "s6j", ej: 3, q: "Ej. 3: valor del máximo relativo, f(−1)", tipo: "num", v: 32, pista: "Reemplazá x = −1 en x³ − 3x² − 9x + 27.", sol: ["−1 − 3 + 9 + 27 = <b>32</b>"] },
+        { id: "s6k", ej: 4, q: "Ej. 4: una primitiva F(x) de f(x) (sin el + C)", tipo: "expr", f: x => x ** 4 / 4 - x ** 3 - 4.5 * x * x + 27 * x, salvoConstante: true, pista: "Término a término: x³ → x⁴/4, −3x² → −x³, −9x → −9x²/2, 27 → 27x.", sol: ["<b>x⁴/4 − x³ − 9x²/2 + 27x</b>"] },
+        { id: "s6l", ej: 4, q: "Ej. 4: F(3)", tipo: "num", v: 135 / 4, pista: "81/4 − 27 − 81/2 + 81, con denominador 4.", sol: ["81/4 − 162/4 + 216/4 = <b>135/4</b>"] },
+        { id: "s6m", ej: 4, q: "Ej. 4: F(−1)", tipo: "num", v: -121 / 4, pista: "Con paréntesis: (−1)⁴ = 1 y (−1)³ = −1.", sol: ["1/4 + 1 − 9/2 − 27 = <b>−121/4</b>"] },
+        { id: "s6n", ej: 4, q: "Ej. 4: resultado de la integral entre −1 y 3", tipo: "num", v: 64, pista: "F(3) − F(−1).", sol: ["135/4 + 121/4 = 256/4 = <b>64</b>"] },
+        { id: "s6o", ej: 5, q: "Ej. 5: ¿qué sustitución conviene para ∫ 6x(x² − 4)³ dx?", tipo: "mc", ops: ["u = 6x", "u = x² − 4", "u = x³", "u = (x² − 4)³"], ok: 1, pista: "Elegí lo de adentro del paréntesis: su derivada (2x) aparece afuera.", sol: ["<b>u = x² − 4</b>, du = 2x dx"] },
+        { id: "s6p", ej: 5, q: "Ej. 5: ∫ 6x(x² − 4)³ dx = … (sin el + C)", tipo: "expr", f: x => 3 * (x * x - 4) ** 4 / 4, salvoConstante: true, pista: "6x dx = 3 du, y ∫ u³ du = u⁴/4.", sol: ["<b>3(x² − 4)⁴/4 + C</b>"] },
+        { id: "s6q", ej: 5, q: "Ej. 5: verificá derivando: la derivada de tu resultado, evaluada en x = 1, vale…", tipo: "num", v: -162, pista: "Tiene que dar 6x(x² − 4)³ en x = 1.", sol: ["6·1·(1 − 4)³ = 6·(−27) = <b>−162</b>"] },
+        { id: "s6r", ej: 6, q: "Ej. 6: menor abscisa de intersección entre f y y = 32", tipo: "num", v: -1, pista: "Resolvé x³ − 3x² − 9x − 5 = 0 (Ruffini con −1).", sol: ["(x + 1)²(x − 5) = 0 → <b>x = −1</b>"] },
+        { id: "s6s", ej: 6, q: "Ej. 6: mayor abscisa de intersección entre f y y = 32", tipo: "num", v: 5, pista: "La otra raíz de (x + 1)²(x − 5) = 0.", sol: ["<b>x = 5</b>"] },
+        { id: "s6t", ej: 6, q: "Ej. 6: entre las dos abscisas, ¿qué curva es el techo?", tipo: "mc", ops: ["f(x), la cúbica", "La recta y = 32", "Cambia en el medio", "Ninguna: no hay región encerrada"], ok: 1, pista: "Probá un punto, por ejemplo x = 0: f(0) = 27.", sol: ["f(0) = 27 &lt; 32: el techo es <b>y = 32</b>"] },
+        { id: "s6u", ej: 6, q: "Ej. 6: el área encerrada", tipo: "num", v: 108, pista: "∫ de −1 a 5 de (32 − f(x)) dx.", sol: ["425/4 − (−7/4) = 432/4 = <b>108</b>"] },
+      ] },
+    ],
+  },
+  s5: {
+    simulacro: true,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Anotá el puntaje en la hoja Simulacros del Excel (fila Simulacro 5).",
+    origen: "Simulacro armado para vos con la estructura de los finales de tu carpeta: 6 ejercicios, 10 puntos, se aprueba con 6. Los números son nuevos: no es un final que ya hayas visto.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "Sea h(x) = (5/2)·cos(−2x + π). Indicar amplitud, período y desfase.",
+        res: `<p>Tiene cos, así que es de la forma A·cos(Bx + C) con A = 5/2, B = −2 y C = π.</p>
+              <p>Amplitud = |A| = <b>5/2</b>. Período = 2π/|B| = 2π/|−2| = 2π/2 = <b>π</b> (con valor absoluto: el período no es negativo). Desfase = −C/B = −π/(−2) = <b>π/2</b> (corrida π/2 hacia la derecha).</p>
+              <p class="ojo"><b>Ojo:</b> el signo de B se usa en el desfase pero en el período va con valor absoluto. Y recordá que estas fórmulas solo valen para sen o cos: aplicarlas a un polinomio (como pasó en el último final) no tiene sentido.</p>` },
+      { n: 2, pts: 2, enunciado: "Sea f(x) = (2x − 3)³. Hallar la ecuación de la recta tangente y de la recta normal en x = 1.",
+        res: `<p>Punto: f(1) = (2 − 3)³ = (−1)³ = −1 → (1 ; −1).</p>
+              <p>Derivada (regla de la cadena): f'(x) = 3·(2x − 3)²·<b>2</b> = 6(2x − 3)². Con x = 1: f'(1) = 6·(−1)² = <b>6</b>.</p>
+              <p>Tangente: y + 1 = 6(x − 1) → <b>y = 6x − 7</b>.</p>
+              <p>Normal: pendiente −1/6 → y + 1 = −(x − 1)/6 → y = −x/6 + 1/6 − 1 = <b>y = −x/6 − 5/6</b>.</p>
+              <p class="ojo"><b>Ojo:</b> en la cadena se multiplica por la derivada de lo de adentro (2x − 3)′ = 2; es el ·2 que se olvida. Y (−1)³ = −1, el signo importa (en el último final también se perdió con (−3)⁴ y −3⁴).</p>` },
+      { n: 3, pts: 2, enunciado: "Integrar ∫ 6x/(3x² + 5) dx. Verificar derivando el resultado.",
+        res: `<p>Sustitución: u = 3x² + 5 → du = 6x dx. El numerador es justo du.</p>
+              <p>∫ du/u = ln|u| + C → <b>ln(3x² + 5) + C</b> (sin valor absoluto porque 3x² + 5 es siempre positivo).</p>
+              <p>Verificación: (ln(3x² + 5))′ = 1/(3x² + 5)·6x = 6x/(3x² + 5) ✓. Por ejemplo con x = 1 la derivada vale 6/8 = 3/4.</p>
+              <p class="ojo"><b>Ojo:</b> lo que tiene u′ arriba da un logaritmo, no 1/u ni (1/u)·6: el 6x se usa entero para completar du. Si el numerador fuera 3x habría que ajustar con una constante (dividir o multiplicar).</p>` },
+      { n: 4, pts: 1.5, enunciado: "Calcular aplicando la regla de Barrow: ∫ de −3 a 1 de (x² − 2)(x + 1) dx.",
+        res: `<p>Distributiva, <b>sin perder ningún término</b>: (x² − 2)(x + 1) = x³ + x² − 2x − 2 (son cuatro términos).</p>
+              <p>Primitiva: F(x) = x⁴/4 + x³/3 − x² − 2x.</p>
+              <p>F(1) = 1/4 + 1/3 − 1 − 2 = (3 + 4 − 36)/12 = <b>−29/12</b>.</p>
+              <p>F(−3) = <b>(−3)⁴</b>/4 + (−3)³/3 − (−3)² − 2·(−3) = 81/4 − 9 − 9 + 6 = 81/4 − 12 = <b>33/4</b> = 99/12.</p>
+              <p>Barrow: F(1) − F(−3) = −29/12 − 99/12 = −128/12 = <b>−32/3</b> (≈ −10,67).</p>
+              <p class="ojo"><b>Ojo:</b> copiá y ordená el polinomio con cuidado (en el último final se perdió el −x²). Con −3 elevado a una potencia usá paréntesis: (−3)⁴ = 81, no −81. Y terminá: F(1) − F(−3).</p>` },
+      { n: 5, pts: 1.5, enunciado: "Hallar el área bajo la curva f(x) = x·eˣ entre x = 0 y x = 2.",
+        res: `<p>En [0 ; 2] es f(x) ≥ 0 (x ≥ 0 y eˣ &gt; 0), así que el área es la integral.</p>
+              <p>Por partes: u = x, dv = eˣ dx → du = dx, v = eˣ. ∫x·eˣ dx = x·eˣ − ∫eˣ dx = x·eˣ − eˣ = <b>eˣ(x − 1)</b>.</p>
+              <p>F(2) = e²·(2 − 1) = e². F(0) = e⁰·(0 − 1) = −1.</p>
+              <p>Área = F(2) − F(0) = e² − (−1) = <b>e² + 1 ≈ 8,39</b>.</p>
+              <p class="ojo"><b>Ojo:</b> F(0) es −1 y se resta: e² − (−1) = e² + 1, no e² − 1. Y al derivar eˣ(x − 1) tenés que volver a x·eˣ: controlalo.</p>` },
+      { n: 6, pts: 2, enunciado: `Se dan la parábola f(x) = x² − 4x + 5 y la recta g(x) = x + 1. En el gráfico la parábola abre hacia arriba con vértice en (2 ; 1), y la recta, que sube con pendiente 1 y pasa por (0 ; 1), la corta en dos puntos. Tabla de valores:
+        <table><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>f(x)</th><td>5</td><td>2</td><td>1</td><td>2</td><td>5</td><td>10</td></tr><tr><th>g(x)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr></table>
+        Hallar los puntos de intersección y el área encerrada entre f y g.`,
+        res: `<p>Igualo: x² − 4x + 5 = x + 1 → x² − 5x + 4 = 0. Resolvente (a = 1, b = −5, c = 4): x = (5 ± √(25 − 16))/2 = (5 ± 3)/2 → <b>x = 4 y x = 1</b> (en la tabla se ve: f = g = 2 en x = 1 y f = g = 5 en x = 4).</p>
+              <p>Quién está arriba: entre 1 y 4, con x = 2 la recta da 3 y la parábola 1 → arriba g.</p>
+              <p>Área = ∫ de 1 a 4 de [(x + 1) − (x² − 4x + 5)] dx = ∫ de 1 a 4 de (−x² + 5x − 4) dx. Primitiva: −x³/3 + 5x²/2 − 4x. En 4: −64/3 + 40 − 16 = 8/3. En 1: −1/3 + 5/2 − 4 = −11/6. Resta: 8/3 + 11/6 = 16/6 + 11/6 = 27/6 = <b>9/2</b>.</p>
+              <p class="ojo"><b>Ojo:</b> al restar g − f, el signo − afecta a todo el paréntesis de f: −(x² − 4x + 5) = −x² + 4x − 5. Y en la resolvente, ±3 da dos soluciones: no te quedes con una sola.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como 6x-7; las integrales sin el + C; la exponencial como e^x", items: [
+        { id: "s5a", ej: 1, q: "Ej. 1: amplitud de h(x) = (5/2)·cos(−2x + π) (podés escribir 5/2)", tipo: "num", v: 2.5, pista: "Es el valor absoluto de A.", sol: ["Amplitud = <b>5/2</b>"] },
+        { id: "s5b", ej: 1, q: "Ej. 1: período", tipo: "num", v: Math.PI, conPi: true, pista: "2π/|B| con B = −2 (con valor absoluto).", sol: ["2π/|−2| = <b>π</b>"] },
+        { id: "s5c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: Math.PI / 2, conPi: true, pista: "−C/B con C = π y B = −2.", sol: ["−π/(−2) = <b>π/2</b>"] },
+        { id: "s5d", ej: 2, q: "Ej. 2: recta tangente a (2x − 3)³ en x = 1, y = …", tipo: "expr", f: x => 6 * x - 7, pista: "Punto (1 ; −1) y pendiente f'(1) = 6.", sol: ["f'(x) = 6(2x − 3)², f'(1) = 6", "<b>y = 6x − 7</b>"] },
+        { id: "s5e", ej: 2, q: "Ej. 2: recta normal en x = 1, y = …", tipo: "expr", f: x => -x / 6 - 5 / 6, pista: "Pendiente −1/m con m = 6.", sol: ["y + 1 = −(x − 1)/6", "<b>y = −x/6 − 5/6</b>"] },
+        { id: "s5f", ej: 3, q: "Ej. 3: ¿cuál es ∫ 6x/(3x² + 5) dx?", tipo: "mc", ops: ["1/(3x² + 5) + C", "ln(3x² + 5) + C", "6·ln(3x² + 5) + C", "ln(6x) + C"], ok: 1, pista: "u = 3x² + 5, du = 6x dx. Queda ∫ du/u.", sol: ["∫ du/u = ln|u|", "<b>ln(3x² + 5) + C</b>"] },
+        { id: "s5g", ej: 3, q: "Ej. 3 (verificación): valor de la derivada de tu resultado en x = 1 (podés escribir una fracción)", tipo: "num", v: 3 / 4, pista: "La derivada tiene que dar el integrando 6x/(3x² + 5). Reemplazá x = 1.", sol: ["6·1/(3 + 5) = 6/8", "<b>3/4</b>"] },
+        { id: "s5h", ej: 4, q: "Ej. 4: una primitiva de (x² − 2)(x + 1) (sin el + C)", tipo: "expr", f: x => x ** 4 / 4 + x ** 3 / 3 - x * x - 2 * x, salvoConstante: true, pista: "Distribuí primero: x³ + x² − 2x − 2 (cuatro términos).", sol: ["x³ + x² − 2x − 2", "<b>x⁴/4 + x³/3 − x² − 2x</b>"] },
+        { id: "s5i", ej: 4, q: "Ej. 4: resultado de la integral entre −3 y 1 (podés escribir una fracción)", tipo: "num", v: -32 / 3, tol: 0.005, pista: "F(1) = −29/12 y F(−3) = 33/4, con (−3)⁴ entre paréntesis.", sol: ["F(1) = −29/12", "F(−3) = 33/4 = 99/12", "−29/12 − 99/12 = <b>−32/3</b>"] },
+        { id: "s5j", ej: 5, q: "Ej. 5: una primitiva de x·eˣ (sin el + C; escribí e^x)", tipo: "expr", f: x => Math.exp(x) * (x - 1), salvoConstante: true, pista: "Por partes con u = x y dv = eˣ dx: x·eˣ − eˣ.", sol: ["x·eˣ − eˣ", "<b>eˣ(x − 1)</b>"] },
+        { id: "s5k", ej: 5, q: "Ej. 5: el área entre 0 y 2 (con dos decimales)", tipo: "num", v: Math.exp(2) + 1, tol: 0.006, pista: "F(2) − F(0) = e² − (−1). Con la calculadora, e² ≈ 7,389.", sol: ["F(2) = e² y F(0) = −1", "e² + 1 ≈ <b>8,39</b>"] },
+        { id: "s5l", ej: 6, q: "Ej. 6: ¿en qué valores de x se cortan f y g?", tipo: "mc", ops: ["x = 0 y x = 5", "x = −1 y x = 4", "x = 1 y x = 4", "x = 1 y x = 5"], ok: 2, pista: "Igualá y resolvé x² − 5x + 4 = 0 con la resolvente.", sol: ["x = (5 ± 3)/2", "<b>x = 1 y x = 4</b>"] },
+        { id: "s5m", ej: 6, q: "Ej. 6: entre las dos intersecciones, ¿qué curva queda arriba?", tipo: "mc", ops: ["La parábola f", "La recta g", "Se cruzan en el medio", "Ninguna: son iguales"], ok: 1, pista: "Mirá la tabla en x = 2 (o en x = 3).", sol: ["En x = 2: g = 3 y f = 1", "<b>La recta g</b>"] },
+        { id: "s5n", ej: 6, q: "Ej. 6: área encerrada entre f y g", tipo: "frac", v: [9, 2], pista: "∫ de 1 a 4 de (−x² + 5x − 4) dx.", sol: ["8/3 − (−11/6) = 27/6", "<b>9/2</b>"] },
+      ] },
+    ],
+  },
+  s4: {
+    simulacro: true,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Anotá el puntaje en la hoja Simulacros del Excel (fila Simulacro 4).",
+    origen: "Simulacro armado para vos con la estructura de los finales de tu carpeta: 6 ejercicios, 10 puntos, se aprueba con 6. Los números son nuevos: no es un final que ya hayas visto.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "Sea g(x) = −3·sen(x/2 + π/4). Indicar amplitud, período y desfase.",
+        res: `<p>Tiene sen, así que es de la forma A·sen(Bx + C) con A = −3, B = 1/2 y C = π/4.</p>
+              <p>Amplitud = |A| = <b>3</b>. Período = 2π/|B| = 2π/(1/2) = 2π·2 = <b>4π</b>. Desfase = −C/B = −(π/4)/(1/2) = −(π/4)·2 = <b>−π/2</b> (corrida π/2 hacia la izquierda).</p>
+              <p class="ojo"><b>Ojo:</b> la amplitud es positiva (3, no −3), y dividir por una fracción es multiplicar por su inversa. Además, estas fórmulas valen solo para sen o cos: en un polinomio como x³ − x² − 8x + 12 no se aplican (te pasó en el último final).</p>` },
+      { n: 2, pts: 2, enunciado: "Sea f(x) = (3x − 1)/(x + 1). Hallar la ecuación de la recta tangente y de la recta normal en x = −2.",
+        res: `<p>Punto: f(−2) = (−6 − 1)/(−2 + 1) = (−7)/(−1) = 7 → (−2 ; 7).</p>
+              <p>Derivada (cociente): f'(x) = [3·(x + 1) − (3x − 1)·1]/(x + 1)² = (3x + 3 − 3x + 1)/(x + 1)² = 4/(x + 1)². Con x = −2: f'(−2) = 4/(−1)² = <b>4</b>.</p>
+              <p>Tangente: y − 7 = 4(x + 2) → <b>y = 4x + 15</b>.</p>
+              <p>Normal: pendiente −1/4 → y − 7 = −¼(x + 2) → y = −x/4 − 1/2 + 7 = <b>y = −x/4 + 13/2</b>.</p>
+              <p class="ojo"><b>Ojo:</b> en el cociente la derivada es (u′v − u·v′)/v², no u′/v′. Al restar (3x − 1) poné paréntesis, o perdés el signo del −1. Y no te quedes sin escribir la ecuación de la normal (en el último final faltó).</p>` },
+      { n: 3, pts: 2, enunciado: "Integrar ∫ (4x³ + 2·e<sup>1−x</sup>·e<sup>3x</sup>) dx. Verificar derivando el resultado.",
+        res: `<p>Primero junto las potencias de e: e<sup>1−x</sup>·e<sup>3x</sup> = e<sup>(1−x)+3x</sup> = e<sup>2x+1</sup> (al multiplicar potencias de igual base, se suman los exponentes).</p>
+              <p>Queda ∫ (4x³ + 2e<sup>2x+1</sup>) dx. Para el primer término: ∫4x³ dx = x⁴. Para el segundo, sustitución u = 2x + 1, du = 2 dx: ∫2e<sup>2x+1</sup> dx = ∫eᵘ du = e<sup>2x+1</sup>.</p>
+              <p>Resultado: <b>x⁴ + e<sup>2x+1</sup> + C</b>.</p>
+              <p>Verificación: (x⁴ + e<sup>2x+1</sup>)′ = 4x³ + e<sup>2x+1</sup>·2 = 4x³ + 2e<sup>2x+1</sup> ✓ (la regla de la cadena aporta el ·2).</p>
+              <p class="ojo"><b>Ojo:</b> al sustituir no se te puede perder el du: acá el 2 de adelante justo lo completa. Si el 2 no estuviera, tendrías que dividir por 2.</p>` },
+      { n: 4, pts: 1.5, enunciado: "Calcular aplicando la regla de Barrow: ∫ de −2 a 1 de x·(3x² − 2x + 4) dx.",
+        res: `<p>Primero la distributiva, <b>sin perder términos</b>: x·(3x² − 2x + 4) = 3x³ − 2x² + 4x.</p>
+              <p>Primitiva: F(x) = 3x⁴/4 − 2x³/3 + 2x².</p>
+              <p>F(1) = 3/4 − 2/3 + 2 = (9 − 8 + 24)/12 = <b>25/12</b>.</p>
+              <p>F(−2) = 3·<b>(−2)⁴</b>/4 − 2·(−2)³/3 + 2·(−2)² = 3·16/4 + 16/3 + 8 = 12 + 16/3 + 8 = <b>76/3</b> = 304/12.</p>
+              <p>Barrow: F(1) − F(−2) = 25/12 − 304/12 = −279/12 = <b>−93/4</b> (≈ −23,25).</p>
+              <p class="ojo"><b>Ojo:</b> (−2)⁴ = 16 pero −2⁴ = −16; y (−2)³ = −8, con el signo − de adelante da +16/3. Y no te olvides de terminar: calculá F(1) <i>y</i> F(−2) y restá.</p>` },
+      { n: 5, pts: 1.5, enunciado: "Hallar el área encerrada entre f(x) = x·cos x y el eje x, entre x = 0 y x = π. (Atención: f cambia de signo en ese intervalo.)",
+        res: `<p>Primitiva por partes: u = x, dv = cos x dx → du = dx, v = sen x. ∫x·cos x dx = x·sen x − ∫sen x dx = <b>x·sen x + cos x</b> (porque ∫sen x dx = −cos x y el signo de adelante lo vuelve +).</p>
+              <p>f(x) = 0 cuando x = 0 o cos x = 0, o sea x = π/2: ahí cambia de signo. Con x entre 0 y π/2, f ≥ 0; entre π/2 y π, f ≤ 0.</p>
+              <p>F(0) = 1, F(π/2) = π/2 + 0 = π/2, F(π) = 0 − 1 = −1.</p>
+              <p>Tramo [0 ; π/2]: F(π/2) − F(0) = π/2 − 1 (≈ 0,5708), positivo.</p>
+              <p>Tramo [π/2 ; π]: F(π) − F(π/2) = −1 − π/2, negativo → área = 1 + π/2.</p>
+              <p>Área total = (π/2 − 1) + (1 + π/2) = <b>π</b> (≈ 3,1416).</p>
+              <p class="ojo"><b>Ojo:</b> si hacés la integral de 0 a π de un tirón te da F(π) − F(0) = −2, que no es el área: se compensan las partes positiva y negativa. Hay que partir en π/2 y sumar los valores absolutos.</p>` },
+      { n: 6, pts: 2, enunciado: `Se dan la cúbica f(x) = x³ − 2x² − 2x + 1 y la recta g(x) = x + 1. En el gráfico las dos curvas se cortan en tres puntos: la cúbica y la recta pasan juntas por (0 ; 1) sobre el eje y; a la izquierda de ese punto, la cúbica corta a la recta y queda por encima hasta x = 0; después baja por debajo de la recta y la vuelve a cortar más a la derecha. Tabla de valores:
+        <table><tr><th>x</th><td>−1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>0</td><td>1</td><td>−2</td><td>−3</td><td>4</td></tr><tr><th>g(x)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table>
+        Hallar los puntos de intersección y el área encerrada entre f y g.`,
+        res: `<p>Igualo: x³ − 2x² − 2x + 1 = x + 1 → x³ − 2x² − 3x = 0 → x(x² − 2x − 3) = 0 → x = 0 o, con la resolvente (a = 1, b = −2, c = −3): x = (2 ± √(4 + 12))/2 = (2 ± 4)/2 → <b>x = 3 y x = −1</b>. Las intersecciones son en <b>x = −1, x = 0 y x = 3</b> (la tabla lo confirma: f = g en esos tres valores).</p>
+              <p>Quién está arriba: en [−1 ; 0], con x = −0,5 la cúbica da 0,875 y la recta 0,5 → arriba f. En [0 ; 3], con x = 1 la cúbica da −2 y la recta 2 → arriba g.</p>
+              <p>H(x) = ∫(x³ − 2x² − 3x) dx = x⁴/4 − 2x³/3 − 3x²/2. H(−1) = 1/4 + 2/3 − 3/2 = −7/12, H(0) = 0, H(3) = 81/4 − 18 − 27/2 = −45/4.</p>
+              <p>Tramo [−1 ; 0] (f − g): H(0) − H(−1) = <b>7/12</b>.</p>
+              <p>Tramo [0 ; 3] (g − f): −(H(3) − H(0)) = <b>45/4</b>.</p>
+              <p>Área = 7/12 + 45/4 = 7/12 + 135/12 = 142/12 = <b>71/6</b>.</p>
+              <p class="ojo"><b>Ojo:</b> con tres cortes son dos regiones y en cada una cambia quién está arriba. Si integrás de −1 a 3 de un tirón, las dos se compensan y el resultado no es el área. Y en una cúbica sin término independiente, primero sacá x como factor común y recién después usá la resolvente en lo que queda (x² − 2x − 3).</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como 4x+15; las integrales sin el + C; la exponencial como e^x", items: [
+        { id: "s4a", ej: 1, q: "Ej. 1: amplitud de g(x) = −3·sen(x/2 + π/4)", tipo: "num", v: 3, pista: "Es el valor absoluto de A.", sol: ["Amplitud = |−3| = <b>3</b>"] },
+        { id: "s4b", ej: 1, q: "Ej. 1: período", tipo: "num", v: 4 * Math.PI, conPi: true, tol: 1e-6, pista: "2π/|B| con B = 1/2.", sol: ["2π/(1/2) = <b>4π</b>"] },
+        { id: "s4c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: -Math.PI / 2, conPi: true, pista: "−C/B con C = π/4 y B = 1/2.", sol: ["−(π/4)/(1/2) = <b>−π/2</b>"] },
+        { id: "s4d", ej: 2, q: "Ej. 2: recta tangente a (3x − 1)/(x + 1) en x = −2, y = …", tipo: "expr", f: x => 4 * x + 15, pista: "Punto (−2 ; 7); la derivada del cociente da 4/(x + 1)².", sol: ["f'(−2) = 4", "<b>y = 4x + 15</b>"] },
+        { id: "s4e", ej: 2, q: "Ej. 2: recta normal en x = −2, y = …", tipo: "expr", f: x => -x / 4 + 6.5, pista: "Pendiente −1/m con m = 4.", sol: ["y − 7 = −¼(x + 2)", "<b>y = −x/4 + 13/2</b>"] },
+        { id: "s4f", ej: 3, q: "Ej. 3: ∫ (4x³ + 2·e^(1−x)·e^(3x)) dx = … (sin el + C)", tipo: "expr", f: x => x ** 4 + Math.exp(2 * x + 1), salvoConstante: true, pista: "Sumá los exponentes: (1 − x) + 3x = 2x + 1. Después u = 2x + 1.", sol: ["e^(1−x)·e^(3x) = e^(2x+1)", "<b>x⁴ + e^(2x+1) + C</b>"] },
+        { id: "s4g", ej: 3, q: "Ej. 3 (verificación): derivá tu resultado. ¿Qué te da? (escribilo con e^)", tipo: "expr", f: x => 4 * x ** 3 + 2 * Math.exp(2 * x + 1), pista: "(e^(2x+1))′ = e^(2x+1)·2 por la regla de la cadena.", sol: ["(x⁴)′ = 4x³ y (e^(2x+1))′ = 2e^(2x+1)", "<b>4x³ + 2e^(2x+1)</b>, que es el integrando simplificado ✓"] },
+        { id: "s4h", ej: 4, q: "Ej. 4: una primitiva de x·(3x² − 2x + 4) (sin el + C)", tipo: "expr", f: x => 3 * x ** 4 / 4 - 2 * x ** 3 / 3 + 2 * x * x, salvoConstante: true, pista: "Distribuí primero: 3x³ − 2x² + 4x, y después integrá término a término.", sol: ["3x³ − 2x² + 4x", "<b>3x⁴/4 − 2x³/3 + 2x²</b>"] },
+        { id: "s4i", ej: 4, q: "Ej. 4: resultado de la integral entre −2 y 1 (podés escribir una fracción)", tipo: "num", v: -93 / 4, pista: "F(1) = 25/12 y F(−2) = 76/3, con (−2)⁴ entre paréntesis.", sol: ["F(1) = 25/12", "F(−2) = 76/3 = 304/12", "25/12 − 304/12 = <b>−93/4</b>"] },
+        { id: "s4j", ej: 5, q: "Ej. 5: ¿cuál es una primitiva de x·cos x?", tipo: "mc", ops: ["x·sen x − cos x + C", "x·cos x + sen x + C", "x·sen x + cos x + C", "−x·sen x + cos x + C"], ok: 2, pista: "Por partes con u = x y dv = cos x dx: x·sen x − ∫sen x dx. Derivá la respuesta para controlar.", sol: ["x·sen x − (−cos x)", "<b>x·sen x + cos x + C</b>"] },
+        { id: "s4k", ej: 5, q: "Ej. 5: valor de la integral de x·cos x entre 0 y π/2 (con pi o con 3 decimales)", tipo: "num", v: Math.PI / 2 - 1, tol: 0.001, pista: "F(π/2) − F(0) = π/2 − 1.", sol: ["F(π/2) = π/2 y F(0) = 1", "<b>π/2 − 1 ≈ 0,571</b>"] },
+        { id: "s4l", ej: 5, q: "Ej. 5: el área encerrada entre 0 y π (con pi o con 3 decimales)", tipo: "num", v: Math.PI, conPi: true, tol: 0.001, pista: "Sumá los valores absolutos de los dos tramos: (π/2 − 1) y (1 + π/2).", sol: ["Tramo 1: π/2 − 1", "Tramo 2: |−1 − π/2| = 1 + π/2", "<b>π</b>"] },
+        { id: "s4m", ej: 6, q: "Ej. 6: ¿en qué valores de x se cortan f y g?", tipo: "mc", ops: ["x = −3, x = 0 y x = 1", "x = −1, x = 1 y x = 3", "x = −1, x = 0 y x = 3", "x = 0, x = 1 y x = 3"], ok: 2, pista: "Igualá y sacá x como factor común: x(x² − 2x − 3) = 0.", sol: ["x(x² − 2x − 3) = 0", "<b>x = −1, x = 0 y x = 3</b>"] },
+        { id: "s4n", ej: 6, q: "Ej. 6: área del tramo entre x = −1 y x = 0 (podés escribir una fracción)", tipo: "num", v: 7 / 12, tol: 0.0005, pista: "Arriba está f. H(0) − H(−1) con H = x⁴/4 − 2x³/3 − 3x²/2.", sol: ["H(−1) = −7/12", "<b>7/12</b>"] },
+        { id: "s4o", ej: 6, q: "Ej. 6: área del tramo entre x = 0 y x = 3 (podés escribir una fracción)", tipo: "num", v: 45 / 4, tol: 0.005, pista: "Arriba está g. Es −(H(3) − H(0)).", sol: ["H(3) = −45/4", "<b>45/4</b>"] },
+        { id: "s4p", ej: 6, q: "Ej. 6: área total encerrada entre f y g", tipo: "frac", v: [71, 6], pista: "Sumá los dos tramos: 7/12 + 45/4.", sol: ["7/12 + 135/12 = 142/12", "<b>71/6</b>"] },
+      ] },
+    ],
+  },
+  s2: {
+    simulacro: true,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Para aprobar necesitás 6 puntos o más.",
+    origen: "Es el final de la foto ej1.jpeg de tu carpeta. La foto no trae los puntajes, así que usé los mismos del otro final (1, 2, 2, 1,5, 1,5 y 2). En el Ej. 6 la imagen muestra la parábola y la recta con la región sombreada entre los cortes; acá la describo con palabras.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "Sea f(x) = −½·sen(2π − x). Indicar amplitud, período y desfase.",
+        res: `<p>Ordeno con el formato y = A·sen(Bx + C): f(x) = −½·sen(−x + 2π), o sea A = −½, B = −1, C = 2π.</p>
+              <p>Amplitud = |−½| = <b>½</b>. Período = 2π/|−1| = <b>2π</b>. Desfase = −C/B = −(2π)/(−1) = <b>2π</b> (a la derecha).</p>
+              <p>Un desfase de 2π es un período entero: la gráfica queda igual que sin desfase (equivale a 0).</p>
+              <p class="ojo"><b>Ojo:</b> la amplitud no es negativa, y B = −1 (no 1): el signo de x importa para el desfase. Con B negativo, el período usa |B|.</p>` },
+      { n: 2, pts: 2, enunciado: "Sea f(x) = (x − 4)/(x + 2). Hallar la ecuación de la recta tangente y de la recta normal en x = −1.",
+        res: `<p>Punto: f(−1) = (−1 − 4)/(−1 + 2) = −5/1 = −5 → (−1 ; −5).</p>
+              <p>Derivada (cociente): f'(x) = [1·(x + 2) − (x − 4)·1]/(x + 2)² = 6/(x + 2)². Entonces m = f'(−1) = 6/1 = <b>6</b>.</p>
+              <p>Tangente: y + 5 = 6(x + 1) → <b>y = 6x + 1</b>.</p>
+              <p>Normal: pendiente −1/6 → y + 5 = −(x + 1)/6 → y = −x/6 − 1/6 − 5 = <b>y = −x/6 − 31/6</b>.</p>
+              <p class="ojo"><b>Ojo:</b> en el numerador de la derivada del cociente se resta todo el segundo término: (x + 2) − (x − 4) = x + 2 − x + 4 = 6. Y −5 = −30/6, así que −1/6 − 30/6 = −31/6.</p>` },
+      { n: 3, pts: 2, enunciado: "Integrar ∫ 3e<sup>−x</sup>·e<sup>2+2x</sup> dx. Verificar.",
+        res: `<p>Primero junto las potencias de igual base: e<sup>−x</sup>·e<sup>2+2x</sup> = e<sup>−x + 2 + 2x</sup> = e<sup>x+2</sup>.</p>
+              <p>∫ 3e<sup>x+2</sup> dx = <b>3e<sup>x+2</sup> + C</b> (la derivada de x + 2 es 1, no hace falta ajustar nada).</p>
+              <p>Verificación: derivo 3e<sup>x+2</sup> → 3e<sup>x+2</sup>·1 = 3e<sup>x+2</sup> = 3e<sup>−x</sup>·e<sup>2+2x</sup> ✓.</p>
+              <p class="ojo"><b>Ojo:</b> al multiplicar potencias de la misma base se suman los exponentes (no se multiplican), y −x + 2x = x, no 3x.</p>` },
+      { n: 4, pts: 1.5, enunciado: "Calcular aplicando la regla de Barrow: ∫ de −7 a 1 de (−x² − 6x + 7) dx.",
+        res: `<p>Primitiva: F(x) = −x³/3 − 3x² + 7x.</p>
+              <p>F(1) = −1/3 − 3 + 7 = 11/3.</p>
+              <p>F(−7) = −(−7)³/3 − 3·(−7)² + 7·(−7) = 343/3 − 147 − 49 = 343/3 − 196 = −245/3.</p>
+              <p>F(1) − F(−7) = 11/3 + 245/3 = 256/3 ≈ 85,33.</p>
+              <p>Control: −x² − 6x + 7 = −(x − 1)(x + 7), una parábola que abre hacia abajo entre −7 y 1, y 8³/6 = 512/6 = <b>256/3</b> ✓.</p>
+              <p class="ojo"><b>Ojo:</b> copiá el polinomio completo (−x² − 6x + 7), con sus tres términos, y (−7)³ = −343, así que −(−343)/3 = +343/3. Terminá Barrow: F(1) − F(−7).</p>` },
+      { n: 5, pts: 1.5, enunciado: "Expresar el área del recinto comprendido entre la curva f(x) = −x·eˣ, x = −3 y x = 0 mediante integrales. Calcular dicha área.",
+        res: `<p>En [−3 ; 0] x es negativo, así que f(x) = −x·eˣ ≥ 0: Área = ∫ de −3 a 0 de (−x·eˣ) dx.</p>
+              <p>Por partes con u = x, dv = eˣ dx: ∫ x·eˣ dx = x·eˣ − eˣ. Entonces una primitiva de −x·eˣ es F(x) = −x·eˣ + eˣ = (1 − x)·eˣ.</p>
+              <p>F(0) = 1. F(−3) = (1 + 3)·e⁻³ = 4e⁻³.</p>
+              <p>Área = F(0) − F(−3) = <b>1 − 4e⁻³ ≈ 0,8009</b>.</p>
+              <p class="ojo"><b>Ojo:</b> el signo menos de f afecta a todo: −∫ x·eˣ = −(x·eˣ − eˣ). Y evaluá en x = −3 con cuidado: −3·e⁻³ − e⁻³ = −4e⁻³, que se resta.</p>` },
+      { n: 6, pts: 2, enunciado: "Calcular el área encerrada por f(x) = 4x − x² y g(x) = −x + 4, como se muestra en la imagen: la región sombreada queda entre los puntos donde se cortan las dos curvas, con la parábola arriba.",
+        res: `<p>Intersecciones: 4x − x² = −x + 4 → −x² + 5x − 4 = 0 → x² − 5x + 4 = 0 → (x − 1)(x − 4) = 0 → <b>x = 1 y x = 4</b>.</p>
+              <p>Techo: con x = 2, f(2) = 4 y g(2) = 2, así que la parábola está arriba.</p>
+              <p>Área = ∫ de 1 a 4 de [(4x − x²) − (−x + 4)] dx = ∫ de 1 a 4 de (−x² + 5x − 4) dx = [−x³/3 + 5x²/2 − 4x] de 1 a 4.</p>
+              <p>En 4: −64/3 + 40 − 16 = 8/3. En 1: −1/3 + 5/2 − 4 = −11/6. Área = 8/3 + 11/6 = 16/6 + 11/6 = 27/6 = <b>9/2</b>.</p>
+              <p class="ojo"><b>Ojo:</b> al restar g(x) = −x + 4 poné el paréntesis: −(−x + 4) = x − 4. Y no te olvides del signo: 4x + x = 5x.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como 6x+1; las fracciones como 256/3; la integral sin el + C y el número e como e", items: [
+        { id: "s2a", ej: 1, q: "Ej. 1: amplitud de f(x) = −½·sen(2π − x)", tipo: "num", v: 0.5, pista: "Es el valor absoluto de A.", sol: ["|−½| = <b>1/2</b>"] },
+        { id: "s2b", ej: 1, q: "Ej. 1: período", tipo: "num", v: 2 * Math.PI, conPi: true, pista: "Ordená: −x + 2π, así que B = −1.", sol: ["2π/|−1|", "= <b>2π</b>"] },
+        { id: "s2c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: 2 * Math.PI, alt: [0], conPi: true, pista: "−C/B con C = 2π y B = −1.", sol: ["−(2π)/(−1)", "= <b>2π</b> a la derecha, que es un período entero: equivale a no correrse (0)"] },
+        { id: "s2d", ej: 2, q: "Ej. 2: recta tangente en x = −1, y = …", tipo: "expr", f: x => 6 * x + 1, pista: "Punto (−1 ; −5) y f'(x) = 6/(x + 2)².", sol: ["f'(−1) = 6", "y + 5 = 6(x + 1) → <b>y = 6x + 1</b>"] },
+        { id: "s2e", ej: 2, q: "Ej. 2: recta normal en x = −1, y = …", tipo: "expr", f: x => -x / 6 - 31 / 6, pista: "Pendiente −1/m con m = 6, por el punto (−1 ; −5).", sol: ["y + 5 = −(x + 1)/6", "<b>y = −x/6 − 31/6</b>"] },
+        { id: "s2f", ej: 3, q: "Ej. 3: ∫ 3e^(−x)·e^(2+2x) dx = … (sin el + C; escribí e^(...) para las potencias)", tipo: "expr", f: x => 3 * Math.exp(x + 2), salvoConstante: true, pista: "Sumá los exponentes: −x + 2 + 2x = x + 2.", sol: ["e^(−x)·e^(2+2x) = e^(x+2)", "<b>3e^(x+2) + C</b>"] },
+        { id: "s2g", ej: 3, q: "Ej. 3: ¿cuánto da e^(−x)·e^(2+2x) antes de integrar?", tipo: "mc", ops: ["e^(−2x² − 2x)", "e^(x+2)", "e^(3x+2)", "e^(−x+2)"], ok: 1, pista: "Misma base: se suman los exponentes.", sol: ["−x + 2 + 2x = x + 2 → <b>e^(x+2)</b>"] },
+        { id: "s2h", ej: 4, q: "Ej. 4: resultado de la integral entre −7 y 1", tipo: "num", v: 256 / 3, tol: 0.01, pista: "F(x) = −x³/3 − 3x² + 7x. F(1) − F(−7), con (−7) entre paréntesis.", sol: ["F(1) = 11/3 y F(−7) = −245/3", "11/3 + 245/3 = <b>256/3</b>"] },
+        { id: "s2i", ej: 5, q: "Ej. 5: ¿qué integral da el área entre x = −3 y x = 0?", tipo: "mc", ops: ["∫ de −3 a 0 de x·eˣ dx", "∫ de −3 a 0 de (−x·eˣ) dx", "∫ de 0 a −3 de (−x·eˣ) dx", "∫ de −3 a 0 de eˣ dx"], ok: 1, pista: "En ese intervalo x &lt; 0, así que −x·eˣ es positiva.", sol: ["<b>∫ de −3 a 0 de (−x·eˣ) dx</b>"] },
+        { id: "s2j", ej: 5, q: "Ej. 5: el área (con 3 decimales)", tipo: "num", v: 1 - 4 * Math.exp(-3), tol: 0.001, pista: "Primitiva (1 − x)·eˣ. F(0) − F(−3).", sol: ["1 − 4e⁻³ ≈ <b>0,801</b>"] },
+        { id: "s2k", ej: 6, q: "Ej. 6: la menor de las dos abscisas de corte", tipo: "num", v: 1, pista: "Igualá 4x − x² = −x + 4.", sol: ["(x − 1)(x − 4) = 0 → <b>x = 1</b>"] },
+        { id: "s2l", ej: 6, q: "Ej. 6: la mayor de las dos abscisas de corte", tipo: "num", v: 4, pista: "Igualá 4x − x² = −x + 4.", sol: ["(x − 1)(x − 4) = 0 → <b>x = 4</b>"] },
+        { id: "s2m", ej: 6, q: "Ej. 6: el área encerrada", tipo: "num", v: 4.5, tol: 0.01, pista: "∫ de 1 a 4 de (−x² + 5x − 4) dx.", sol: ["8/3 − (−11/6) = <b>9/2</b>"] },
+      ] },
+    ],
+  },
+  s1: {
+    simulacro: true,
+    instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Para aprobar necesitás 6 puntos o más.",
+    origen: "Es el final de la foto ej2.jpeg de tu carpeta. Los seis ejercicios y sus puntajes son los de la foto. En el Ej. 6 la imagen muestra la región entre x = −2 y x = 0, con la cúbica arriba; acá la describo con palabras.",
+    ejercicios: [
+      { n: 1, pts: 1, enunciado: "Sea la función trigonométrica f(x) = −2·cos(π/4 − 2x). Indicar amplitud, período y desfase.",
+        res: `<p>Ordeno la función con el formato y = A·cos(Bx + C): f(x) = −2·cos(−2x + π/4), o sea A = −2, B = −2, C = π/4. (Como el coseno es par, también vale −2·cos(2x − π/4).)</p>
+              <p>Amplitud = |A| = <b>2</b>. Período = 2π/|B| = 2π/2 = <b>π</b>. Desfase = −C/B = −(π/4)/(−2) = <b>π/8</b> (a la derecha).</p>
+              <p class="ojo"><b>Ojo:</b> la amplitud es siempre positiva (|−2| = 2), y el período usa |B|: con B = −2 no da negativo. Cuidá los dos signos menos del desfase.</p>` },
+      { n: 2, pts: 2, enunciado: "Sea f(x) = (4 − 2x)². Hallar la ecuación de la recta tangente y de la recta normal en x = 1.",
+        res: `<p>Punto: f(1) = (4 − 2)² = 4 → (1 ; 4).</p>
+              <p>Derivada (regla de la cadena): f'(x) = 2(4 − 2x)·(−2) = −4(4 − 2x). Entonces m = f'(1) = −4·2 = <b>−8</b>.</p>
+              <p>Tangente: y − 4 = −8(x − 1) → <b>y = −8x + 12</b>.</p>
+              <p>Normal: pendiente −1/m = 1/8 → y − 4 = ⅛(x − 1) → y = x/8 − 1/8 + 4 = <b>y = x/8 + 31/8</b>.</p>
+              <p class="ojo"><b>Ojo:</b> no te olvides del −2 que sale de derivar lo de adentro del paréntesis, y al pasar de y − 4 a y sumá bien: 4 = 32/8, y 32/8 − 1/8 = 31/8.</p>` },
+      { n: 3, pts: 2, enunciado: "Integrar ∫ (2x − 1)/(x² − x + 2) dx. Verificar la solución.",
+        res: `<p>Sustitución: u = x² − x + 2 → du = (2x − 1) dx. El numerador es justo du.</p>
+              <p>∫ du/u = ln|u| + C. Como el discriminante de x² − x + 2 es 1 − 8 = −7 &lt; 0 y el coeficiente principal es positivo, el denominador es siempre positivo, así que no hace falta el valor absoluto: <b>ln(x² − x + 2) + C</b>.</p>
+              <p>Verificación: derivo ln(x² − x + 2) → (1/(x² − x + 2))·(2x − 1) = (2x − 1)/(x² − x + 2) ✓.</p>
+              <p class="ojo"><b>Ojo:</b> no dividas numerador y denominador por separado ni integres como si fuera una potencia. Cuando el numerador es la derivada del denominador, la integral es un logaritmo.</p>` },
+      { n: 4, pts: 1.5, enunciado: "Calcular aplicando la regla de Barrow: ∫ de −2 a 3 de −(x − 2)(x + 3) dx.",
+        res: `<p>Primero distribuyo: −(x − 2)(x + 3) = −(x² + x − 6) = −x² − x + 6.</p>
+              <p>Primitiva: F(x) = −x³/3 − x²/2 + 6x.</p>
+              <p>F(3) = −9 − 9/2 + 18 = 9/2.</p>
+              <p>F(−2) = −(−2)³/3 − (−2)²/2 + 6·(−2) = 8/3 − 2 − 12 = <b>−34/3</b>.</p>
+              <p>F(3) − F(−2) = 9/2 + 34/3 = 27/6 + 68/6 = <b>95/6</b> ≈ 15,83.</p>
+              <p class="ojo"><b>Ojo:</b> el signo menos de adelante afecta a todo el producto, y al evaluar en −2 poné los negativos entre paréntesis ((−2)³ = −8, no −2³ ). No te olvides de terminar Barrow: F(3) − F(−2).</p>` },
+      { n: 5, pts: 1.5, enunciado: "Expresar el área del recinto comprendido entre la curva f(x) = eˣ·x, x = 1 y x = 0 mediante integrales. Calcular dicha área. (Pista de la hoja: integración por partes.)",
+        res: `<p>En [0 ; 1] se cumple f(x) = x·eˣ ≥ 0, así que Área = ∫ de 0 a 1 de x·eˣ dx.</p>
+              <p>Por partes: u = x → du = dx; dv = eˣ dx → v = eˣ. Entonces ∫ x·eˣ dx = x·eˣ − ∫ eˣ dx = x·eˣ − eˣ.</p>
+              <p>Barrow: [x·eˣ − eˣ] de 0 a 1 = (e − e) − (0 − 1) = 0 + 1 = <b>1</b>.</p>
+              <p class="ojo"><b>Ojo:</b> elegí u = x (se simplifica al derivar). Si elegís u = eˣ el problema se complica. Al evaluar en 0, e⁰ = 1, y el signo del segundo paréntesis se resta completo: −(0 − 1) = +1.</p>` },
+      { n: 6, pts: 2, enunciado: "Calcular el área encerrada por las curvas f(x) = x³ − 2x + 4 y g(x) = 4 + 2x, como se muestra en la imagen: la región sombreada está entre x = −2 y x = 0, con la cúbica arriba (techo), pasando por los puntos (−2 ; 0) y (0 ; 4).",
+        res: `<p>Intersecciones: x³ − 2x + 4 = 4 + 2x → x³ − 4x = 0 → x(x − 2)(x + 2) = 0 → x = −2, 0, 2. La región del gráfico es la de x entre <b>−2 y 0</b>.</p>
+              <p>Techo: con x = −1, f(−1) = −1 + 2 + 4 = 5 y g(−1) = 2, así que la cúbica está arriba.</p>
+              <p>Área = ∫ de −2 a 0 de [f(x) − g(x)] dx = ∫ de −2 a 0 de (x³ − 4x) dx = [x⁴/4 − 2x²] de −2 a 0.</p>
+              <p>En 0 da 0. En −2: (−2)⁴/4 − 2·(−2)² = 4 − 8 = −4. Área = 0 − (−4) = <b>4</b>.</p>
+              <p class="ojo"><b>Ojo:</b> (−2)⁴ = 16 (no −16). Hay una tercera intersección en x = 2, pero la región del gráfico termina en x = 0. Escribí g(x) completa al restar: (x³ − 2x + 4) − (4 + 2x) = x³ − 4x.</p>` },
+    ],
+    grupos: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como -8x+12; las fracciones como 95/6; la integral sin el + C", items: [
+        { id: "s1a", ej: 1, q: "Ej. 1: amplitud de f(x) = −2·cos(π/4 − 2x)", tipo: "num", v: 2, pista: "Es el valor absoluto de A.", sol: ["Amplitud = |−2| = <b>2</b>"] },
+        { id: "s1b", ej: 1, q: "Ej. 1: período", tipo: "num", v: Math.PI, conPi: true, pista: "2π/|B| con B = −2.", sol: ["2π/2 = <b>π</b>"] },
+        { id: "s1c", ej: 1, q: "Ej. 1: desfase", tipo: "num", v: Math.PI / 8, conPi: true, pista: "−C/B con C = π/4 y B = −2. Ojo con los dos signos menos.", sol: ["−(π/4)/(−2) = (π/4)/2", "= <b>π/8</b> (a la derecha)"] },
+        { id: "s1d", ej: 2, q: "Ej. 2: recta tangente en x = 1, y = …", tipo: "expr", f: x => -8 * x + 12, pista: "Punto (1 ; 4) y pendiente f'(1) con regla de la cadena.", sol: ["f'(x) = −4(4 − 2x), f'(1) = −8", "<b>y = −8x + 12</b>"] },
+        { id: "s1e", ej: 2, q: "Ej. 2: recta normal en x = 1, y = …", tipo: "expr", f: x => x / 8 + 31 / 8, pista: "Pendiente −1/m con m = −8, por el punto (1 ; 4).", sol: ["y − 4 = ⅛(x − 1)", "<b>y = x/8 + 31/8</b>"] },
+        { id: "s1f", ej: 3, q: "Ej. 3: ¿qué sustitución conviene para ∫ (2x − 1)/(x² − x + 2) dx?", tipo: "mc", ops: ["u = 2x − 1", "u = x² − x + 2", "u = x", "u = ln(x)"], ok: 1, pista: "Buscá la parte cuya derivada aparece en el numerador.", sol: ["u = x² − x + 2 → du = (2x − 1) dx"] },
+        { id: "s1g", ej: 3, q: "Ej. 3: ¿cuál es la integral (sin el + C)?", tipo: "mc", ops: ["(2x − 1)²/(2(x² − x + 2))", "ln(2x − 1)", "ln(x² − x + 2)", "1/(x² − x + 2)"], ok: 2, pista: "∫ du/u = ln|u|. Verificá derivando.", sol: ["<b>ln(x² − x + 2) + C</b>", "Derivada: (2x − 1)/(x² − x + 2) ✓"] },
+        { id: "s1h", ej: 3, q: "Ej. 3: el discriminante b² − 4ac de x² − x + 2 (sirve para ver que no hace falta valor absoluto)", tipo: "num", v: -7, pista: "a = 1, b = −1, c = 2.", sol: ["(−1)² − 4·1·2 = 1 − 8 = <b>−7</b>", "Negativo: no tiene raíces y el denominador es siempre positivo"] },
+        { id: "s1i", ej: 4, q: "Ej. 4: resultado de la integral entre −2 y 3", tipo: "num", v: 95 / 6, tol: 0.01, pista: "−(x − 2)(x + 3) = −x² − x + 6. F(3) − F(−2), con (−2) entre paréntesis.", sol: ["F(3) = 9/2 y F(−2) = −34/3", "9/2 + 34/3 = <b>95/6</b>"] },
+        { id: "s1j", ej: 5, q: "Ej. 5: ¿cómo elegís u y dv en ∫ x·eˣ dx?", tipo: "mc", ops: ["u = eˣ y dv = x dx", "u = x y dv = eˣ dx", "u = x·eˣ y dv = dx", "u = x y dv = x dx"], ok: 1, pista: "Conviene que u se simplifique al derivarlo.", sol: ["u = x → du = dx; dv = eˣ dx → v = eˣ"] },
+        { id: "s1k", ej: 5, q: "Ej. 5: ¿cuál es la primitiva de x·eˣ (sin el + C)?", tipo: "mc", ops: ["x²·eˣ/2", "x·eˣ + eˣ", "x·eˣ − eˣ", "eˣ"], ok: 2, pista: "x·eˣ − ∫ eˣ dx. Derivá para controlar.", sol: ["<b>x·eˣ − eˣ + C</b>"] },
+        { id: "s1l", ej: 5, q: "Ej. 5: el área entre 0 y 1", tipo: "num", v: 1, tol: 0.001, pista: "[x·eˣ − eˣ] de 0 a 1.", sol: ["(e − e) − (0 − 1) = <b>1</b>"] },
+        { id: "s1m", ej: 6, q: "Ej. 6: ¿qué integral da el área?", tipo: "mc", ops: ["∫ de −2 a 0 de (4x − x³) dx", "∫ de −2 a 0 de (x³ − 4x) dx", "∫ de 0 a 2 de (x³ − 4x) dx", "∫ de −2 a 0 de (x³ + 4) dx"], ok: 1, pista: "Techo menos piso: f − g = x³ − 4x, entre las intersecciones −2 y 0.", sol: ["<b>∫ de −2 a 0 de (x³ − 4x) dx</b>"] },
+        { id: "s1n", ej: 6, q: "Ej. 6: el área encerrada", tipo: "num", v: 4, tol: 0.01, pista: "[x⁴/4 − 2x²] de −2 a 0.", sol: ["0 − (4 − 8) = <b>4</b>"] },
+      ] },
+    ],
+  },
   s3: {
     simulacro: true,
     instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Anotá el puntaje en la hoja Simulacros del Excel (fila Simulacro 3).",
@@ -3187,6 +4081,7 @@ function render() {
   document.getElementById("barra").style.width = (hechos / temasReales.length * 100) + "%";
   const empezados = temasReales.filter(t => !temaHecho(t.id) && temaEmpezado(t.id)).length;
   document.getElementById("empezados").textContent = empezados ? empezados + (empezados === 1 ? " tema empezado" : " temas empezados") : "";
+  if (!(vista === "tema" && CONTENIDO[actual] && CONTENIDO[actual].simulacro)) pararReloj();
   renderInicio();
   renderLista();
   if (vista === "tema") renderTema();
@@ -3467,13 +4362,25 @@ function miniGrafico(tipo) {
 
 
 // ---------------- Simulacros ----------------
-let reloj = { restante: 3600, corriendo: null };
+let reloj = { id: null, restante: 3600, corriendo: null };
+function pararReloj() { if (reloj.corriendo) { clearInterval(reloj.corriendo); reloj.corriendo = null; } }
+function fmtPts(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
+function nEjercicioItem(it) { if (typeof it.ej === "number") return it.ej; const m = /^Ej\.\s*(\d+)/.exec(it.q || ""); return m ? Number(m[1]) : null; }
+function calcularPuntaje(c, s) {
+  const items = c.grupos.reduce((a, g) => a.concat(g.items), []);
+  const total = c.ejercicios.reduce((a, e) => a + e.pts, 0);
+  const aprueba = Number.isFinite(c.aprueba) ? c.aprueba : (total === 10 ? 6 : Math.round(total * 0.6 * 100) / 100);
+  let puntos = 0;
+  c.ejercicios.forEach(e => { const its = items.filter(i => nEjercicioItem(i) === e.n); if (its.length && its.every(i => s.ej[i.id] === "ok")) puntos += e.pts; });
+  return { puntos, total, aprueba, aprobado: puntos >= aprueba };
+}
 function fmtReloj(seg) { const m = Math.floor(seg / 60), s = seg % 60; return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); }
 function renderSimulacro(t, c) {
   const main = document.getElementById("tema");
   const s = st(t.id), p = pasosTema(t.id);
-  const nEj = totalEj(c), nOk = okEj(c, s), total = c.ejercicios.reduce((a, e) => a + e.pts, 0);
-  let h = `<div class="tema-head"><div class="metas"><span class="chip">Simulacro</span><span class="chip gray">60 minutos · ${String(total).replace(".", ",")} puntos · se aprueba con 6</span><span class="chip gray">fecha sugerida: ${fechaLarga(t.fecha)}</span></div>
+  if (reloj.id !== t.id) { pararReloj(); reloj = { id: t.id, restante: (c.minutos || 60) * 60, corriendo: null }; }
+  const nEj = totalEj(c), nOk = okEj(c, s), pj = calcularPuntaje(c, s), total = pj.total;
+  let h = `<div class="tema-head"><div class="metas"><span class="chip">Simulacro</span><span class="chip gray">${c.minutos || 60} minutos · ${fmtPts(total)} puntos · se aprueba con ${fmtPts(pj.aprueba)}</span><span class="chip gray">fecha sugerida: ${fechaLarga(t.fecha)}</span></div>
     <h2>${t.titulo}</h2><p class="usa">${c.origen}</p><p class="tip">${c.instrucciones}</p></div>`;
   h += `<section class="paso"><div class="paso-head"><div class="izq"><span class="num">1</span><h3>Reloj</h3></div></div>
     <div class="reloj"><span class="mono" id="reloj-t">${fmtReloj(reloj.restante)}</span><div class="btns"><button class="btn pri" id="reloj-go">${reloj.corriendo ? "Pausar" : "Empezar"}</button><button class="btn" id="reloj-reset">Reiniciar</button></div></div>
@@ -3481,7 +4388,8 @@ function renderSimulacro(t, c) {
   h += `<section class="paso"><div class="paso-head"><div class="izq"><span class="num">2</span><h3>Enunciados</h3></div></div>
     <ol class="enunciados">${c.ejercicios.map(e => `<li><b>Ejercicio ${e.n}</b> <span class="chip gray">${String(e.pts).replace(".", ",")} p</span><p>${e.enunciado}</p></li>`).join("")}</ol></section>`;
   h += `<section class="paso ${p.resultados ? "hecho" : ""}"><div class="paso-head"><div class="izq"><span class="num">${p.resultados ? "✓" : 3}</span><h3>Corregí tus resultados</h3></div><span class="auto ${p.resultados ? "on" : ""}">${p.resultados ? "✓ Todo correcto" : nOk + " de " + nEj + " correctos"}</span></div>
-    <p class="tip">Cargalos recién cuando termines en papel.</p>`;
+    <p class="tip">Cargalos recién cuando termines en papel.</p>
+    <p id="puntaje"><b>Puntaje: ${fmtPts(pj.puntos)} de ${fmtPts(pj.total)} · Aprobás con ${fmtPts(pj.aprueba)}</b> <span class="chip ${pj.aprobado ? "" : "gray"}">${pj.aprobado ? "Aprobado" : "Todavía no llega"}</span></p>`;
   c.grupos.forEach(g => { h += `<div class="grupo"><h3>${g.titulo}<small>${g.nota}</small></h3>${g.items.map(it => ejHTML(it, s)).join("")}</div>`; });
   h += `</section>`;
   h += `<section class="paso ${p.resolucion ? "hecho" : ""}"><div class="paso-head"><div class="izq"><span class="num">${p.resolucion ? "✓" : 4}</span><h3>Resolución paso a paso</h3></div>
@@ -3495,7 +4403,7 @@ function renderSimulacro(t, c) {
     go.textContent = "Pausar";
     reloj.corriendo = setInterval(() => { reloj.restante = Math.max(0, reloj.restante - 1); const el = document.getElementById("reloj-t"); if (el) el.textContent = fmtReloj(reloj.restante); if (!reloj.restante) { clearInterval(reloj.corriendo); reloj.corriendo = null; if (el) el.textContent = "¡Tiempo!"; } }, 1000);
   };
-  document.getElementById("reloj-reset").onclick = () => { if (reloj.corriendo) clearInterval(reloj.corriendo); reloj = { restante: 3600, corriendo: null }; t1.textContent = fmtReloj(3600); go.textContent = "Empezar"; };
+  document.getElementById("reloj-reset").onclick = () => { pararReloj(); reloj.restante = (c.minutos || 60) * 60; t1.textContent = fmtReloj(reloj.restante); go.textContent = "Empezar"; };
 }
 
 // ---------------- Lector de expresiones con x ----------------
