@@ -1128,6 +1128,7 @@ const CONTENIDO = {
         <p>Ahora imaginá que el segundo punto se desliza hacia el primero: h se hace cada vez más chico. La secante gira y se va acercando a la tangente. Esa pendiente "límite" es la derivada:</p>
         <p><span class="formula">f′(a) = lím<sub>h→0</sub> [ f(a+h) − f(a) ] / h</span></p>
         <p>Eso es la <b>derivada por definición</b>. En el examen casi siempre usás la tabla, pero esta es la idea que está detrás de todo.</p>
+        <p class="tip">En los apuntes de la cátedra la notación es <b>f′(a)</b> y se lee «derivada primera de f en el punto x = a». Si el ejercicio no dice "por definición", para calcularla usás la tabla de derivadas.</p>
       </section>
       <section><h3>Un ejemplo por definición: f(x) = x² en x = 3</h3>
         <p>1) f(3+h) = (3+h)² = 9 + 6h + h². Y f(3) = 9.</p>
@@ -1143,13 +1144,15 @@ const CONTENIDO = {
         <p><span class="formula">k·xⁿ → k·n·xⁿ⁻¹</span> &nbsp; (el exponente baja multiplicando y se le resta 1)</p>
         <p><span class="formula">k·sen x → k·cos x</span> &nbsp; · &nbsp; <span class="formula">k·cos x → −k·sen x</span> &nbsp; · &nbsp; <span class="formula">k·tg x → k·sec² x</span></p>
         <p><span class="formula">k·ln x → k / x</span> &nbsp; · &nbsp; <span class="formula">k·eˣ → k·eˣ</span> &nbsp; · &nbsp; <span class="formula">k·aˣ → k·aˣ·ln a</span></p>
-        <p class="tip">La que más usás en el examen es k·xⁿ → k·n·xⁿ⁻¹. Ejemplos: 4x² → 4·2·x = <b>8x</b>; −3x⁵ → −3·5·x⁴ = <b>−15x⁴</b>; x³ → 3x². Una x sola es x¹, así que x → 1·x⁰ = 1. No hace falta memorizar la tabla entera de golpe: con las filas de k·xⁿ, sen, cos, ln y eˣ ya cubrís casi todo.</p>
+        <p><span class="formula">k·logₐ x → k / (x·ln a)</span> &nbsp; (el logaritmo en otra base a: la tabla de la cátedra trae ejemplos como log₂ x y 3·log₅ x; cuando a = e es el ln de arriba)</p>
+        <p class="tip">La que más usás en el examen es k·xⁿ → k·n·xⁿ⁻¹. Ejemplos: 4x² → 4·2·x = <b>8x</b>; −3x⁵ → −3·5·x⁴ = <b>−15x⁴</b>; x³ → 3x². Una x sola es x¹, así que x → 1·x⁰ = 1. No hace falta memorizar la tabla entera de golpe: con las filas de k·xⁿ, sen, cos, ln y eˣ ya cubrís casi todo, pero la tabla de la cátedra también trae tg, aˣ y logₐ x: no te las saltees.</p>
       </section>
       <section><h3>Cómo se usa: derivar y evaluar</h3>
         <p>Una suma o resta se deriva <b>término a término</b>. Ejemplo con tu último final: <span class="formula">f(x) = x³ − x² − 8x + 12</span></p>
         <p>x³ → 3x² · −x² → −2x · −8x → −8 · 12 → 0. Entonces <span class="formula">f′(x) = 3x² − 2x − 8</span>.</p>
         <p>Después reemplazo en el punto que piden. En x = 0: f′(0) = 3·0 − 2·0 − 8 = <b>−8</b>. Ese −8 es la pendiente de la recta tangente en x = 0, justo lo que se usa en el Ej. 2.</p>
         <p class="tip">Antes de derivar, escribí la función completa y ordenada. En tu último final se perdió el término −x² al reordenar: eso cambia toda la derivada.</p>
+        <p>Más ejemplos de los apuntes: <span class="formula">f(x) = x⁴ + ln x − eˣ → f′(x) = 4x³ + 1/x − eˣ</span> &nbsp; y &nbsp; <span class="formula">f(x) = 8 + 9x¹⁰ → f′(x) = 90x⁹</span> (el 8 solo es una constante: su derivada es 0).</p>
       </section>`,
     errores: "<b>Errores típicos:</b> derivar la constante como si fuera x (la derivada de 12 es 0, no 12); restar mal el exponente (x⁵ → 5x⁴, no 5x⁵); olvidar el k que multiplica (3x² → 6x, no 2x); perder un término al copiar la función; evaluar la derivada con un signo equivocado, por ejemplo (−3)² con −3².",
     videosConcepto: [
@@ -1183,6 +1186,9 @@ const CONTENIDO = {
         { id: "d13", q: "La derivada de <b>5·ln(x)</b> es…", tipo: "mc", ops: ["1/(5x)", "5/x", "5x", "ln(5)"], ok: 1, pista: "k·ln x → k/x.", sol: ["k·ln x → k / x", "<b>5/x</b>"] },
         { id: "d14", q: "La derivada de <b>6·eˣ</b> es…", tipo: "mc", ops: ["eˣ", "6", "6·eˣ", "6x·eˣ⁻¹"], ok: 2, pista: "eˣ es la función que no cambia al derivarla.", sol: ["k·eˣ → k·eˣ", "<b>6·eˣ</b>"] },
         { id: "d15", q: "La derivada de <b>3ˣ</b> es…", tipo: "mc", ops: ["x·3ˣ⁻¹", "3ˣ", "ln(3)/x", "3ˣ·ln(3)"], ok: 3, pista: "k·aˣ → k·aˣ·ln a, con a = 3.", sol: ["aˣ → aˣ·ln a", "<b>3ˣ·ln(3)</b>"] },
+        { id: "d20", q: "La derivada de <b>3·log₅ x</b> es…", tipo: "mc", ops: ["3/x", "3/(x·ln 5)", "3·ln(5)/x", "3·log₅ x"], ok: 1, pista: "k·logₐ x → k/(x·ln a), con k = 3 y a = 5.", sol: ["k·logₐ x → k / (x·ln a)", "<b>3/(x·ln 5)</b>"] },
+        { id: "d21", q: "La derivada de <b>x⁴ + ln x − eˣ</b> (de tus apuntes) es…", tipo: "mc", ops: ["4x³·(1/x)·eˣ", "4x³ + ln x − eˣ", "4x³ + 1/x − eˣ", "4x³ − 1/x + eˣ"], ok: 2, pista: "Término a término: x⁴ → 4x³, ln x → 1/x, eˣ → eˣ (con su menos).", sol: ["x⁴ → 4x³ y ln x → 1/x", "−eˣ → −eˣ", "<b>4x³ + 1/x − eˣ</b>"] },
+        { id: "d22", q: "Derivá <b>f(x) = 8 + 9x¹⁰</b> (de tus apuntes).", tipo: "expr", f: x => 90 * x ** 9, sinParentesis: true, pista: "El 8 solo es una constante (derivada 0). 9x¹⁰ → 9·10·x⁹.", sol: ["8 → 0", "9x¹⁰ → 9·10·x⁹", "<b>f′(x) = 90x⁹</b>"] },
       ] },
       { titulo: "D. Evaluar en un punto (la pendiente)", nota: "Primero derivá y después reemplazá la x", items: [
         { id: "d16", q: "Con <b>f(x) = x³ − x² − 8x + 12</b>, calculá <b>f′(0)</b>.", tipo: "num", v: -8, pista: "f′(x) = 3x² − 2x − 8. Reemplazá x = 0.", sol: ["f′(0) = 3·0 − 2·0 − 8", "= <b>−8</b> (la pendiente de la tangente que viste en el final)"] },
@@ -1325,6 +1331,7 @@ const CONTENIDO = {
         <p><span class="formula">e<sup>u</sup> → e<sup>u</sup>·u′</span> &nbsp; Ejemplo: e<sup>3x</sup> → e<sup>3x</sup>·3.</p>
         <p><span class="formula">ln(u) → u′ / u</span> &nbsp; Ejemplo: ln(x² + 1) → 2x/(x² + 1).</p>
         <p class="tip">Fijate el patrón: en todos "lo de adentro se copia" y al final aparece multiplicando u′.</p>
+        <p class="tip">La tabla de derivadas de la cátedra aclara que «las letras u, v, w indican funciones de la variable x». Cuando en una fila veas u en lugar de x, es esta misma regla: se copia la fila y aparece u′ multiplicando.</p>
       </section>
       <section><h3>Un error muy común</h3>
         <p>Derivar (3x + 1)⁵ como 5·(3x + 1)⁴ y <b>olvidarse del 3</b>. Ese "·3" es la derivada de lo de adentro: sin él la respuesta es incorrecta.</p>
@@ -1398,10 +1405,11 @@ const CONTENIDO = {
         <p>Después despejás y (base 0.7): pasás f(a) sumando al otro lado y distribuís.</p>
       </section>
       <section><h3>El método de 4 pasos para la tangente</h3>
-        <p>1) <b>Derivar</b>: calculá f′(x).</p>
-        <p>2) <b>Pendiente</b>: m = f′(a), reemplazando x por el valor a que te dan.</p>
+        <p>1) <b>Derivar</b>: calculá la función derivada f′(x) de f.</p>
+        <p>2) <b>Pendiente</b>: calculá f′(a), o sea m = f′(a), reemplazando x por el valor a que te dan.</p>
         <p>3) <b>Punto de tangencia</b>: (a; f(a)). Reemplazás a en la función <b>original</b>, no en la derivada.</p>
-        <p>4) <b>Ecuación</b>: y − f(a) = m·(x − a), y despejás y.</p>
+        <p>4) <b>Ecuación de la recta tangente</b>: y − f(a) = m·(x − a), y despejás y.</p>
+        <p class="tip">Son los 4 pasos de la clase de recta tangente de la cátedra («1° paso: calcular la función derivada; 2° paso: calcular f′ en el punto; 3° paso: calcular el punto de tangencia; 4° paso: ecuación de la recta tangente»). La pendiente puede salir por la definición de derivada o con la tabla. Las actividades piden además <b>graficar la función y la recta en un mismo sistema de ejes</b>: marcá el punto de tangencia y comprobá que la recta apenas toca la curva ahí.</p>
       </section>
       <section><h3>La recta normal y por qué −1/m</h3>
         <p>Dos rectas perpendiculares tienen pendientes que, multiplicadas, dan −1. Por eso, si la tangente tiene pendiente m, la normal tiene pendiente <b>−1/m</b>: se da vuelta la fracción y se cambia el signo.</p>
@@ -1532,6 +1540,7 @@ const CONTENIDO = {
         <p><b>Ejemplo:</b> f(x) = ax² + 3x tiene tangente en x = 1 de pendiente 7. f′(x) = 2ax + 3, f′(1) = 2a + 3 = 7 → <b>a = 2</b>.</p>
         <p><b>Ejemplo:</b> f(x) = x² + bx tiene en x = 2 una tangente paralela a y = 3x. f′(2) = 4 + b = 3 → <b>b = −1</b>.</p>
         <p><b>Dos parámetros:</b> f(x) = x² + bx + c pasa por (1; 2) y su tangente en x = 1 tiene pendiente 3. De la pendiente: f′(1) = 2 + b = 3 → b = 1. De que pasa por (1; 2): f(1) = 1 + b + c = 2 → 1 + 1 + c = 2 → <b>c = 0</b>.</p>
+        <p class="tip">Así aparece en la clase 4 (actividad 4): hay que hallar una letra de la función para que <b>pase por un punto</b> y para que <b>la tangente en ese punto sea paralela a una recta dada</b>. Son dos condiciones: f(a) = el valor del punto y f′(a) = la pendiente de esa recta.</p>
       </section>`,
     errores: "<b>Errores típicos:</b> usar la pendiente de la recta dada sin traducirla bien (en la perpendicular hay que usar −1/m); confundir el término independiente (−2 en y = 14x − 2) con la pendiente; reemplazar m en f en lugar de en f′; olvidarse del ± al resolver x² = número; hallar x y olvidarse de calcular la coordenada y con f(x); en los parámetros, olvidarse de usar el dato del punto cuando hay dos letras.",
     videosConcepto: [
@@ -1572,6 +1581,8 @@ const CONTENIDO = {
         { id: "i20", q: "<b>f(x) = x² + bx + c</b> pasa por (1; 2) y su tangente en x = 1 tiene pendiente 3. ¿Cuánto vale <b>b</b>?", tipo: "num", v: 1, pista: "Usá la pendiente: f′(1) = 2 + b = 3.", sol: ["2 + b = 3", "<b>b = 1</b>"] },
         { id: "i21", q: "Con ese b = 1, ¿cuánto vale <b>c</b>? (usá que f(1) = 2)", tipo: "num", v: 0, pista: "f(1) = 1 + b + c = 2.", sol: ["1 + 1 + c = 2", "<b>c = 0</b>"] },
         { id: "i22", q: "<b>f(x) = x² + bx</b> tiene tangente horizontal en x = 3. ¿Cuánto vale <b>b</b>?", tipo: "num", v: -6, pista: "f′(3) = 6 + b = 0.", sol: ["6 + b = 0", "<b>b = −6</b>"] },
+        { id: "i28", q: "<b>f(x) = x² + bx + c</b> pasa por el punto (2; 1) y su tangente en ese punto es paralela a y = 5x − 3. ¿Cuánto vale <b>b</b>?", tipo: "num", v: 1, pista: "Paralela: m = 5. f′(x) = 2x + b, f′(2) = 4 + b = 5.", sol: ["Paralela a y = 5x − 3: m = 5", "f′(2) = 4 + b = 5", "<b>b = 1</b>"] },
+        { id: "i29", q: "Con ese b = 1, ¿cuánto vale <b>c</b>? (usá que pasa por (2; 1): f(2) = 1)", tipo: "num", v: -5, pista: "f(2) = 4 + 2b + c = 1, con b = 1.", sol: ["f(2) = 4 + 2·1 + c = 1", "6 + c = 1", "<b>c = −5</b>"] },
       ] },
       { titulo: "E. Cuando hay dos soluciones", nota: "Resolvé x² = número y quedate con lo que pide el enunciado", items: [
         { id: "i23", q: "Con <b>f(x) = x³ − 12x</b> y tangente paralela a y = 15x + 7, hay dos puntos. Dá el valor <b>positivo</b> de x.", tipo: "num", v: 3, pista: "3x² − 12 = 15 → x² = 9.", sol: ["3x² = 27 → x² = 9", "x = ±3. El positivo: <b>x = 3</b>"] },
@@ -1738,18 +1749,20 @@ const CONTENIDO = {
         <p>Entonces, al revés: cuando veas una integral como ∫2·(1 + 2x)³ dx, fijate que ese 2 es justamente la derivada de 1 + 2x. Eso es una señal: <b>"esto salió de una regla de la cadena"</b>.</p>
         <p>La sustitución consiste en poner un nombre nuevo, <b>u</b>, a la parte de adentro, para que la integral se vuelva una de la tabla.</p>
       </section>
-      <section><h3>El método en cuatro pasos</h3>
-        <p><b>Paso 1.</b> Elegí <b>u = lo de adentro</b> (lo que está dentro del paréntesis, en el exponente de e o dentro de sen / cos).</p>
-        <p><b>Paso 2.</b> Calculá su derivada y escribí <b>du = u′ · dx</b>. (Es un "dx" disfrazado: du es "cuánto cambia u cuando x cambia".)</p>
-        <p><b>Paso 3.</b> Reemplazá en la integral: todo lo que sea x tiene que desaparecer, y debe quedar una integral solo con u y du. Integrá con la tabla del tema 8.</p>
-        <p><b>Paso 4.</b> Volvé a x: en el resultado, escribí de nuevo u = lo de adentro. No olvides el +C.</p>
+      <section><h3>El método, paso a paso (como lo escribe tu cátedra)</h3>
+        <p><b>1º paso.</b> Tomamos <b>u = lo de adentro</b> (lo que está dentro del paréntesis, en el exponente de e o dentro de sen / cos). Este método también se llama <b>cambio de variable</b>.</p>
+        <p><b>2º paso.</b> Derivamos en ambos lados de la igualdad: escribí <b>du = u′ · dx</b>. (Es un "dx" disfrazado: du es "cuánto cambia u cuando x cambia".)</p>
+        <p><b>3º paso.</b> Reemplazamos u y du en la integral: todo lo que sea x tiene que desaparecer, y debe quedar una integral solo con u y du.</p>
+        <p><b>4º paso.</b> Simplificamos y sacamos las constantes fuera de la integral.</p>
+        <p><b>5º paso.</b> Calculamos la integral en u con la tabla del tema 8.</p>
+        <p><b>6º paso.</b> Reemplazamos nuevamente la u: en el resultado, escribí de nuevo u = lo de adentro. No olvides el +C.</p>
         <p class="tip">Si después de reemplazar te queda alguna x sin resolver, la elección de u no sirvió (o falta algún factor). Probá otra o revisá el factor que falta.</p>
       </section>
       <section><h3>Ejemplo del último final: ∫2·(1 + 2x)³ dx</h3>
-        <p>Paso 1: lo de adentro es u = 1 + 2x.</p>
-        <p>Paso 2: u′ = 2, así que <b>du = 2 dx</b>.</p>
-        <p>Paso 3: ¡justo en la integral aparece "2 dx"! Se reemplaza por du: ∫ u³ du = u⁴/4 + C.</p>
-        <p>Paso 4: volvé a x: <span class="formula">∫2(1 + 2x)³ dx = (1 + 2x)⁴ / 4 + C</span></p>
+        <p>1º paso: lo de adentro es u = 1 + 2x.</p>
+        <p>2º paso: derivamos, u′ = 2, así que <b>du = 2 dx</b>.</p>
+        <p>3º a 5º paso: ¡justo en la integral aparece "2 dx"! Se reemplaza por du: ∫ u³ du = u⁴/4 + C.</p>
+        <p>6º paso: volvé a x: <span class="formula">∫2(1 + 2x)³ dx = (1 + 2x)⁴ / 4 + C</span></p>
         <p><b>Verificación derivando:</b> [(1 + 2x)⁴/4]′ = 4·(1 + 2x)³·2/4 = 2·(1 + 2x)³ ✓. Es la función original.</p>
       </section>
       <section><h3>Cuando falta el factor: ∫(3x + 1)⁵ dx</h3>
@@ -1768,6 +1781,7 @@ const CONTENIDO = {
         <p>1) Mirá qué cosa "tiene algo adentro": un paréntesis elevado a una potencia, un exponente de e, un ángulo de sen / cos.</p>
         <p>2) Esa cosa de adentro es tu u.</p>
         <p>3) Comprobá que su derivada (u′) aparece en la integral, salvo por un número que puede faltar o sobrar (ese número se arregla con dx = du/a).</p>
+        <p>Otras elecciones que aparecen en las actividades de la cátedra: <b>u = ln x</b> (y entonces du = (1/x) dx), <b>u = sen x</b> (du = cos x dx) y hasta una suma entera como <b>u = 1 + sen 2x</b>.</p>
       </section>
       <section><h3>Siempre verificá derivando</h3>
         <p>Derivá tu resultado con la regla de la cadena: tiene que volver la función original. Ejemplo: [e<sup>3x</sup>/3]′ = e<sup>3x</sup>·3/3 = e<sup>3x</sup> ✓.</p>
@@ -1809,10 +1823,13 @@ const CONTENIDO = {
         { id: "b18", q: "Integrá <b>∫(4 − 2x)² dx</b>.", tipo: "expr", f: x => -((4 - 2 * x) ** 3) / 6, salvoConstante: true, pista: "u = 4 − 2x, dx = −du/2. −(1/2)·u³/3.", sol: ["dx = −du/2", "−(1/2)·u³/3 = −u³/6", "<b>−(4 − 2x)³/6 + C</b>"] },
         { id: "b19", q: "Integrá <b>∫1/(2x + 1)² dx</b>. (Reescribí (2x + 1)⁻².)", tipo: "expr", f: x => -1 / (2 * (2 * x + 1)), salvoConstante: true, pista: "u = 2x + 1, dx = du/2. (1/2)·∫u⁻² du = (1/2)·(−u⁻¹).", sol: ["(1/2)·(−1/u)", "<b>−1/(2(2x + 1)) + C</b>"] },
       ] },
-      { titulo: "D. Con sen y cos", nota: "Elegí la primitiva correcta", items: [
+      { titulo: "D. Con sen, cos y ln", nota: "Elegí la primitiva correcta", items: [
         { id: "b20", q: "La integral de <b>cos(2x)</b> es…", tipo: "mc", ops: ["2·sen(2x) + C", "sen(2x)/2 + C", "−sen(2x)/2 + C", "sen(2x) + C"], ok: 1, pista: "u = 2x, dx = du/2: (1/2)·sen u.", sol: ["(1/2)·∫cos u du = sen(u)/2", "<b>sen(2x)/2 + C</b>", "Verificación: [sen(2x)/2]′ = cos(2x)·2/2 ✓"] },
         { id: "b21", q: "La integral de <b>sen(3x)</b> es…", tipo: "mc", ops: ["cos(3x)/3 + C", "−3·cos(3x) + C", "−cos(3x) + C", "−cos(3x)/3 + C"], ok: 3, pista: "∫sen u du = −cos u, y dividís por 3.", sol: ["(1/3)·(−cos u)", "<b>−cos(3x)/3 + C</b>"] },
         { id: "b22", q: "La integral de <b>2x·cos(x²)</b> es…", tipo: "mc", ops: ["cos(x²)/2 + C", "sen(x²) + C", "−sen(x²) + C", "x²·sen(x²) + C"], ok: 1, pista: "u = x², du = 2x dx: ¡ya está el 2x dx!", sol: ["∫cos u du = sen u", "<b>sen(x²) + C</b>"] },
+        { id: "b28", q: "La integral de <b>ln x / x</b> es… (probá u = ln x, du = (1/x) dx)", tipo: "mc", ops: ["ln(ln x) + C", "x·ln x − x + C", "(ln x)²/2 + C", "1/x² + C"], ok: 2, pista: "Con u = ln x, el 1/x dx es justo du: queda ∫u du.", sol: ["u = ln x, du = (1/x) dx", "∫u du = u²/2", "<b>(ln x)²/2 + C</b>"] },
+        { id: "b29", q: "La integral de <b>sen²x·cos x</b> es… (probá u = sen x)", tipo: "mc", ops: ["−sen³x/3 + C", "sen³x/3 + C", "sen²x/2 + C", "cos³x/3 + C"], ok: 1, pista: "u = sen x → du = cos x dx. Queda ∫u² du.", sol: ["u = sen x, du = cos x dx", "∫u² du = u³/3", "<b>sen³x/3 + C</b>"] },
+        { id: "b30", q: "La integral de <b>cos(2x)/(1 + sen 2x)</b> es… (probá u = 1 + sen 2x)", tipo: "mc", ops: ["ln|1 + sen 2x| + C", "(1/2)·ln|1 + sen 2x| + C", "2·ln|1 + sen 2x| + C", "−sen(2x)/(1 + sen 2x)² + C"], ok: 1, pista: "du = 2cos(2x) dx, entonces cos(2x) dx = du/2. Queda (1/2)·∫du/u.", sol: ["u = 1 + sen 2x, du = 2cos(2x) dx", "(1/2)·∫du/u = (1/2)·ln|u|", "<b>(1/2)·ln|1 + sen 2x| + C</b>"] },
       ] },
       { titulo: "E. Verificar derivando", nota: "Derivá con la regla de la cadena", items: [
         { id: "b23", q: "La derivada de <b>(1 + 2x)⁴/4</b> es…", tipo: "mc", ops: ["(1 + 2x)³", "2(1 + 2x)³", "(1 + 2x)⁴", "8(1 + 2x)³"], ok: 1, pista: "4·(1 + 2x)³·2/4.", sol: ["4·(1 + 2x)³·2/4 = 2(1 + 2x)³", "Coincide con el integrando ✓"] },
@@ -1877,7 +1894,7 @@ const CONTENIDO = {
         <p class="tip">Solo se puede ajustar con un NÚMERO. Si lo que sobra o falta es una x, no es un logaritmo.</p>
       </section>
       <section><h3>Cuándo NO es un logaritmo</h3>
-        <p><b>1) El numerador no es la derivada.</b> ∫1/(x² + 1) dx: u′ = 2x y arriba hay un 1, no un número por 2x. No se arregla con un número. (Esta se resuelve con otra técnica, una función llamada arco tangente, que no entra en este curso.)</p>
+        <p><b>1) El numerador no es la derivada.</b> ∫1/(x² + 1) dx: u′ = 2x y arriba hay un 1, no un número por 2x. No se arregla con un número. (Esta da otra función, el arco tangente, que sale de otra fila de la tabla de integrales: fijate si la tabla de tu cátedra la trae.)</p>
         <p><b>2) El denominador está elevado a una potencia.</b> ∫2x/(x² + 1)² dx: ahora es u⁻² · u′, y sale por el tema 9: ∫u⁻² du = −1/u. Resultado: <b>−1/(x² + 1) + C</b>. El logaritmo solo aparece cuando abajo hay u a la potencia 1.</p>
         <p class="tip">Atajo: mirá el exponente del denominador. Si es 1, pensá en logaritmo. Si es 2 o más, probá la sustitución con potencias del tema 9.</p>
       </section>`,
@@ -1967,11 +1984,12 @@ const CONTENIDO = {
         <p class="tip">No hace falta que la deduzcas en el examen: alcanza con que te la acuerdes. Pensala como "u por v, menos la integral de v por du".</p>
       </section>
       <section><h3>Qué es cada letra y cómo se encuentra cada dato</h3>
-        <p>Tenés una integral que es un <b>producto de dos factores</b>. Hacés cuatro pasos:</p>
-        <p>1) Elegís cuál factor es <b>u</b> y cuál es <b>dv</b> (el que lleva el dx).</p>
-        <p>2) <b>Derivás u</b> para obtener du.</p>
-        <p>3) <b>Integrás dv</b> para obtener v (acá no hace falta la constante C).</p>
-        <p>4) Armás <b>u·v − ∫v·du</b>.</p>
+        <p>Tenés una integral que es un <b>producto de dos factores</b>. Tu cátedra lo ordena así:</p>
+        <p>1) El integrando debe ser un <b>producto de dos factores</b> (una división se puede tratar como un producto).</p>
+        <p>2) Uno de los factores será <b>u</b> y el otro será <b>dv</b> (el que lleva el dx).</p>
+        <p>3) Se calcula <b>du derivando u</b>,</p>
+        <p>&nbsp;&nbsp;&nbsp;y se calcula <b>v integrando dv</b> (acá no hace falta la constante C).</p>
+        <p>4) Se aplica la fórmula: <b>u·v − ∫v·du</b>.</p>
         <p class="tip">La idea es que la nueva integral ∫v·du sea más fácil que la original. Si queda igual de difícil o peor, elegiste mal u y dv: probá al revés.</p>
       </section>
       <section><h3>Cómo elegir u: la regla ILATE (o ALPES)</h3>
@@ -2189,6 +2207,7 @@ const CONTENIDO = {
         <p><span class="formula">∫ₐᵇ f(x) dx = F(b) − F(a)</span></p>
         <p>Se suele escribir con una barra para recordar que hay que evaluar: <b>[ F(x) ]</b> con el b arriba y el a abajo, y después se reemplaza.</p>
         <p class="tip">Acá <b>NO se escribe +C</b>. Si la pusieras, aparecería sumando en F(b) y restando en F(a), y se cancelaría sola. Por eso usás la primitiva más simple, sin constante.</p>
+        <p>Tu cátedra lo dice así: la integral definida de una función <b>continua</b> f(x) en el intervalo [a, b] es la diferencia entre los valores que toma una primitiva F(x) en los extremos de ese intervalo. Y la asocia al área limitada entre la gráfica de f, el <b>eje de abscisas</b> (el eje x) y las rectas verticales x = a y x = b.</p>
       </section>
       <section><h3>Receta en 4 pasos</h3>
         <p><b>1)</b> Si hay paréntesis para multiplicar, desarrollalos primero (base 0.4) y dejá f como suma de términos.</p>
@@ -2646,7 +2665,7 @@ const CONTENIDO = {
         <p>Ejemplo con f(x) = x² − 6x. Su derivada es f′(x) = 2x − 6. Si probás x = 5, f′(5) = 4, positiva: ahí la curva sube. Si probás x = 0, f′(0) = −6, negativa: ahí la curva baja.</p>
       </section>
       <section><h3>2) Punto crítico: donde la pendiente es cero</h3>
-        <p>Para pasar de subir a bajar (o al revés) el camino tiene que quedar plano un instante: la tangente es <b>horizontal</b>, o sea pendiente 0. Un <b>punto crítico</b> es un valor de x donde <span class="formula">f′(x) = 0</span></p>
+        <p>Para pasar de subir a bajar (o al revés) el camino tiene que quedar plano un instante: la tangente es <b>horizontal</b>, o sea pendiente 0. Un <b>punto crítico</b> es un valor de x donde <span class="formula">f′(x) = 0</span> o bien donde f′(x) no existe (siempre que x esté en el dominio de f). Esa es la definición de tu cátedra, que además aclara que los máximos y mínimos relativos ocurren <b>solo</b> en puntos críticos. Con polinomios, f′ siempre existe: vas a usar f′(x) = 0.</p>
         <p class="tip">Ojo: que haya un punto crítico NO garantiza que haya máximo o mínimo. Es un "candidato". Después hay que mirar qué hace el signo alrededor.</p>
       </section>
       <section><h3>3) Cómo resolver f′(x) = 0</h3>
@@ -2662,10 +2681,18 @@ const CONTENIDO = {
       <section><h3>4) La tabla de signos: cómo se clasifica un punto crítico</h3>
         <p>Los puntos críticos dividen el eje x en tramos. En cada tramo f′ no cambia de signo (para cambiar tendría que pasar por 0). Entonces <b>probás un punto de cada tramo</b> en f′ y anotás el signo.</p>
         <p>Con el signo de cada tramo, mirás qué pasa al cruzar el punto crítico:</p>
-        <p><span class="formula">+ a −  → sube y luego baja → MÁXIMO local (la cima)</span></p>
-        <p><span class="formula">− a +  → baja y luego sube → MÍNIMO local (el fondo del valle)</span></p>
+        <p><span class="formula">+ a −  → sube y luego baja → MÁXIMO relativo (o local; la cima)</span></p>
+        <p><span class="formula">− a +  → baja y luego sube → MÍNIMO relativo (o local; el fondo del valle)</span></p>
         <p><span class="formula">sin cambio (+ y +, o − y −) → NI máximo ni mínimo</span></p>
-        <p>Se llama "local" porque es el más alto (o más bajo) sólo en su vecindario, no necesariamente de toda la función.</p>
+        <p>Se llama "relativo" (o "local") porque es el más alto (o más bajo) sólo en su vecindario, un intervalo abierto, no necesariamente de toda la función. Tu cátedra los llama <b>extremos relativos</b>; los <b>extremos absolutos</b> son el punto más alto y el más bajo de toda la función.</p>
+      </section>
+      <section><h3>Cómo lo escriben los apuntes de la cátedra (clases 7 y 10)</h3>
+        <p><b>Puntos críticos (clase 7).</b> Tres pasos: <b>1º paso: derivar</b>; <b>2º paso: igualar la función derivada a 0</b>; <b>3º paso: el punto crítico de la función</b>. Por las dudas, escribí el punto crítico completo, con sus dos coordenadas (x; f(x)).</p>
+        <p><b>Extremos absolutos.</b> Si x₀ es punto crítico y pertenece al dominio de f: f(x₀) es el <b>mínimo absoluto</b> si f(x₀) ≤ f(x) (el punto más bajo de la función) y es el <b>máximo absoluto</b> si f(x₀) ≥ f(x) (el punto más alto).</p>
+        <p><b>Extremos relativos.</b> Lo mismo, pero solo en un intervalo I que contiene a x₀: mínimo relativo si f(x₀) ≤ f(x) para todo x de I; máximo relativo si f(x₀) ≥ f(x) para todo x de I.</p>
+        <p><b>Creciente y decreciente (clase 10).</b> f es creciente en un intervalo si, para dos valores cualquiera x₁ &lt; x₂ del dominio, f(x₁) &lt; f(x₂); es decreciente si f(x₁) &gt; f(x₂).</p>
+        <p><b>Criterio de la derivada.</b> Derivada positiva en todo el intervalo: la pendiente de la tangente es positiva en cada punto y la función crece. Derivada negativa: decrece. <b>Criterio práctico</b> (criterio de la derivada primera): hay extremo relativo en x₀ si f′(x₀) = 0 (condición necesaria) y en ese punto <b>cambia el crecimiento</b>.</p>
+        <p><b>Pasos de la clase 10:</b> 1º paso: calculamos f′ y los puntos críticos. 2º paso: analizamos el signo de la derivada en los intervalos limitados por los puntos críticos. Y se cierra con: «la función f crece en… y decrece en…», más «puntos críticos: en x = … hay un máximo/mínimo relativo». Es lo mismo que la tabla de signos de abajo.</p>
       </section>
       <section><h3>5) El método completo, en pasos</h3>
         <p><b>Paso 1.</b> Derivá f.</p>
@@ -2684,9 +2711,9 @@ const CONTENIDO = {
         <p class="mono">Tramo (−∞, −4/3): pruebo x = −2 → f′(−2) = 12 + 4 − 8 = 8 → positiva (+)</p>
         <p class="mono">Tramo (−4/3, 2): pruebo x = 0 → f′(0) = −8 → negativa (−)</p>
         <p class="mono">Tramo (2, +∞): pruebo x = 3 → f′(3) = 27 − 6 − 8 = 13 → positiva (+)</p>
-        <p><b>Paso 5.</b> Crece en (−∞, −4/3), decrece en (−4/3, 2) y crece en (2, +∞). En x = −4/3 pasa de + a −: <b>máximo local</b>. En x = 2 pasa de − a +: <b>mínimo local</b>.</p>
+        <p><b>Paso 5.</b> Crece en (−∞, −4/3), decrece en (−4/3, 2) y crece en (2, +∞). En x = −4/3 pasa de + a −: <b>máximo relativo</b>. En x = 2 pasa de − a +: <b>mínimo relativo</b>.</p>
         <p><b>Paso 6.</b> f(2) = 8 − 4 − 16 + 12 = <b>0</b>. Y f(−4/3) = −64/27 − 16/9 + 32/3 + 12 = <b>500/27 ≈ 18,52</b>.</p>
-        <p>Conclusión para escribir en el final: "Máximo local en x = −4/3 con valor 500/27 y mínimo local en x = 2 con valor 0."</p>
+        <p>Conclusión para escribir en el final: "Máximo relativo en x = −4/3 con valor 500/27 y mínimo relativo en x = 2 con valor 0."</p>
       </section>
       <section><h3>Otros ejemplos para entrenar el ojo</h3>
         <p><b>f(x) = x² − 6x.</b> f′ = 2x − 6 = 0 → x = 3. Tramo izquierdo: f′(0) = −6 (−). Tramo derecho: f′(4) = 2 (+). De − a +: mínimo en x = 3, con f(3) = 9 − 18 = <b>−9</b>.</p>
@@ -2716,9 +2743,9 @@ const CONTENIDO = {
         { id: "n5", q: "Derivá <b>f(x) = x² − 6x</b>.", tipo: "expr", f: x => 2 * x - 6, pista: "x² → 2x y 6x → 6.", sol: ["x² → 2x", "−6x → −6", "<b>f′(x) = 2x − 6</b>"] },
         { id: "n6", q: "El punto crítico de <b>f(x) = x² − 6x</b> es x = …", tipo: "num", v: 3, pista: "Resolvé 2x − 6 = 0.", sol: ["2x − 6 = 0", "2x = 6", "<b>x = 3</b>"] },
         { id: "n7", q: "Calculá la altura en ese punto: <b>f(3)</b> para f(x) = x² − 6x.", tipo: "num", v: -9, pista: "Reemplazá x = 3 en f (no en f′): 3² − 6·3.", sol: ["f(3) = 9 − 18", "= <b>−9</b>"] },
-        { id: "n8", q: "En x = 3 la derivada pasa de negativa (a la izquierda) a positiva (a la derecha). Entonces en x = 3 hay…", tipo: "mc", ops: ["un máximo local", "ni máximo ni mínimo", "un punto de inflexión", "un mínimo local"], ok: 3, pista: "− a + significa que baja y luego sube.", sol: ["Baja y luego sube: el fondo de un valle", "<b>Mínimo local en x = 3, con f = −9</b>"] },
+        { id: "n8", q: "En x = 3 la derivada pasa de negativa (a la izquierda) a positiva (a la derecha). Entonces en x = 3 hay…", tipo: "mc", ops: ["un máximo relativo", "ni máximo ni mínimo", "un punto de inflexión", "un mínimo relativo"], ok: 3, pista: "− a + significa que baja y luego sube.", sol: ["Baja y luego sube: el fondo de un valle", "<b>Mínimo relativo en x = 3, con f = −9</b>"] },
         { id: "n9", q: "El punto crítico de <b>f(x) = −x² + 4x</b> es x = …", tipo: "num", v: 2, pista: "f′(x) = −2x + 4. Igualá a 0.", sol: ["f′(x) = −2x + 4 = 0", "2x = 4", "<b>x = 2</b>"] },
-        { id: "n10", q: "En <b>f(x) = −x² + 4x</b>, el punto x = 2 es…", tipo: "mc", ops: ["un punto donde f′ ≠ 0", "un máximo local", "un mínimo local", "ni máximo ni mínimo"], ok: 1, pista: "Probá f′(0) = 4 y f′(3) = −2: ¿qué cambio de signo hay?", sol: ["f′(0) = 4 (+) y f′(3) = −2 (−)", "De + a −: la cima", "<b>Máximo local en x = 2</b>"] },
+        { id: "n10", q: "En <b>f(x) = −x² + 4x</b>, el punto x = 2 es…", tipo: "mc", ops: ["un punto donde f′ ≠ 0", "un máximo relativo", "un mínimo relativo", "ni máximo ni mínimo"], ok: 1, pista: "Probá f′(0) = 4 y f′(3) = −2: ¿qué cambio de signo hay?", sol: ["f′(0) = 4 (+) y f′(3) = −2 (−)", "De + a −: la cima", "<b>Máximo relativo en x = 2</b>"] },
         { id: "n11", q: "La altura del máximo anterior, <b>f(2)</b> para f(x) = −x² + 4x, es…", tipo: "num", v: 4, pista: "−2² + 4·2.", sol: ["f(2) = −4 + 8", "= <b>4</b>"] },
       ] },
       { titulo: "C. Una cúbica con factor común: x³ − 12x", nota: "Dos puntos críticos: uno máximo y uno mínimo", items: [
@@ -2726,7 +2753,7 @@ const CONTENIDO = {
         { id: "n13", q: "Los puntos críticos de f son x = −2 y x = … (el otro, el positivo)", tipo: "num", v: 2, pista: "3x² − 12 = 0 → x² = 4. Hay dos números cuyo cuadrado es 4.", sol: ["3x² = 12", "x² = 4", "<b>x = 2</b> y x = −2"] },
         { id: "n14", q: "La altura <b>f(−2)</b> de f(x) = x³ − 12x es…", tipo: "num", v: 16, pista: "(−2)³ = −8 y −12·(−2) = +24.", sol: ["f(−2) = −8 + 24", "= <b>16</b>"] },
         { id: "n15", q: "La altura <b>f(2)</b> de f(x) = x³ − 12x es…", tipo: "num", v: -16, pista: "2³ = 8 y −12·2 = −24.", sol: ["f(2) = 8 − 24", "= <b>−16</b>"] },
-        { id: "n16", q: "En x = −2 la derivada pasa de positiva a negativa. Entonces en x = −2 hay…", tipo: "mc", ops: ["ni máximo ni mínimo", "un máximo local con f = 16", "un mínimo local con f = 16", "un mínimo local con f = −16"], ok: 1, pista: "+ a − es la cima.", sol: ["Sube y luego baja", "<b>Máximo local en x = −2, con f = 16</b>"] },
+        { id: "n16", q: "En x = −2 la derivada pasa de positiva a negativa. Entonces en x = −2 hay…", tipo: "mc", ops: ["ni máximo ni mínimo", "un máximo relativo con f = 16", "un mínimo relativo con f = 16", "un mínimo relativo con f = −16"], ok: 1, pista: "+ a − es la cima.", sol: ["Sube y luego baja", "<b>Máximo relativo en x = −2, con f = 16</b>"] },
         { id: "n17", q: "Con <b>f(x) = x³</b>, el punto crítico x = 0…", tipo: "mc", ops: ["es un máximo", "no es punto crítico", "no es máximo ni mínimo (f′ no cambia de signo)", "es un mínimo"], ok: 2, pista: "f′(x) = 3x²: ¿es alguna vez negativa?", sol: ["f′ = 3x² = 0 en x = 0, así que es punto crítico", "Pero 3x² nunca es negativa: signo + a +", "<b>No hay ni máximo ni mínimo</b>"] },
       ] },
       { titulo: "D. El ejemplo del último final: x³ − x² − 8x + 12", nota: "Con la resolvente. Respuestas con fracción: podés escribir −4/3 y 500/27", items: [
@@ -2736,18 +2763,21 @@ const CONTENIDO = {
         { id: "n21", q: "La otra solución, con el signo −, es x = … (escribila como fracción)", tipo: "num", v: -4 / 3, pista: "(2 − 10)/6 = −8/6. Simplificá.", sol: ["(2 − 10)/6 = −8/6", "Simplifico por 2", "<b>x = −4/3</b>"] },
         { id: "n22", q: "En el tramo entre −4/3 y 2, probá x = 0: ¿cuánto vale <b>f′(0)</b>?", tipo: "num", v: -8, pista: "f′(x) = 3x² − 2x − 8 con x = 0: solo queda el último término.", sol: ["f′(0) = 0 − 0 − 8", "= <b>−8</b> (negativa: ahí la función decrece)"] },
         { id: "n23", q: "¿En qué intervalos <b>crece</b> f(x) = x³ − x² − 8x + 12?", tipo: "mc", ops: ["(−4/3, 2)", "(−∞, 2)", "(−4/3, +∞)", "(−∞, −4/3) y (2, +∞)"], ok: 3, pista: "Probá f′(−2) = 8, f′(0) = −8 y f′(3) = 13.", sol: ["f′ es + en (−∞, −4/3), − en (−4/3, 2), + en (2, +∞)", "<b>Crece en (−∞, −4/3) y en (2, +∞)</b>"] },
-        { id: "n24", q: "En x = −4/3 la derivada pasa de + a −. Ahí hay un…", tipo: "mc", ops: ["punto donde la función no existe", "máximo local", "mínimo local", "ni máximo ni mínimo"], ok: 1, pista: "+ a − es la cima.", sol: ["Sube y luego baja", "<b>Máximo local en x = −4/3</b>"] },
-        { id: "n25", q: "Calculá la altura del mínimo local: <b>f(2)</b>.", tipo: "num", v: 0, pista: "2³ − 2² − 8·2 + 12 = 8 − 4 − 16 + 12.", sol: ["f(2) = 8 − 4 − 16 + 12", "= <b>0</b>"] },
-        { id: "n26", q: "Calculá la altura del máximo local: <b>f(−4/3)</b> (podés escribir 500/27 o el decimal con dos cifras).", tipo: "num", v: 500 / 27, tol: 0.01, pista: "(−4/3)³ = −64/27, (−4/3)² = 16/9, −8·(−4/3) = 32/3. Llevá todo a 27avos.", sol: ["f(−4/3) = −64/27 − 16/9 + 32/3 + 12", "= (−64 − 48 + 288 + 324)/27", "= <b>500/27 ≈ 18,52</b>"] },
+        { id: "n24", q: "En x = −4/3 la derivada pasa de + a −. Ahí hay un…", tipo: "mc", ops: ["punto donde la función no existe", "máximo relativo", "mínimo relativo", "ni máximo ni mínimo"], ok: 1, pista: "+ a − es la cima.", sol: ["Sube y luego baja", "<b>Máximo relativo en x = −4/3</b>"] },
+        { id: "n25", q: "Calculá la altura del mínimo relativo: <b>f(2)</b>.", tipo: "num", v: 0, pista: "2³ − 2² − 8·2 + 12 = 8 − 4 − 16 + 12.", sol: ["f(2) = 8 − 4 − 16 + 12", "= <b>0</b>"] },
+        { id: "n26", q: "Calculá la altura del máximo relativo: <b>f(−4/3)</b> (podés escribir 500/27 o el decimal con dos cifras).", tipo: "num", v: 500 / 27, tol: 0.01, pista: "(−4/3)³ = −64/27, (−4/3)² = 16/9, −8·(−4/3) = 32/3. Llevá todo a 27avos.", sol: ["f(−4/3) = −64/27 − 16/9 + 32/3 + 12", "= (−64 − 48 + 288 + 324)/27", "= <b>500/27 ≈ 18,52</b>"] },
       ] },
       { titulo: "E. Armá vos el análisis completo", nota: "Con factor común o resolvente", items: [
         { id: "n27", q: "Con <b>f(x) = x⁴ − 2x²</b>, f′(x) = 4x³ − 4x = 4x(x − 1)(x + 1). ¿Cuántos puntos críticos tiene?", tipo: "num", v: 3, pista: "Un producto es 0 si alguno de sus factores es 0: x = 0, x = 1 o x = −1.", sol: ["4x = 0 → x = 0", "x − 1 = 0 → x = 1", "x + 1 = 0 → x = −1", "<b>3 puntos críticos</b>"] },
-        { id: "n28", q: "Con <b>f(x) = 2x³ − 3x² − 12x</b>, f′(x) = 6x² − 6x − 12 = 6(x − 2)(x + 1). Los puntos críticos son x = 2 y x = −1. ¿Cuánto vale <b>f(−1)</b>?", tipo: "num", v: 7, pista: "2·(−1)³ = −2, −3·(−1)² = −3, −12·(−1) = +12.", sol: ["f(−1) = −2 − 3 + 12", "= <b>7</b> (es el máximo local)"] },
+        { id: "n28", q: "Con <b>f(x) = 2x³ − 3x² − 12x</b>, f′(x) = 6x² − 6x − 12 = 6(x − 2)(x + 1). Los puntos críticos son x = 2 y x = −1. ¿Cuánto vale <b>f(−1)</b>?", tipo: "num", v: 7, pista: "2·(−1)³ = −2, −3·(−1)² = −3, −12·(−1) = +12.", sol: ["f(−1) = −2 − 3 + 12", "= <b>7</b> (es el máximo relativo)"] },
+        { id: "n29", q: "Con <b>f(x) = |x|</b>, en x = 0 la derivada no existe (a la izquierda la pendiente es −1 y a la derecha es +1). Según la definición de la cátedra, x = 0 es…", tipo: "mc", ops: ["no es punto crítico, porque f′(0) no vale 0", "un punto crítico: f′ no existe y x = 0 está en el dominio", "un punto de inflexión", "un máximo absoluto"], ok: 1, pista: "Punto crítico: f′(x) = 0 o bien f′ no existe.", sol: ["f′(0) no existe y f(0) = 0 está definida", "<b>Es un punto crítico</b> (y de hecho es un mínimo)"] },
+        { id: "n30", q: "Con <b>f(x) = x³ − 3x</b> (f′(x) = 3x² − 3 = 3(x − 1)(x + 1), puntos críticos x = −1 y x = 1), ¿en qué intervalo <b>decrece</b>?", tipo: "mc", ops: ["(−∞, −1) y (1, +∞)", "(−1, 1)", "(−∞, 1)", "(1, +∞)"], ok: 1, pista: "Probá un número en cada intervalo: f′(−2) = 9, f′(0) = −3, f′(2) = 9.", sol: ["f′(−2) = 9 (+), f′(0) = −3 (−), f′(2) = 9 (+)", "La función f crece en (−∞, −1) y en (1, +∞)", "<b>La función f decrece en (−1, 1)</b>"] },
+        { id: "n31", q: "Con esa misma f, en x = −1 hay un máximo relativo. ¿Cuánto vale <b>f(−1)</b>?", tipo: "num", v: 2, pista: "(−1)³ − 3·(−1) = −1 + 3.", sol: ["f(−1) = −1 + 3", "= <b>2</b>"] },
       ] },
     ],
     puedo: [
       "Sé que f′ positiva significa que la función crece y f′ negativa que decrece.",
-      "Sé que un punto crítico es donde f′(x) = 0 (tangente horizontal).",
+      "Sé que un punto crítico es donde f′(x) = 0 (tangente horizontal) o donde f′ no existe.",
       "Resuelvo 3x² − 2x − 8 = 0 con la resolvente y obtengo x = 2 y x = −4/3.",
       "Armo la tabla de signos de f′ probando un número de cada tramo.",
       "Clasifico: + a − es máximo, − a + es mínimo y sin cambio no es ninguno.",
@@ -2756,7 +2786,7 @@ const CONTENIDO = {
     explicar: [
       { id: "e1701", q: "¿Qué es un punto crítico y por qué ahí puede haber un máximo o un mínimo?", modelo: "Es un valor de x donde la derivada vale cero, o sea donde la tangente es horizontal. Para pasar de subir a bajar (o de bajar a subir) la curva tiene que quedar un instante plana, así que los máximos y mínimos tienen que estar en puntos críticos. Pero no todo punto crítico es máximo o mínimo: hay que mirar el cambio de signo de f′." },
       { id: "e1702", q: "Explicá cómo se arma y se lee la tabla de signos de f′.", modelo: "Primero se encuentran los puntos críticos, que dividen el eje x en tramos. En cada tramo se elige un número de prueba y se calcula f′ ahí para ver si es positiva o negativa, porque dentro de un tramo no puede cambiar de signo sin pasar por cero. Si f′ es positiva la función crece y si es negativa decrece. Un cambio de + a − indica un máximo, de − a + un mínimo y sin cambio no hay ninguno." },
-      { id: "e1703", q: "Resolvé el ejemplo del final: f(x) = x³ − x² − 8x + 12. Escribí los pasos y la conclusión.", modelo: "Derivo: f′(x) = 3x² − 2x − 8. Igualo a 0 y uso la resolvente con a = 3, b = −2, c = −8: b² − 4ac = 100, entonces x = (2 ± 10)/6, o sea x = 2 y x = −4/3. Pruebo signos: f′(−2) = 8 (+), f′(0) = −8 (−), f′(3) = 13 (+). Crece en (−∞, −4/3), decrece en (−4/3, 2) y crece en (2, +∞). Hay un máximo local en x = −4/3 con f = 500/27 ≈ 18,52 y un mínimo local en x = 2 con f = 0." },
+      { id: "e1703", q: "Resolvé el ejemplo del final: f(x) = x³ − x² − 8x + 12. Escribí los pasos y la conclusión.", modelo: "Derivo: f′(x) = 3x² − 2x − 8. Igualo a 0 y uso la resolvente con a = 3, b = −2, c = −8: b² − 4ac = 100, entonces x = (2 ± 10)/6, o sea x = 2 y x = −4/3. Pruebo signos: f′(−2) = 8 (+), f′(0) = −8 (−), f′(3) = 13 (+). Crece en (−∞, −4/3), decrece en (−4/3, 2) y crece en (2, +∞). Hay un máximo relativo en x = −4/3 con f = 500/27 ≈ 18,52 y un mínimo relativo en x = 2 con f = 0." },
       { id: "e1704", q: "¿Por qué en x³ hay un punto crítico en x = 0 pero no hay ni máximo ni mínimo?", modelo: "Porque f′(x) = 3x² vale cero en x = 0, pero es positiva tanto a la izquierda como a la derecha. Al no cambiar de signo, la función sigue creciendo y pasa por x = 0 sin formar una cima ni un valle." },
     ],
   },
@@ -2783,13 +2813,14 @@ const CONTENIDO = {
         <p>¿Por qué? Si f″ es positiva, la pendiente va creciendo: la curva se va "levantando" cada vez más, como el fondo de una U. Si f″ es negativa, la pendiente va bajando: la curva se va "cayendo", como la parte de arriba de una ∩.</p>
       </section>
       <section><h3>3) Punto de inflexión: donde cambia la concavidad</h3>
-        <p>Es un punto donde la curva pasa de ∩ a U (o de U a ∩). Para encontrarlo:</p>
+        <p>Es un punto donde la curva pasa de ∩ a U (o de U a ∩). La cátedra lo dice así: la función pasa «de cóncava a convexa o de convexa a cóncava», lo que ocurre cuando la <b>segunda derivada cambia de signo</b> y además f está <b>definida en ese punto</b> (f dos veces derivable). Para encontrarlo:</p>
         <p><b>Paso 1.</b> Calculá f″.</p>
         <p><b>Paso 2.</b> Resolvé <span class="formula">f″(x) = 0</span>. Son los candidatos.</p>
         <p><b>Paso 3.</b> Armá la tabla de signos de f″ (igual que con f′ en el tema 17): probá un número de cada tramo.</p>
         <p><b>Paso 4.</b> Si f″ <b>cambia de signo</b>, es punto de inflexión. Si no cambia, no lo es.</p>
-        <p><b>Paso 5.</b> La altura del punto de inflexión se calcula en f.</p>
+        <p><b>Paso 5.</b> La altura del punto de inflexión se calcula en f y se escribe el punto completo (x; f(x)). En el ejemplo de la clase de la cátedra se llega a «punto de inflexión en x = 0» y después a «el punto es (0; 0)».</p>
         <p class="tip">Ojo: f″ = 0 sola no alcanza. Con f(x) = x⁴, f″(x) = 12x² vale 0 en x = 0, pero 12x² es positiva a los dos lados: no cambia de signo, así que NO hay inflexión.</p>
+        <p class="tip">Ojo con los nombres: tu cátedra habla de «tramo cóncavo» y «tramo convexo». Cada libro asigna distinto cuál es cuál, así que en el examen escribí también el signo de f″ (f″ &gt; 0 o f″ &lt; 0) y el dibujo (U o ∩) para que no haya dudas.</p>
       </section>
       <section><h3>4) Ejemplos resueltos</h3>
         <p><b>f(x) = x³ − x² − 8x + 12</b> (el del final). f″(x) = 6x − 2 = 0 → 6x = 2 → <b>x = 1/3</b>. Pruebo: f″(0) = −2 (−, cóncava hacia abajo) y f″(1) = 4 (+, cóncava hacia arriba). Cambia de signo, entonces hay <b>inflexión en x = 1/3</b>, con f(1/3) = 1/27 − 1/9 − 8/3 + 12 = 250/27 ≈ 9,26.</p>
@@ -2797,9 +2828,10 @@ const CONTENIDO = {
         <p><b>f(x) = x⁴ − 6x².</b> f′ = 4x³ − 12x. f″ = 12x² − 12 = 12(x² − 1) = 0 → x² = 1 → <b>x = 1 y x = −1</b>. Pruebo: f″(−2) = 36 (+), f″(0) = −12 (−), f″(2) = 36 (+). Cambia de signo en los dos: inflexión en x = −1 y x = 1, ambos con f = 1 − 6 = <b>−5</b>. Cóncava hacia arriba en (−∞, −1) y (1, +∞), y hacia abajo en (−1, 1).</p>
       </section>
       <section><h3>5) Criterio de la segunda derivada para clasificar extremos</h3>
+        <p class="tip">Es un atajo opcional: en las clases de la cátedra (clase 10) los extremos relativos se clasifican con el criterio de la derivada primera (el cambio de crecimiento, tema 17).</p>
         <p>En el tema 17 clasificabas los puntos críticos con la tabla de signos de f′. Hay un atajo: calculás f″ en el punto crítico <b>a</b> (donde f′(a) = 0):</p>
-        <p><span class="formula">f″(a) &gt; 0 → mínimo local (la curva es una U: el punto es el fondo)</span></p>
-        <p><span class="formula">f″(a) &lt; 0 → máximo local (la curva es una ∩: el punto es la cima)</span></p>
+        <p><span class="formula">f″(a) &gt; 0 → mínimo relativo (la curva es una U: el punto es el fondo)</span></p>
+        <p><span class="formula">f″(a) &lt; 0 → máximo relativo (la curva es una ∩: el punto es la cima)</span></p>
         <p><span class="formula">f″(a) = 0 → el criterio no decide: usá la tabla de signos de f′</span></p>
         <p>Ejemplo: f(x) = x³ − x² − 8x + 12 tiene puntos críticos x = 2 y x = −4/3, y f″(x) = 6x − 2. Entonces f″(2) = 10 &gt; 0 → <b>mínimo</b> en x = 2. Y f″(−4/3) = −8 − 2 = −10 &lt; 0 → <b>máximo</b> en x = −4/3. Es lo mismo que te dio la tabla de signos.</p>
         <p class="tip">Ojo: se reemplaza el punto crítico en f″, no en f′ (ahí da 0) ni en f.</p>
@@ -2822,7 +2854,7 @@ const CONTENIDO = {
         { id: "o3", q: "Calculá la derivada segunda de <b>f(x) = x³ − x² − 8x + 12</b>.", tipo: "expr", f: x => 6 * x - 2, pista: "f′(x) = 3x² − 2x − 8. Derivá otra vez: 3x² → 6x, −2x → −2, −8 → 0.", sol: ["f′(x) = 3x² − 2x − 8", "f″(x) = 6x − 2", "<b>f″(x) = 6x − 2</b>"] },
         { id: "o4", q: "¿En qué x se cumple f″(x) = 0 para esa f? Escribilo como fracción.", tipo: "num", v: 1 / 3, pista: "Resolvé 6x − 2 = 0.", sol: ["6x − 2 = 0", "6x = 2", "<b>x = 1/3</b>"] },
         { id: "o5", q: "Con f″(x) = 6x − 2, probá x = 0: ¿qué concavidad tiene f a la izquierda de 1/3?", tipo: "mc", ops: ["hacia arriba (f″(0) = −2 es negativa)", "hacia arriba (f″(0) = 2 es positiva)", "no tiene concavidad", "hacia abajo (f″(0) = −2 es negativa)"], ok: 3, pista: "f″(0) = 6·0 − 2 = −2.", sol: ["f″(0) = −2 &lt; 0", "<b>Cóncava hacia abajo</b>"] },
-        { id: "o6", q: "A la izquierda de x = 1/3 la curva es ∩ y a la derecha es U. Entonces x = 1/3 es…", tipo: "mc", ops: ["un punto donde la función no existe", "un punto de inflexión", "un máximo local", "un mínimo local"], ok: 1, pista: "La concavidad cambia.", sol: ["Cambia de ∩ a U", "<b>Punto de inflexión en x = 1/3</b>"] },
+        { id: "o6", q: "A la izquierda de x = 1/3 la curva es ∩ y a la derecha es U. Entonces x = 1/3 es…", tipo: "mc", ops: ["un punto donde la función no existe", "un punto de inflexión", "un máximo relativo", "un mínimo relativo"], ok: 1, pista: "La concavidad cambia.", sol: ["Cambia de ∩ a U", "<b>Punto de inflexión en x = 1/3</b>"] },
       ] },
       { titulo: "B. Inflexión en x³ − 3x²", nota: "Paso a paso", items: [
         { id: "o7", q: "Calculá la derivada segunda de <b>f(x) = x³ − 3x²</b>.", tipo: "expr", f: x => 6 * x - 6, pista: "f′(x) = 3x² − 6x. Derivá otra vez.", sol: ["f′(x) = 3x² − 6x", "<b>f″(x) = 6x − 6</b>"] },
@@ -2839,12 +2871,17 @@ const CONTENIDO = {
       ] },
       { titulo: "D. Criterio de la segunda derivada para extremos", nota: "Reemplazá el punto crítico en f″", items: [
         { id: "o16", q: "Con <b>f(x) = x² − 6x</b> (punto crítico x = 3), calculá <b>f″(3)</b>.", tipo: "num", v: 2, pista: "f′ = 2x − 6, f″ = 2 (una constante).", sol: ["f′(x) = 2x − 6", "f″(x) = 2", "f″(3) = <b>2</b>"] },
-        { id: "o17", q: "Como f″(3) = 2 es positiva, en x = 3 hay…", tipo: "mc", ops: ["nada", "un mínimo local", "un máximo local", "una inflexión"], ok: 1, pista: "f″ &gt; 0 → U.", sol: ["f″ &gt; 0: la curva es U", "<b>Mínimo local en x = 3</b>"] },
+        { id: "o17", q: "Como f″(3) = 2 es positiva, en x = 3 hay…", tipo: "mc", ops: ["nada", "un mínimo relativo", "un máximo relativo", "una inflexión"], ok: 1, pista: "f″ &gt; 0 → U.", sol: ["f″ &gt; 0: la curva es U", "<b>Mínimo relativo en x = 3</b>"] },
         { id: "o18", q: "Con <b>f(x) = x³ − 12x</b> (puntos críticos x = ±2), calculá <b>f″(−2)</b>.", tipo: "num", v: -12, pista: "f′ = 3x² − 12, f″ = 6x. Reemplazá x = −2.", sol: ["f″(x) = 6x", "f″(−2) = <b>−12</b>"] },
-        { id: "o19", q: "Con f″(−2) = −12 (negativa), en x = −2 hay…", tipo: "mc", ops: ["nada", "un máximo local", "un mínimo local", "una inflexión"], ok: 1, pista: "f″ &lt; 0 → ∩.", sol: ["f″ &lt; 0: la curva es ∩", "<b>Máximo local en x = −2</b>"] },
-        { id: "o20", q: "Con <b>f(x) = x³ − x² − 8x + 12</b>, calculá <b>f″(2)</b> (x = 2 es punto crítico).", tipo: "num", v: 10, pista: "f″(x) = 6x − 2.", sol: ["f″(2) = 12 − 2", "= <b>10</b> (positiva: mínimo local)"] },
-        { id: "o21", q: "Con esa misma f, calculá <b>f″(−4/3)</b>.", tipo: "num", v: -10, pista: "6·(−4/3) = −8, y −8 − 2.", sol: ["6·(−4/3) = −8", "f″(−4/3) = −8 − 2", "= <b>−10</b> (negativa: máximo local)"] },
+        { id: "o19", q: "Con f″(−2) = −12 (negativa), en x = −2 hay…", tipo: "mc", ops: ["nada", "un máximo relativo", "un mínimo relativo", "una inflexión"], ok: 1, pista: "f″ &lt; 0 → ∩.", sol: ["f″ &lt; 0: la curva es ∩", "<b>Máximo relativo en x = −2</b>"] },
+        { id: "o20", q: "Con <b>f(x) = x³ − x² − 8x + 12</b>, calculá <b>f″(2)</b> (x = 2 es punto crítico).", tipo: "num", v: 10, pista: "f″(x) = 6x − 2.", sol: ["f″(2) = 12 − 2", "= <b>10</b> (positiva: mínimo relativo)"] },
+        { id: "o21", q: "Con esa misma f, calculá <b>f″(−4/3)</b>.", tipo: "num", v: -10, pista: "6·(−4/3) = −8, y −8 − 2.", sol: ["6·(−4/3) = −8", "f″(−4/3) = −8 − 2", "= <b>−10</b> (negativa: máximo relativo)"] },
         { id: "o22", q: "Si en un punto crítico resulta f″(a) = 0, entonces…", tipo: "mc", ops: ["es seguro un máximo", "es seguro un punto de inflexión", "el criterio no decide: hay que usar la tabla de signos de f′", "es seguro un mínimo"], ok: 2, pista: "Con 0 no sabemos si es U o ∩.", sol: ["f″(a) = 0 no te dice nada", "<b>Usá la tabla de signos de f′</b>"] },
+        ] },
+      { titulo: "E. Inflexión en x³ (como en la clase)", nota: "El ejemplo clásico: la inflexión está en el origen", items: [
+        { id: "o23", q: "Con <b>f(x) = x³</b>, ¿en qué x vale f″(x) = 0?", tipo: "num", v: 0, pista: "f′(x) = 3x² y f″(x) = 6x.", sol: ["f′(x) = 3x²", "f″(x) = 6x = 0", "<b>x = 0</b>"] },
+        { id: "o24", q: "Para <b>f(x) = x³</b>, a la izquierda de x = 0 (probá x = −1: f″(−1) = −6) la curva es…", tipo: "mc", ops: ["cóncava hacia arriba (U)", "cóncava hacia abajo (∩)", "una recta", "siempre cóncava hacia arriba"], ok: 1, pista: "f″(−1) = 6·(−1) = −6, negativa.", sol: ["f″(−1) = −6 &lt; 0", "<b>Cóncava hacia abajo (∩)</b>; a la derecha f″(1) = 6 &gt; 0 es U: cambia, hay inflexión"] },
+        { id: "o25", q: "El punto de inflexión de f(x) = x³, escrito como punto (x; f(x)), es…", tipo: "mc", ops: ["(0; 1)", "(0; 0)", "(1; 1)", "(1; 0)"], ok: 1, pista: "x = 0 y f(0) = 0³.", sol: ["x = 0 y f(0) = 0", "<b>El punto es (0; 0)</b>"] },
       ] },
     ],
     puedo: [
