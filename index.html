@@ -1105,6 +1105,494 @@ const CONTENIDO = {
       { id: "e203", q: "¿Qué es el desfase y cómo se calcula?", modelo: "Es cuánto se corre la gráfica hacia los costados: el x donde empieza el ciclo. Se calcula resolviendo Bx + C = 0, o sea x = −C/B. Positivo, a la derecha; negativo, a la izquierda." },
     ],
   },
+  t03: {
+    usaEn: "Ej. 2 del final (2 puntos): para la recta tangente primero hay que derivar. También aparece en puntos críticos (tema 17).",
+    antes: "la base 0.3 (potencias y raíces: x⁵ → x⁴) y la base 0.6 (qué es la pendiente de una recta).",
+    objetivos: [
+      "Explicar qué es la derivada con tus palabras: la pendiente de la recta tangente en un punto.",
+      "Calcular una derivada por definición, con el límite del cociente incremental.",
+      "Derivar con la tabla: constante, kx, k·xⁿ, sen, cos, tg, ln y eˣ.",
+      "Evaluar la derivada en un punto, que es la pendiente que necesita el Ej. 2.",
+    ],
+    idea: "La derivada de f en un punto es un solo número: cuánto sube la curva por cada unidad que avanzás, justo en ese punto. Es lo mismo que el velocímetro de un auto: no te dice cuánto recorriste, te dice qué tan rápido cambia tu posición en este instante. La tabla de derivadas te ahorra hacer el límite cada vez.",
+    sintesis: `
+      <section><h3>Primero, la idea sin fórmulas</h3>
+        <p>Una recta tiene la <b>misma inclinación</b> en todos lados: esa inclinación se llama pendiente (base 0.6). Una curva no: la parábola y = x² es casi plana abajo y se va poniendo más empinada hacia los costados.</p>
+        <p>Entonces nos preguntamos: <b>¿qué tan empinada es la curva justo en este punto?</b> La respuesta es la <b>derivada</b>. Es un número: si da positivo la curva está subiendo, si da negativo está bajando y si da 0 está plana (tangente horizontal).</p>
+        <p class="tip">Una analogía: si f(x) es la posición de un auto en la ruta, la derivada es su <b>velocidad</b> en ese instante, o sea lo que marca el velocímetro. La derivada mide "qué tan rápido está cambiando algo".</p>
+      </section>
+      <section><h3>La recta tangente y la recta secante</h3>
+        <p>La <b>tangente</b> es la recta que se apoya sobre la curva tocándola en un solo punto, sin cruzarla (en ese lugar). La <b>secante</b> es una recta que corta la curva en dos puntos.</p>
+        <p>La pendiente de la secante entre (a; f(a)) y (a+h; f(a+h)) es "cuánto sube dividido cuánto avanza":</p>
+        <p><span class="formula">m = [ f(a+h) − f(a) ] / h</span> &nbsp;(se llama <b>cociente incremental</b>)</p>
+        <p>Ahora imaginá que el segundo punto se desliza hacia el primero: h se hace cada vez más chico. La secante gira y se va acercando a la tangente. Esa pendiente "límite" es la derivada:</p>
+        <p><span class="formula">f′(a) = lím<sub>h→0</sub> [ f(a+h) − f(a) ] / h</span></p>
+        <p>Eso es la <b>derivada por definición</b>. En el examen casi siempre usás la tabla, pero esta es la idea que está detrás de todo.</p>
+      </section>
+      <section><h3>Un ejemplo por definición: f(x) = x² en x = 3</h3>
+        <p>1) f(3+h) = (3+h)² = 9 + 6h + h². Y f(3) = 9.</p>
+        <p>2) f(3+h) − f(3) = 6h + h².</p>
+        <p>3) Divido por h: (6h + h²)/h = <b>6 + h</b> (saqué factor común h y lo simplifiqué: base 0.1).</p>
+        <p>4) Cuando h se acerca a 0, 6 + h se acerca a 6. Entonces <b>f′(3) = 6</b>: en x = 3 la curva sube 6 por cada 1 que avanza.</p>
+        <p class="tip">Fijate que si hacés lo mismo con un x cualquiera, (x+h)² − x² = 2xh + h², dividido por h da 2x + h, que tiende a <b>2x</b>. Así aparece solo que la derivada de x² es 2x.</p>
+      </section>
+      <section><h3>La tabla de derivadas (la de tus apuntes)</h3>
+        <p>Hacer el límite siempre es lento. Por eso la cátedra te da una tabla con los resultados ya calculados (k es un número cualquiera):</p>
+        <p><span class="formula">k → 0</span> &nbsp; (una constante no sube ni baja: es una recta horizontal)</p>
+        <p><span class="formula">k·x → k</span> &nbsp; (una recta tiene pendiente k en todos lados)</p>
+        <p><span class="formula">k·xⁿ → k·n·xⁿ⁻¹</span> &nbsp; (el exponente baja multiplicando y se le resta 1)</p>
+        <p><span class="formula">k·sen x → k·cos x</span> &nbsp; · &nbsp; <span class="formula">k·cos x → −k·sen x</span> &nbsp; · &nbsp; <span class="formula">k·tg x → k·sec² x</span></p>
+        <p><span class="formula">k·ln x → k / x</span> &nbsp; · &nbsp; <span class="formula">k·eˣ → k·eˣ</span> &nbsp; · &nbsp; <span class="formula">k·aˣ → k·aˣ·ln a</span></p>
+        <p class="tip">La que más usás en el examen es k·xⁿ → k·n·xⁿ⁻¹. Ejemplos: 4x² → 4·2·x = <b>8x</b>; −3x⁵ → −3·5·x⁴ = <b>−15x⁴</b>; x³ → 3x². Una x sola es x¹, así que x → 1·x⁰ = 1. No hace falta memorizar la tabla entera de golpe: con las filas de k·xⁿ, sen, cos, ln y eˣ ya cubrís casi todo.</p>
+      </section>
+      <section><h3>Cómo se usa: derivar y evaluar</h3>
+        <p>Una suma o resta se deriva <b>término a término</b>. Ejemplo con tu último final: <span class="formula">f(x) = x³ − x² − 8x + 12</span></p>
+        <p>x³ → 3x² · −x² → −2x · −8x → −8 · 12 → 0. Entonces <span class="formula">f′(x) = 3x² − 2x − 8</span>.</p>
+        <p>Después reemplazo en el punto que piden. En x = 0: f′(0) = 3·0 − 2·0 − 8 = <b>−8</b>. Ese −8 es la pendiente de la recta tangente en x = 0, justo lo que se usa en el Ej. 2.</p>
+        <p class="tip">Antes de derivar, escribí la función completa y ordenada. En tu último final se perdió el término −x² al reordenar: eso cambia toda la derivada.</p>
+      </section>`,
+    errores: "<b>Errores típicos:</b> derivar la constante como si fuera x (la derivada de 12 es 0, no 12); restar mal el exponente (x⁵ → 5x⁴, no 5x⁵); olvidar el k que multiplica (3x² → 6x, no 2x); perder un término al copiar la función; evaluar la derivada con un signo equivocado, por ejemplo (−3)² con −3².",
+    videosConcepto: [
+      { titulo: "¿Qué es la derivada? Explicación desde cero", canal: "MateFacil", url: "https://www.youtube.com/watch?v=ia8L26ub_pc", datos: "13 min · 2015 · 2,2 millones de vistas", nota: "Subtema: qué es la derivada. Empezá por este: no supone que sepas nada." },
+      { titulo: "Derivadas usando la definición | Introducción", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=pMYdSjgzrys", datos: "7 min · 2018 · 3,6 millones de vistas", nota: "Subtema: el límite del cociente incremental." },
+      { titulo: "Tabla de derivadas con EJEMPLOS", canal: "unProfesor", url: "https://www.youtube.com/watch?v=mWHPVf7GRXc", datos: "13 min · 2019 · 94 mil vistas", nota: "Subtema: cómo usar la tabla, fórmula por fórmula." },
+    ],
+    videosEjercicios: [
+      { titulo: "Derivada de una función usando la definición | Ejemplo 1", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=U7onW7mMzLM", datos: "8 min · 2018 · 6,4 millones de vistas", nota: "Un ejercicio por definición, paso a paso." },
+      { titulo: "4 ejercicios de derivadas: derivación por tabla", canal: "Profe Santiago Velasquez", url: "https://www.youtube.com/watch?v=07sr0rnAdHY", datos: "7 min · 2021 · 20 mil vistas", nota: "Cuatro derivadas con la tabla, como las del examen." },
+      { titulo: "8 derivadas en 10 minutos (explicación + ejercicios)", canal: "Matematica Abierta", url: "https://www.youtube.com/watch?v=KSPFmQQvM7I", datos: "11 min · 2021 · 440 mil vistas", nota: "Más práctica con la regla de la potencia." },
+    ],
+    grupos: [
+      { titulo: "A. La derivada por definición", nota: "Resolvé el límite en papel y respondé", items: [
+        { id: "d1", q: "Si <b>f(x) = x²</b>, ¿a qué se parece [f(3+h) − f(3)]/h?", tipo: "mc", ops: ["6 + h", "9 + h", "3 + 2h", "6h + h²"], ok: 0, pista: "(3+h)² = 9 + 6h + h². Restá 9 y dividí por h.", sol: ["f(3+h) − f(3) = 6h + h²", "Dividido por h: <b>6 + h</b>"] },
+        { id: "d2", q: "Por definición, ¿cuánto vale <b>f′(3)</b> para f(x) = x²?", tipo: "num", v: 6, pista: "Cuando h se acerca a 0, 6 + h se acerca a 6.", sol: ["6 + h → 6", "<b>f′(3) = 6</b>"] },
+        { id: "d3", q: "Para <b>f(x) = 5x</b>, calculá [f(a+h) − f(a)]/h.", tipo: "num", v: 5, pista: "5(a+h) − 5a = 5h. Dividí por h.", sol: ["5a + 5h − 5a = 5h", "5h/h = <b>5</b> (una recta tiene pendiente 5 en todos lados)"] },
+        { id: "d4", q: "La derivada de f en x = a es…", tipo: "mc", ops: ["la pendiente de la recta tangente en x = a", "el valor f(a)", "el área bajo la curva", "la distancia entre dos puntos"], ok: 0, pista: "Es lo que da el límite de las pendientes de las secantes.", sol: ["Las secantes se acercan a la tangente", "Su pendiente límite es <b>f′(a)</b>"] },
+      ] },
+      { titulo: "B. Derivar con la tabla", nota: "Escribí la derivada. Podés usar ^ para potencias, por ejemplo x^4", items: [
+        { id: "d5", q: "Derivá <b>f(x) = 7x</b>.", tipo: "expr", f: x => 7, pista: "k·x → k.", sol: ["k·x → k", "<b>f′(x) = 7</b>"] },
+        { id: "d6", q: "Derivá <b>f(x) = 4x²</b>.", tipo: "expr", f: x => 8 * x, sinParentesis: true, pista: "k·xⁿ → k·n·xⁿ⁻¹ con k = 4 y n = 2.", sol: ["4·2·x¹", "<b>f′(x) = 8x</b>"] },
+        { id: "d7", q: "Derivá <b>f(x) = −3x⁵</b>.", tipo: "expr", f: x => -15 * x ** 4, sinParentesis: true, pista: "−3·5 = −15 y el exponente baja a 4.", sol: ["−3·5·x⁴", "<b>f′(x) = −15x⁴</b>"] },
+        { id: "d8", q: "Derivá <b>f(x) = x³ + 12</b>.", tipo: "expr", f: x => 3 * x * x, sinParentesis: true, pista: "Término a término. La derivada de un número solo es 0.", sol: ["x³ → 3x² y 12 → 0", "<b>f′(x) = 3x²</b>"] },
+        { id: "d9", q: "Derivá <b>f(x) = x³ − x² − 8x + 12</b> (la del último final).", tipo: "expr", f: x => 3 * x * x - 2 * x - 8, sinParentesis: true, pista: "x³ → 3x², −x² → −2x, −8x → −8, 12 → 0.", sol: ["3x² − 2x − 8 + 0", "<b>f′(x) = 3x² − 2x − 8</b>"] },
+        { id: "d10", q: "Derivá <b>f(x) = 2x⁴ − 5x² + 3x − 9</b>.", tipo: "expr", f: x => 8 * x ** 3 - 10 * x + 3, sinParentesis: true, pista: "Cuatro términos, uno por uno.", sol: ["2x⁴ → 8x³", "−5x² → −10x", "3x → 3 y −9 → 0", "<b>f′(x) = 8x³ − 10x + 3</b>"] },
+      ] },
+      { titulo: "C. Las otras filas de la tabla", nota: "Elegí la derivada correcta", items: [
+        { id: "d11", q: "La derivada de <b>10·sen(x)</b> es…", tipo: "mc", ops: ["10·cos(x)", "−10·cos(x)", "10·sen(x)", "cos(10x)"], ok: 0, pista: "k·sen x → k·cos x.", sol: ["k·sen x → k·cos x", "<b>10·cos(x)</b>"] },
+        { id: "d12", q: "La derivada de <b>10·cos(x)</b> es…", tipo: "mc", ops: ["−10·sen(x)", "10·sen(x)", "10·cos(x)", "−10·cos(x)"], ok: 0, pista: "Ojo: la derivada del coseno lleva un menos.", sol: ["k·cos x → −k·sen x", "<b>−10·sen(x)</b>"] },
+        { id: "d13", q: "La derivada de <b>5·ln(x)</b> es…", tipo: "mc", ops: ["5/x", "5x", "ln(5)", "1/(5x)"], ok: 0, pista: "k·ln x → k/x.", sol: ["k·ln x → k / x", "<b>5/x</b>"] },
+        { id: "d14", q: "La derivada de <b>6·eˣ</b> es…", tipo: "mc", ops: ["6·eˣ", "6x·eˣ⁻¹", "eˣ", "6"], ok: 0, pista: "eˣ es la función que no cambia al derivarla.", sol: ["k·eˣ → k·eˣ", "<b>6·eˣ</b>"] },
+        { id: "d15", q: "La derivada de <b>3ˣ</b> es…", tipo: "mc", ops: ["3ˣ·ln(3)", "x·3ˣ⁻¹", "3ˣ", "ln(3)/x"], ok: 0, pista: "k·aˣ → k·aˣ·ln a, con a = 3.", sol: ["aˣ → aˣ·ln a", "<b>3ˣ·ln(3)</b>"] },
+      ] },
+      { titulo: "D. Evaluar en un punto (la pendiente)", nota: "Primero derivá y después reemplazá la x", items: [
+        { id: "d16", q: "Con <b>f(x) = x³ − x² − 8x + 12</b>, calculá <b>f′(0)</b>.", tipo: "num", v: -8, pista: "f′(x) = 3x² − 2x − 8. Reemplazá x = 0.", sol: ["f′(0) = 3·0 − 2·0 − 8", "= <b>−8</b> (la pendiente de la tangente que viste en el final)"] },
+        { id: "d17", q: "Con la misma función, calculá <b>f′(2)</b>.", tipo: "num", v: 0, pista: "3·2² = 12 y 2·2 = 4. Cuidado con el orden.", sol: ["3·4 − 2·2 − 8 = 12 − 4 − 8", "= <b>0</b> (tangente horizontal: ahí hay un mínimo, tema 17)"] },
+        { id: "d18", q: "Con <b>f(x) = 2x³ − 4x</b>, calculá <b>f′(−1)</b>.", tipo: "num", v: 2, pista: "f′(x) = 6x² − 4. (−1)² = 1, no −1.", sol: ["f′(x) = 6x² − 4", "6·(−1)² − 4 = 6·1 − 4", "= <b>2</b>"] },
+        { id: "d19", q: "Con <b>f(x) = x² − 6x</b>, ¿en qué x vale f′(x) = 0?", tipo: "num", v: 3, pista: "f′(x) = 2x − 6. Igualá a 0 y despejá (base 0.7).", sol: ["2x − 6 = 0", "x = 6/2 = <b>3</b>"] },
+      ] },
+    ],
+    puedo: [
+      "Puedo explicar con mis palabras qué es la derivada en un punto.",
+      "Derivo un polinomio término a término sin mirar la tabla.",
+      "Sé la derivada de sen, cos, ln y eˣ, y la regla de k·xⁿ.",
+      "Evalúo f′(x) en un punto sin errores de signo.",
+    ],
+    explicar: [
+      { id: "e301", q: "¿Qué es la derivada de una función en un punto?", modelo: "Es la pendiente de la recta tangente a la curva en ese punto: cuánto sube la función por cada unidad que avanza justo ahí. Sale de achicar una secante hasta que queda tocando la curva en un solo punto." },
+      { id: "e302", q: "¿Cómo se deriva k·xⁿ y por qué sirve la tabla?", modelo: "Se baja el exponente multiplicando y se le resta 1: k·n·xⁿ⁻¹. La tabla sirve porque resume el resultado del límite de la definición, así no hay que repetirlo cada vez." },
+      { id: "e303", q: "¿Por qué la derivada de un número solo es 0?", modelo: "Porque una constante no cambia: su gráfica es una recta horizontal, con pendiente 0 en todos los puntos." },
+    ],
+  },
+  t04: {
+    usaEn: "Ej. 2 del final (2 puntos): el final 2 pide la tangente a (x−4)/(x+2), que es un cociente. En el último final la función tiene sumas y potencias.",
+    antes: "el tema 3 (tabla de derivadas) y la base 0.4 (distributiva y productos notables).",
+    objetivos: [
+      "Derivar una suma o resta término a término.",
+      "Derivar un producto con u′·v + u·v′.",
+      "Derivar un cociente con (u′·v − u·v′) / v².",
+      "Reconocer cuál de las tres reglas hace falta en cada función.",
+    ],
+    idea: "La tabla te deriva funciones simples. Cuando dos funciones se combinan (sumadas, multiplicadas o divididas) hace falta una regla para armar la derivada del conjunto. La suma es fácil; el producto y el cociente NO se derivan multiplicando o dividiendo las derivadas: tienen sus propias fórmulas.",
+    sintesis: `
+      <section><h3>Cómo se llama cada parte: u y v</h3>
+        <p>Para escribir las reglas llamamos <b>u</b> a una de las funciones y <b>v</b> a la otra. Por ejemplo, en f(x) = x²·sen x, u = x² y v = sen x. Su derivada es <b>u′</b> y <b>v′</b> (las sacás de la tabla).</p>
+      </section>
+      <section><h3>1) Suma y resta: se deriva cada una por separado</h3>
+        <p><span class="formula">(u ± v)′ = u′ ± v′</span></p>
+        <p>Es la más fácil, y ya la usaste en el tema 3. Ejemplo: f(x) = x⁷ + sen x → f′(x) = 7x⁶ + cos x.</p>
+      </section>
+      <section><h3>2) Producto: NO es la multiplicación de las derivadas</h3>
+        <p><span class="formula">(u · v)′ = u′ · v + u · v′</span></p>
+        <p>En palabras: <b>"derivo la primera y copio la segunda, más copio la primera y derivo la segunda"</b>.</p>
+        <p>Ejemplo: f(x) = x³·sen x. Con u = x³ y v = sen x, u′ = 3x² y v′ = cos x:</p>
+        <p>f′(x) = <b>3x²</b>·sen x + x³·<b>cos x</b>.</p>
+        <p class="tip">¿Por qué no alcanza con multiplicar las derivadas? Probalo con x·x = x². Su derivada es 2x. Si multiplicaras las derivadas darías 1·1 = 1, que está mal. Con la regla: 1·x + x·1 = 2x, que está bien.</p>
+        <p class="tip">Cuando una de las dos es solo un número (3·x²), no hace falta la regla del producto: es k·xⁿ y se deriva con la tabla.</p>
+      </section>
+      <section><h3>3) Cociente: el orden importa</h3>
+        <p><span class="formula">(u / v)′ = ( u′·v − u·v′ ) / v²</span></p>
+        <p>En palabras: <b>"derivo arriba por abajo, menos arriba por derivo abajo, todo sobre abajo al cuadrado"</b>. El orden de la resta importa: primero u′·v y después u·v′ (si los cambiás, el signo da al revés).</p>
+        <p>Ejemplo del final 2: f(x) = (x − 4)/(x + 2). Arriba: u = x − 4, u′ = 1. Abajo: v = x + 2, v′ = 1.</p>
+        <p>f′(x) = [ 1·(x + 2) − (x − 4)·1 ] / (x + 2)² = [ x + 2 − x + 4 ] / (x + 2)² = <b>6 / (x + 2)²</b>.</p>
+        <p class="tip">Cuidado al restar: −(x − 4) cambia el signo de los dos términos. Es el error más común en el cociente (y es la base 0.2: un menos delante de un paréntesis).</p>
+      </section>
+      <section><h3>¿Qué regla me toca? Mirá la última operación</h3>
+        <p>Preguntate: la función, ¿es una <b>suma/resta</b> de partes, un <b>producto</b> de dos partes con x o un <b>cociente</b>? Si es suma, derivás parte por parte (y cada parte puede ser un producto o cociente). Si es k·xⁿ, usás la tabla.</p>
+      </section>`,
+    errores: "<b>Errores típicos:</b> derivar un producto como u′·v′ (está mal); derivar un cociente como u′/v′ (está mal); invertir el orden en el numerador del cociente (u·v′ − u′·v da el signo contrario); olvidar elevar al cuadrado el denominador; no cambiar el signo de los dos términos al restar un paréntesis; usar la regla del producto cuando es solo k·xⁿ.",
+    videosConcepto: [
+      { titulo: "Derivada de una suma o diferencia | Reglas de derivación", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=RBN1HeRmZlc", datos: "5 min · 2018 · 1,9 millones de vistas", nota: "Subtema: suma y resta." },
+      { titulo: "Derivada de un producto | Reglas de derivación", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=nTY64wRlczA", datos: "8 min · 2018 · 2,8 millones de vistas", nota: "Subtema: producto." },
+      { titulo: "Derivada de un cociente | Reglas de derivación", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=HUq8qmH68x8", datos: "10 min · 2018 · 2,9 millones de vistas", nota: "Subtema: cociente." },
+    ],
+    videosEjercicios: [
+      { titulo: "Derivada de un cociente | Ejemplo 2", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=_Hrx6MM9Qo4", datos: "8 min · 2018 · 2,3 millones de vistas", nota: "Un cociente resuelto completo, como el del final 2." },
+      { titulo: "Regla del cociente / derivada de funciones", canal: "IngE Darwin", url: "https://www.youtube.com/watch?v=PNziFJCA7xs", datos: "14 min · 2019 · 119 mil vistas", nota: "Más ejemplos de cocientes." },
+      { titulo: "Reglas de derivación - Repaso en 7 minutos con ejemplos", canal: "IngE Darwin", url: "https://www.youtube.com/watch?v=aVNa-J8iB5I", datos: "8 min · 2020 · 3 millones de vistas", nota: "Resumen de las tres reglas para repasar." },
+    ],
+    grupos: [
+      { titulo: "A. Suma y resta", nota: "Término a término. Podés usar ^ para potencias", items: [
+        { id: "u1", q: "Derivá <b>f(x) = x⁴ + 3x</b>.", tipo: "expr", f: x => 4 * x ** 3 + 3, sinParentesis: true, pista: "x⁴ → 4x³ y 3x → 3.", sol: ["x⁴ → 4x³", "3x → 3", "<b>f′(x) = 4x³ + 3</b>"] },
+        { id: "u2", q: "Derivá <b>f(x) = 2x³ − x² + 7x</b>.", tipo: "expr", f: x => 6 * x * x - 2 * x + 7, sinParentesis: true, pista: "Tres términos: 2x³ → 6x², −x² → −2x, 7x → 7.", sol: ["6x² − 2x + 7"] },
+        { id: "u3", q: "La derivada de <b>x⁵ − eˣ</b> es…", tipo: "mc", ops: ["5x⁴ − eˣ", "5x⁴ − x·eˣ⁻¹", "x⁵·eˣ", "5x⁴·eˣ"], ok: 0, pista: "Resta: derivás cada término con la tabla.", sol: ["x⁵ → 5x⁴ y eˣ → eˣ", "<b>5x⁴ − eˣ</b>"] },
+      ] },
+      { titulo: "B. Producto", nota: "u′·v + u·v′", items: [
+        { id: "u4", q: "Derivá <b>f(x) = x²·(x + 1)</b>. Escribilo desarrollado.", tipo: "expr", f: x => 3 * x * x + 2 * x, sinParentesis: true, pista: "u = x², v = x + 1. u′ = 2x y v′ = 1. Después desarrollá.", sol: ["f′ = 2x·(x + 1) + x²·1", "= 2x² + 2x + x²", "<b>f′(x) = 3x² + 2x</b>"] },
+        { id: "u5", q: "Derivá <b>f(x) = (x + 1)(x − 3)</b>. Escribilo desarrollado.", tipo: "expr", f: x => 2 * x - 2, sinParentesis: true, pista: "u′ = 1 y v′ = 1: (x − 3) + (x + 1).", sol: ["f′ = 1·(x − 3) + (x + 1)·1", "= x − 3 + x + 1", "<b>f′(x) = 2x − 2</b>"] },
+        { id: "u6", q: "La derivada de <b>x³·sen x</b> es…", tipo: "mc", ops: ["3x²·sen x + x³·cos x", "3x²·cos x", "3x²·sen x − x³·cos x", "x³·cos x"], ok: 0, pista: "u = x³, v = sen x. Producto: u′v + uv′.", sol: ["u′ = 3x² y v′ = cos x", "<b>3x²·sen x + x³·cos x</b>"] },
+        { id: "u7", q: "La derivada de <b>x⁵·eˣ</b> (de tus apuntes) es…", tipo: "mc", ops: ["5x⁴·eˣ + x⁵·eˣ", "5x⁴·eˣ", "5x⁴·x⁵·eˣ", "x⁵·eˣ"], ok: 0, pista: "u′ = 5x⁴ y v′ = eˣ.", sol: ["u′v + uv′ = 5x⁴·eˣ + x⁵·eˣ"] },
+        { id: "u8", q: "Derivá <b>f(x) = 3x·(x² − 1)</b>. Desarrollado.", tipo: "expr", f: x => 9 * x * x - 3, sinParentesis: true, pista: "u = 3x (u′ = 3), v = x² − 1 (v′ = 2x).", sol: ["3·(x² − 1) + 3x·2x = 3x² − 3 + 6x²", "<b>f′(x) = 9x² − 3</b>"] },
+      ] },
+      { titulo: "C. Cociente (el del final 2)", nota: "(u′v − uv′)/v² · Podés escribir 6/(x+2)^2", items: [
+        { id: "u9", q: "Derivá <b>f(x) = (x − 4)/(x + 2)</b> (final 2).", tipo: "expr", f: x => 6 / (x + 2) ** 2, pista: "u′ = 1, v′ = 1. Numerador: 1·(x + 2) − (x − 4)·1.", sol: ["(x + 2) − (x − 4) = x + 2 − x + 4 = 6", "<b>f′(x) = 6/(x + 2)²</b>"] },
+        { id: "u10", q: "Con esa f, ¿cuánto vale <b>f′(−1)</b>?", tipo: "num", v: 6, pista: "6/(x + 2)² con x = −1: (−1 + 2)² = 1.", sol: ["6/(−1 + 2)² = 6/1", "= <b>6</b> (la pendiente de la tangente del final 2)"] },
+        { id: "u11", q: "Derivá <b>f(x) = x/(x + 1)</b>.", tipo: "expr", f: x => 1 / (x + 1) ** 2, pista: "u′ = 1, v′ = 1: 1·(x + 1) − x·1.", sol: ["(x + 1) − x = 1", "<b>f′(x) = 1/(x + 1)²</b>"] },
+        { id: "u12", q: "Derivá <b>f(x) = (2x + 3)/(x − 1)</b>.", tipo: "expr", f: x => -5 / (x - 1) ** 2, pista: "u′ = 2, v′ = 1: 2(x − 1) − (2x + 3)·1. Cuidado con los signos.", sol: ["2x − 2 − 2x − 3 = −5", "<b>f′(x) = −5/(x − 1)²</b>"] },
+        { id: "u13", q: "Con la misma f, calculá <b>f′(2)</b>.", tipo: "num", v: -5, pista: "−5/(2 − 1)² = −5/1.", sol: ["−5/(1)²", "= <b>−5</b>"] },
+      ] },
+      { titulo: "D. ¿Qué regla me toca?", nota: "Elegí la regla principal", items: [
+        { id: "u14", q: "Para <b>x³ + sen x</b> uso la regla de…", tipo: "mc", ops: ["la suma", "el producto", "el cociente", "ninguna: es una constante"], ok: 0, pista: "Hay un + entre dos partes.", sol: ["Es una suma de dos funciones", "Derivo cada una: <b>3x² + cos x</b>"] },
+        { id: "u15", q: "Para <b>x²·eˣ</b> uso la regla de…", tipo: "mc", ops: ["el producto", "la suma", "el cociente", "la tabla directamente"], ok: 0, pista: "Dos funciones de x que se multiplican.", sol: ["Es un producto: u = x², v = eˣ", "<b>2x·eˣ + x²·eˣ</b>"] },
+        { id: "u16", q: "Para <b>(x + 1)/(x − 2)</b> uso la regla de…", tipo: "mc", ops: ["el cociente", "el producto", "la suma", "la tabla directamente"], ok: 0, pista: "Hay x arriba y abajo de una fracción.", sol: ["Es un cociente", "<b>[(x − 2) − (x + 1)]/(x − 2)² = −3/(x − 2)²</b>"] },
+        { id: "u17", q: "Para <b>5x³</b> uso…", tipo: "mc", ops: ["la tabla: k·xⁿ", "el producto de 5 por x³", "el cociente", "la suma"], ok: 0, pista: "Un número que multiplica a una sola potencia de x es k·xⁿ.", sol: ["5x³ es k·xⁿ con k = 5", "<b>15x²</b>"] },
+      ] },
+    ],
+    puedo: [
+      "Sé escribir las reglas de suma, producto y cociente sin mirar.",
+      "Derivo un cociente sin errores de signo en el numerador.",
+      "Distingo cuándo uso la regla del producto y cuándo la tabla (k·xⁿ).",
+      "Puedo calcular f′(−1) para (x − 4)/(x + 2) y me da 6.",
+    ],
+    explicar: [
+      { id: "e401", q: "¿Por qué la derivada de un producto no es el producto de las derivadas?", modelo: "Porque cuando cambia un factor también cambia el otro, y los dos aportan al cambio total. Por eso la regla suma los dos aportes: u′·v + u·v′. Con x·x = x² se ve: la derivada es 2x, no 1·1." },
+      { id: "e402", q: "Explicá la regla del cociente y qué cuidado hay que tener.", modelo: "Es (u′·v − u·v′)/v². Se deriva el de arriba por el de abajo, menos el de arriba por la derivada del de abajo, todo sobre el de abajo al cuadrado. El cuidado: respetar el orden de la resta y cambiar el signo de todo lo que está en el paréntesis restado." },
+      { id: "e403", q: "¿Cómo decido qué regla usar?", modelo: "Miro cómo están combinadas las funciones: si hay una suma o resta, derivo cada parte; si hay un producto de dos funciones de x, uso la regla del producto; si hay una fracción con x arriba y abajo, uso la del cociente; y si es un número por una potencia de x, uso la tabla." },
+    ],
+  },
+  t05: {
+    usaEn: "Ej. 2 del final (2 puntos): el final 2 pide la tangente a (4 − 2x)² en x = 1, que se deriva con la regla de la cadena.",
+    antes: "el tema 3 (tabla de derivadas) y la base 0.4 (el cuadrado de un binomio).",
+    objetivos: [
+      "Reconocer una función compuesta: una de afuera y una de adentro.",
+      "Aplicar la regla de la cadena: derivada de afuera (sin tocar lo de adentro) por la derivada de adentro.",
+      "Derivar (4 − 2x)² del final 2 y calcular f′(1).",
+      "Derivar potencias de paréntesis, sen, cos, eˣ y ln con algo adentro.",
+    ],
+    idea: "Hasta ahora derivaste x⁵ o sen x, donde adentro hay solo una x. La regla de la cadena sirve cuando adentro hay otra cosa, como (4 − 2x)². Se deriva como si lo de adentro fuera una x, y después se multiplica por la derivada de lo de adentro.",
+    sintesis: `
+      <section><h3>Función compuesta: una función dentro de otra</h3>
+        <p>Mirá <span class="formula">(4 − 2x)²</span>. Si te dan x = 1 y tenés que calcularla, hacés dos pasos: primero lo de <b>adentro</b> (4 − 2·1 = 2) y después lo de <b>afuera</b> (2² = 4).</p>
+        <p>Eso es una <b>función compuesta</b>: la de adentro es <b>g(x) = 4 − 2x</b> y la de afuera es <b>f(u) = u²</b> (lo que haga falta con lo de adentro). Para derivarla hay que respetar esas dos capas.</p>
+      </section>
+      <section><h3>La regla de la cadena</h3>
+        <p><span class="formula">[ f( g(x) ) ]′ = f′( g(x) ) · g′(x)</span></p>
+        <p>En palabras, en dos pasos:</p>
+        <p>1) <b>Derivo la de afuera</b> y dejo lo de adentro como está (copiado).</p>
+        <p>2) <b>Multiplico por la derivada de lo de adentro.</b></p>
+        <p class="tip">Ayuda mucho llamar u a lo de adentro. Si u = 4 − 2x, entonces f = u², y f′ = 2u · u′.</p>
+      </section>
+      <section><h3>El Ej. 2 del final 2: f(x) = (4 − 2x)²</h3>
+        <p>Adentro: u = 4 − 2x, y su derivada es u′ = −2.</p>
+        <p>Afuera: u² → 2u (la regla k·xⁿ del tema 3).</p>
+        <p>f′(x) = 2·(4 − 2x)·(−2) = −4·(4 − 2x) = <b>−16 + 8x</b>, o sea <b>8x − 16</b>.</p>
+        <p>En x = 1: f′(1) = 8·1 − 16 = <b>−8</b>. Esa es la pendiente de la tangente.</p>
+        <p class="tip">Otra manera de comprobarlo: desarrollás el cuadrado (base 0.4): (4 − 2x)² = 16 − 16x + 4x², y derivando directo da −16 + 8x. Es el mismo resultado: te sirve para verificar.</p>
+      </section>
+      <section><h3>Las capas de afuera más comunes</h3>
+        <p><span class="formula">(u)ⁿ → n·uⁿ⁻¹·u′</span> &nbsp; Ejemplo: (3x + 1)⁵ → 5·(3x + 1)⁴·3 = 15·(3x + 1)⁴.</p>
+        <p><span class="formula">sen(u) → cos(u)·u′</span> &nbsp; Ejemplo: sen(2x) → cos(2x)·2.</p>
+        <p><span class="formula">cos(u) → −sen(u)·u′</span> &nbsp; Ejemplo: cos(x²) → −sen(x²)·2x.</p>
+        <p><span class="formula">e<sup>u</sup> → e<sup>u</sup>·u′</span> &nbsp; Ejemplo: e<sup>3x</sup> → e<sup>3x</sup>·3.</p>
+        <p><span class="formula">ln(u) → u′ / u</span> &nbsp; Ejemplo: ln(x² + 1) → 2x/(x² + 1).</p>
+        <p class="tip">Fijate el patrón: en todos "lo de adentro se copia" y al final aparece multiplicando u′.</p>
+      </section>
+      <section><h3>Un error muy común</h3>
+        <p>Derivar (3x + 1)⁵ como 5·(3x + 1)⁴ y <b>olvidarse del 3</b>. Ese "·3" es la derivada de lo de adentro: sin él la respuesta es incorrecta.</p>
+      </section>`,
+    errores: "<b>Errores típicos:</b> olvidarse de multiplicar por la derivada de lo de adentro; derivar también lo de adentro en el primer paso (adentro se copia igual); cambiar el signo de u′ (en 4 − 2x, u′ = −2, no 2); en el final 2, escribir −4·(4 − 2x) y no distribuir bien el −4.",
+    videosConcepto: [
+      { titulo: "Derivadas: Regla de la cadena | Función compuesta | Ejemplo 1", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=m_5-WS9Nd68", datos: "7 min · 2018 · 6 millones de vistas", nota: "Subtema: función compuesta y regla de la cadena, desde el primer ejemplo." },
+      { titulo: "Regla de la cadena explicada desde cero | Derivadas y ejercicios resueltos", canal: "elpandaPROFE", url: "https://www.youtube.com/watch?v=C_j68X-_dB4", datos: "14 min · 2026 · 2,8 mil vistas", nota: "Subtema: la idea de las capas, para quien parte de cero." },
+      { titulo: "Regla de la cadena | Reglas de derivación", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=ojQpXY_pgRU", datos: "11 min · 2026 · 76 mil vistas", nota: "Subtema: la versión más reciente del mismo profe." },
+    ],
+    videosEjercicios: [
+      { titulo: "Derivadas aplicando regla de la cadena | Ejercicio + explicación", canal: "Matematica Abierta", url: "https://www.youtube.com/watch?v=x07a_39xYo8", datos: "12 min · 2025 · 14 mil vistas", nota: "Un ejercicio completo, paso a paso." },
+      { titulo: "Dominando la regla de la cadena con solo 8 ejercicios", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=zUBTVsWb3dE", datos: "50 min · 2026 · 30 mil vistas", nota: "Mucha práctica: mirá los primeros 3 o 4 y pausá." },
+    ],
+    grupos: [
+      { titulo: "A. Reconocer lo de adentro y lo de afuera", nota: "Primero separá las capas", items: [
+        { id: "c1", q: "En <b>(5x − 2)³</b>, ¿cuál es la función de adentro?", tipo: "mc", ops: ["5x − 2", "(5x − 2)³", "x", "3"], ok: 0, pista: "Es lo que está dentro del paréntesis.", sol: ["Adentro: u = 5x − 2", "Afuera: u³"] },
+        { id: "c2", q: "En <b>(5x − 2)³</b>, ¿cuánto vale la derivada de lo de adentro, u′?", tipo: "num", v: 5, pista: "u = 5x − 2: es k·x más un número.", sol: ["(5x − 2)′ = 5", "<b>u′ = 5</b>"] },
+        { id: "c3", q: "En <b>(4 − 2x)²</b>, ¿cuánto vale u′ (con su signo)?", tipo: "num", v: -2, pista: "u = 4 − 2x, o sea −2x + 4.", sol: ["(4 − 2x)′ = −2", "<b>u′ = −2</b>"] },
+      ] },
+      { titulo: "B. Potencias de un paréntesis", nota: "n·uⁿ⁻¹·u′. Podés dejarlo con paréntesis, por ejemplo 6(3x+1)", items: [
+        { id: "c4", q: "Derivá <b>(3x + 1)²</b>.", tipo: "expr", f: x => 6 * (3 * x + 1), pista: "2·(3x + 1)·3.", sol: ["Afuera: 2u. Adentro: u′ = 3", "<b>2·(3x + 1)·3 = 6(3x + 1)</b>"] },
+        { id: "c5", q: "Derivá <b>(4 − 2x)²</b> (final 2).", tipo: "expr", f: x => 8 * x - 16, pista: "2·(4 − 2x)·(−2).", sol: ["Afuera: 2u. Adentro: u′ = −2", "2·(4 − 2x)·(−2) = −4(4 − 2x)", "<b>8x − 16</b>"] },
+        { id: "c6", q: "Con esa f, calculá <b>f′(1)</b>.", tipo: "num", v: -8, pista: "8x − 16 con x = 1.", sol: ["8·1 − 16", "= <b>−8</b> (la pendiente de la tangente del final 2)"] },
+        { id: "c7", q: "Derivá <b>(x² + 1)³</b>.", tipo: "expr", f: x => 6 * x * (x * x + 1) ** 2, pista: "Afuera: 3u². Adentro: u′ = 2x.", sol: ["3·(x² + 1)²·2x", "<b>6x·(x² + 1)²</b>"] },
+        { id: "c8", q: "Derivá <b>(2x − 5)⁴</b>.", tipo: "expr", f: x => 8 * (2 * x - 5) ** 3, pista: "Afuera: 4u³. Adentro: u′ = 2.", sol: ["4·(2x − 5)³·2", "<b>8·(2x − 5)³</b>"] },
+      ] },
+      { titulo: "C. sen, cos, e y ln con algo adentro", nota: "Elegí la derivada correcta", items: [
+        { id: "c9", q: "La derivada de <b>sen(3x)</b> es…", tipo: "mc", ops: ["3·cos(3x)", "cos(3x)", "3·sen(3x)", "−3·cos(3x)"], ok: 0, pista: "Afuera: cos(3x). Adentro: u′ = 3.", sol: ["cos(3x)·3", "<b>3·cos(3x)</b>"] },
+        { id: "c10", q: "La derivada de <b>cos(x²)</b> es…", tipo: "mc", ops: ["−2x·sen(x²)", "−sen(x²)", "2x·cos(x²)", "−2x·cos(x²)"], ok: 0, pista: "Afuera: −sen(x²). Adentro: u′ = 2x.", sol: ["−sen(x²)·2x", "<b>−2x·sen(x²)</b>"] },
+        { id: "c11", q: "La derivada de <b>e²ˣ</b> es…", tipo: "mc", ops: ["2·e²ˣ", "e²ˣ", "2x·e²ˣ", "e²"], ok: 0, pista: "eᵘ se copia igual. Después multiplicás por u′ = 2.", sol: ["e²ˣ·2", "<b>2·e²ˣ</b>"] },
+        { id: "c12", q: "La derivada de <b>ln(x² + 1)</b> es…", tipo: "mc", ops: ["2x/(x² + 1)", "1/(x² + 1)", "2x", "(x² + 1)/2x"], ok: 0, pista: "ln(u) → u′/u con u = x² + 1.", sol: ["u′ = 2x", "<b>2x/(x² + 1)</b>"] },
+      ] },
+      { titulo: "D. Evaluar la pendiente", nota: "Derivá y después reemplazá", items: [
+        { id: "c13", q: "Con <b>f(x) = (3x − 1)²</b>, calculá <b>f′(1)</b>.", tipo: "num", v: 12, pista: "f′(x) = 2(3x − 1)·3 = 6(3x − 1).", sol: ["6·(3·1 − 1) = 6·2", "= <b>12</b>"] },
+        { id: "c14", q: "Con <b>f(x) = (x² − 3)³</b>, calculá <b>f′(2)</b>.", tipo: "num", v: 12, pista: "f′(x) = 3(x² − 3)²·2x. Con x = 2: x² − 3 = 1.", sol: ["3·(1)²·4 = 12", "= <b>12</b>"] },
+        { id: "c15", q: "Con <b>f(x) = (4 − 2x)²</b>, calculá <b>f′(2)</b>.", tipo: "num", v: 0, pista: "Con x = 2, lo de adentro vale 4 − 4 = 0.", sol: ["2·(4 − 4)·(−2) = 0", "= <b>0</b> (tangente horizontal: ahí está el mínimo de la parábola)"] },
+      ] },
+    ],
+    puedo: [
+      "Puedo separar una función compuesta en afuera y adentro.",
+      "Escribo la regla de la cadena: derivada de afuera por derivada de adentro.",
+      "Derivo (4 − 2x)² y obtengo 8x − 16.",
+      "Derivo sen, cos, e y ln con algo adentro, sin olvidar u′.",
+    ],
+    explicar: [
+      { id: "e501", q: "¿Qué es una función compuesta y cómo se reconoce?", modelo: "Es una función dentro de otra: para evaluarla primero calculo lo de adentro y después aplico lo de afuera. Se reconoce porque adentro no hay solo una x, sino una expresión, por ejemplo (4 − 2x)²." },
+      { id: "e502", q: "Explicá la regla de la cadena con un ejemplo.", modelo: "Se deriva la función de afuera dejando lo de adentro sin tocar, y se multiplica por la derivada de lo de adentro. En (4 − 2x)²: afuera da 2·(4 − 2x), adentro da −2, y el resultado es 2·(4 − 2x)·(−2) = 8x − 16." },
+      { id: "e503", q: "¿Qué error se comete si me olvido de multiplicar por u′?", modelo: "Se obtiene una pendiente incorrecta, porque no se tuvo en cuenta cuánto cambia lo de adentro. Por ejemplo, para (3x + 1)² quedaría 2·(3x + 1) en vez de 6·(3x + 1): falta el factor 3." },
+    ],
+  },
+  t06: {
+    usaEn: "Ej. 2 del final (2 puntos): te piden la ecuación de la recta tangente (y a veces la normal) a una función en un punto. El último final tenía la función x³ − x² − 8x + 12 en x = 0.",
+    antes: "el tema 3 (tabla de derivadas), el tema 4 (cociente) y el tema 5 (regla de la cadena), para poder calcular la derivada, y la base 0.7 (despejar y).",
+    objetivos: [
+      "Entender qué es la recta tangente (toca la curva en un punto y tiene su misma inclinación) y qué es la recta normal (perpendicular a la tangente).",
+      "Aplicar el método de 4 pasos: derivar, calcular la pendiente, hallar el punto y escribir la ecuación.",
+      "Obtener la pendiente de la normal como −1/m y manejar el caso m = 0.",
+      "Resolver completos los ejemplos del final y del último final.",
+    ],
+    idea: "Una curva cambia de inclinación en cada punto. La recta tangente es la recta que toca a la curva en un punto y tiene justo la inclinación de la curva ahí: esa inclinación es la derivada. La recta normal es la que pasa por el mismo punto pero cruzando en ángulo recto. Todo se arma con un punto y una pendiente.",
+    sintesis: `
+      <section><h3>Qué es la tangente y qué es la normal</h3>
+        <p>Imaginate que caminás por una montaña con forma de curva. En cada punto, el piso tiene una inclinación. La <b>recta tangente</b> es la recta que apoya en ese punto de la curva y sigue esa inclinación, como una regla apoyada que apenas la toca.</p>
+        <p>La <b>recta normal</b> pasa por el mismo punto, pero es <b>perpendicular</b> a la tangente: forma con ella un ángulo recto (como la esquina de una hoja).</p>
+        <p class="tip">Recordá del tema 3: la derivada f′(a) es justamente la pendiente de la tangente en x = a.</p>
+      </section>
+      <section><h3>Cómo se escribe una recta: punto y pendiente</h3>
+        <p>Una recta queda definida si sabés un punto (a; b) y la pendiente m (cuánto sube por cada paso a la derecha). Su ecuación es:</p>
+        <p><span class="formula">y − f(a) = m · (x − a)</span></p>
+        <p>Después despejás y (base 0.7): pasás f(a) sumando al otro lado y distribuís.</p>
+      </section>
+      <section><h3>El método de 4 pasos para la tangente</h3>
+        <p>1) <b>Derivar</b>: calculá f′(x).</p>
+        <p>2) <b>Pendiente</b>: m = f′(a), reemplazando x por el valor a que te dan.</p>
+        <p>3) <b>Punto de tangencia</b>: (a; f(a)). Reemplazás a en la función <b>original</b>, no en la derivada.</p>
+        <p>4) <b>Ecuación</b>: y − f(a) = m·(x − a), y despejás y.</p>
+      </section>
+      <section><h3>La recta normal y por qué −1/m</h3>
+        <p>Dos rectas perpendiculares tienen pendientes que, multiplicadas, dan −1. Por eso, si la tangente tiene pendiente m, la normal tiene pendiente <b>−1/m</b>: se da vuelta la fracción y se cambia el signo.</p>
+        <p>Ejemplo: si m = 8 la normal tiene −1/8. Si m = −8 la normal tiene 1/8. Si m = 2/3 la normal tiene −3/2.</p>
+        <p>La normal pasa por el <b>mismo punto</b> (a; f(a)): <span class="formula">y − f(a) = (−1/m) · (x − a)</span></p>
+        <p class="tip">¿Por qué da −1? Si la tangente sube 1 por cada 2 que avanza (m = 1/2), para ser perpendicular la normal tiene que "girar": baja 2 por cada 1 que avanza (−2). El producto (1/2)·(−2) = −1.</p>
+      </section>
+      <section><h3>Caso especial: m = 0</h3>
+        <p>Si m = 0 la tangente es horizontal: <b>y = f(a)</b>. Entonces la normal es vertical y no tiene pendiente (no se puede dividir por 0): su ecuación es <b>x = a</b>.</p>
+      </section>
+      <section><h3>Ejemplo del final 2: f(x) = (4 − 2x)² en x = 1</h3>
+        <p>1) f′(x) = 8x − 16 (tema 5).</p>
+        <p>2) m = f′(1) = 8 − 16 = <b>−8</b>.</p>
+        <p>3) f(1) = (4 − 2)² = 4. Punto: <b>(1; 4)</b>.</p>
+        <p>4) Tangente: y − 4 = −8·(x − 1) → y = −8x + 8 + 4 → <b>y = −8x + 12</b>.</p>
+        <p>Normal: pendiente 1/8. y − 4 = (1/8)(x − 1) → y = x/8 − 1/8 + 4 → <b>y = x/8 + 31/8</b>.</p>
+      </section>
+      <section><h3>Ejemplo del final 2 (cociente): f(x) = (x − 4)/(x + 2) en x = −1</h3>
+        <p>1) f′(x) = 6/(x + 2)² (tema 4). 2) m = 6/(1)² = <b>6</b>.</p>
+        <p>3) f(−1) = (−5)/(1) = −5. Punto: <b>(−1; −5)</b>.</p>
+        <p>4) Tangente: y + 5 = 6·(x + 1) → <b>y = 6x + 1</b>.</p>
+        <p>Normal: pendiente −1/6. y + 5 = −(1/6)(x + 1) → <b>y = −x/6 − 31/6</b>.</p>
+      </section>
+      <section><h3>Tu último final: f(x) = x³ − x² − 8x + 12 en x = 0</h3>
+        <p>1) f′(x) = 3x² − 2x − 8. 2) m = f′(0) = <b>−8</b>. 3) f(0) = <b>12</b>, punto (0; 12).</p>
+        <p>Tangente: y − 12 = −8·(x − 0) → <b>y = −8x + 12</b>.</p>
+        <p>Normal: pendiente 1/8: y − 12 = (1/8)·x → <b>y = x/8 + 12</b>.</p>
+        <p class="tip">En ese final calculaste bien la pendiente m = −8 pero no escribiste la ecuación de la normal. Pedirla es parte del ejercicio: terminá siempre con la ecuación completa (y = …).</p>
+      </section>`,
+    errores: "<b>Errores típicos:</b> reemplazar a en f′ para hallar el punto (el punto se calcula con f, no con f′); olvidarse de calcular f(a); usar m en vez de −1/m para la normal (o cambiar solo el signo, o solo dar vuelta la fracción); errores de signo al distribuir m·(x − a); parar en la pendiente y no escribir la ecuación (como en el último final); no distinguir el caso m = 0.",
+    videosConcepto: [
+      { titulo: "Ecuación de las rectas Tangente y Normal | Ejemplo 1", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=OlLawWyvdLk", datos: "18 min · 2020 · 2,3 millones de vistas", nota: "Subtema: qué son la tangente y la normal y cómo se escriben sus ecuaciones." },
+      { titulo: "Ecuación de recta tangente y de recta normal a una función, usando Derivada, CON GRÁFICA", canal: "MateFacil", url: "https://www.youtube.com/watch?v=zaREJCoBR5M", datos: "12 min · 2018 · 895 mil vistas", nota: "Subtema: lo mismo, con el gráfico para que se vea la perpendicularidad." },
+    ],
+    videosEjercicios: [
+      { titulo: "Rectas tangente y normal a una curva | Ej. 1", canal: "julioprofe", url: "https://www.youtube.com/watch?v=H3Ydr96kbUA", datos: "8 min · 2010 · 1,9 millones de vistas", nota: "Un ejercicio completo, paso a paso." },
+      { titulo: "Ecuaciones de la recta tangente y normal a la curva en un punto - Ejercicio #1", canal: "Estudia Con Marisol", url: "https://www.youtube.com/watch?v=n0fzH_STt7E", datos: "5 min · 2019 · 16 mil vistas", nota: "Otro ejercicio corto para comparar con tu resolución." },
+    ],
+    grupos: [
+      { titulo: "A. Pendiente y punto de tangencia", nota: "Pasos 1 a 3. Podés escribir fracciones como 1/8", items: [
+        { id: "r1", q: "Con <b>f(x) = x² − 4x + 1</b>, calculá la pendiente de la tangente en x = 1, o sea <b>f′(1)</b>.", tipo: "num", v: -2, pista: "f′(x) = 2x − 4. Reemplazá x = 1.", sol: ["f′(x) = 2x − 4", "f′(1) = 2 − 4 = <b>−2</b>"] },
+        { id: "r2", q: "Con esa misma f, calculá la coordenada y del punto de tangencia: <b>f(1)</b>.", tipo: "num", v: -2, pista: "Reemplazá x = 1 en la función original, no en la derivada.", sol: ["f(1) = 1 − 4 + 1", "= <b>−2</b>. El punto es (1; −2)"] },
+        { id: "r3", q: "Con <b>f(x) = (4 − 2x)²</b> (final 2), ¿cuánto vale f(1)?", tipo: "num", v: 4, pista: "(4 − 2·1)² = 2².", sol: ["(4 − 2)² = 2²", "= <b>4</b>"] },
+        { id: "r4", q: "Con <b>f(x) = (x − 4)/(x + 2)</b> (final 2), ¿cuánto vale f(−1)?", tipo: "num", v: -5, pista: "Arriba: −1 − 4. Abajo: −1 + 2.", sol: ["(−1 − 4)/(−1 + 2) = −5/1", "= <b>−5</b>"] },
+        { id: "r5", q: "Con <b>f(x) = x³ − x² − 8x + 12</b> (último final), calculá <b>f′(0)</b>.", tipo: "num", v: -8, pista: "f′(x) = 3x² − 2x − 8.", sol: ["f′(0) = 0 − 0 − 8", "= <b>−8</b>"] },
+        { id: "r6", q: "Con esa misma f, calculá <b>f(0)</b>.", tipo: "num", v: 12, pista: "Con x = 0 quedan solo los números sueltos.", sol: ["f(0) = 0 − 0 − 0 + 12", "= <b>12</b>"] },
+      ] },
+      { titulo: "B. Ecuación de la tangente", nota: "Escribí y = … como función de x, sin paréntesis", items: [
+        { id: "r7", q: "Hallá la tangente a <b>f(x) = x² − 4x + 1</b> en x = 1. Escribí y = …", tipo: "expr", f: x => -2 * x, sinParentesis: true, pista: "m = −2 y el punto es (1; −2): y + 2 = −2(x − 1).", sol: ["y + 2 = −2(x − 1)", "y = −2x + 2 − 2", "<b>y = −2x</b>"] },
+        { id: "r8", q: "Hallá la tangente a <b>f(x) = x²</b> en x = 3.", tipo: "expr", f: x => 6 * x - 9, sinParentesis: true, pista: "f′ = 2x, m = 6, f(3) = 9.", sol: ["y − 9 = 6(x − 3)", "y = 6x − 18 + 9", "<b>y = 6x − 9</b>"] },
+        { id: "r9", q: "Hallá la tangente a <b>f(x) = x² − 3x</b> en x = 2.", tipo: "expr", f: x => x - 4, sinParentesis: true, pista: "f′ = 2x − 3, m = 1. f(2) = 4 − 6 = −2.", sol: ["y + 2 = 1·(x − 2)", "y = x − 2 − 2", "<b>y = x − 4</b>"] },
+        { id: "r10", q: "Hallá la tangente a <b>f(x) = 2x²</b> en x = 1.", tipo: "expr", f: x => 4 * x - 2, sinParentesis: true, pista: "f′ = 4x, m = 4. f(1) = 2.", sol: ["y − 2 = 4(x − 1)", "y = 4x − 4 + 2", "<b>y = 4x − 2</b>"] },
+      ] },
+      { titulo: "C. Ecuación de la normal", nota: "Pendiente −1/m, mismo punto. Podés escribir x/2 − 5/2", items: [
+        { id: "r11", q: "Hallá la normal a <b>f(x) = x² − 4x + 1</b> en x = 1.", tipo: "expr", f: x => x / 2 - 5 / 2, sinParentesis: true, pista: "m = −2, así que la normal tiene 1/2. Punto (1; −2).", sol: ["y + 2 = (1/2)(x − 1)", "y = x/2 − 1/2 − 2", "<b>y = x/2 − 5/2</b>"] },
+        { id: "r12", q: "Hallá la normal a <b>f(x) = x²</b> en x = 3.", tipo: "expr", f: x => -x / 6 + 19 / 2, sinParentesis: true, pista: "m = 6, normal −1/6. Punto (3; 9).", sol: ["y − 9 = −(1/6)(x − 3)", "y = −x/6 + 1/2 + 9", "<b>y = −x/6 + 19/2</b>"] },
+        { id: "r13", q: "Hallá la normal a <b>f(x) = x² − 3x</b> en x = 2.", tipo: "expr", f: x => -x, sinParentesis: true, pista: "m = 1, normal −1. Punto (2; −2).", sol: ["y + 2 = −1·(x − 2)", "y = −x + 2 − 2", "<b>y = −x</b>"] },
+        { id: "r14", q: "Hallá la normal a <b>f(x) = 2x²</b> en x = 1.", tipo: "expr", f: x => -x / 4 + 9 / 4, sinParentesis: true, pista: "m = 4, normal −1/4. Punto (1; 2).", sol: ["y − 2 = −(1/4)(x − 1)", "y = −x/4 + 1/4 + 2", "<b>y = −x/4 + 9/4</b>"] },
+      ] },
+      { titulo: "D. La pendiente de la normal", nota: "−1/m. Podés escribir decimales (−0.125) o fracciones (−1/8)", items: [
+        { id: "r15", q: "La tangente tiene pendiente <b>m = 8</b>. ¿Qué pendiente tiene la normal?", tipo: "num", v: -0.125, pista: "−1/m con m = 8.", sol: ["−1/8", "= <b>−0,125</b>"] },
+        { id: "r16", q: "La tangente tiene <b>m = 2/3</b>. ¿Qué pendiente tiene la normal?", tipo: "num", v: -1.5, pista: "Das vuelta la fracción y cambiás el signo.", sol: ["−1/(2/3) = −3/2", "= <b>−1,5</b>"] },
+        { id: "r17", q: "La tangente tiene <b>m = −4</b>. ¿Qué pendiente tiene la normal?", tipo: "num", v: 0.25, pista: "−1/(−4): menos con menos da más.", sol: ["−1/(−4) = 1/4", "= <b>0,25</b>"] },
+        { id: "r18", q: "Si en x = a la pendiente de la tangente es <b>m = 0</b>, la recta normal es…", tipo: "mc", ops: ["la recta vertical x = a", "la recta horizontal y = f(a)", "la recta y = 0", "una recta de pendiente −1/0 = 0"], ok: 0, pista: "La tangente es horizontal; la perpendicular a una horizontal es vertical.", sol: ["Tangente: y = f(a) (horizontal)", "Normal: perpendicular, o sea vertical: <b>x = a</b>"] },
+        { id: "r19", q: "Dos rectas perpendiculares con pendientes m₁ y m₂ cumplen que m₁ · m₂ vale…", tipo: "mc", ops: ["−1", "1", "0", "2"], ok: 0, pista: "Por eso la normal tiene −1/m.", sol: ["m₂ = −1/m₁, entonces m₁·m₂ = <b>−1</b>"] },
+      ] },
+      { titulo: "E. Los ejemplos del final, completos", nota: "Hacé los 4 pasos en papel y escribí cada ecuación", items: [
+        { id: "r20", q: "<b>(Final 2, ej. a)</b> Tangente a f(x) = (4 − 2x)² en x = 1.", tipo: "expr", f: x => -8 * x + 12, sinParentesis: true, pista: "f′ = 8x − 16, m = −8, f(1) = 4.", sol: ["y − 4 = −8(x − 1)", "<b>y = −8x + 12</b>"] },
+        { id: "r21", q: "<b>(Final 2, ej. a)</b> Normal a f(x) = (4 − 2x)² en x = 1.", tipo: "expr", f: x => x / 8 + 31 / 8, sinParentesis: true, pista: "Pendiente 1/8 por el mismo punto (1; 4).", sol: ["y − 4 = (1/8)(x − 1)", "y = x/8 − 1/8 + 4", "<b>y = x/8 + 31/8</b>"] },
+        { id: "r22", q: "<b>(Final 2, ej. b)</b> Tangente a f(x) = (x − 4)/(x + 2) en x = −1.", tipo: "expr", f: x => 6 * x + 1, sinParentesis: true, pista: "f′ = 6/(x + 2)², m = 6, f(−1) = −5.", sol: ["y + 5 = 6(x + 1)", "<b>y = 6x + 1</b>"] },
+        { id: "r23", q: "<b>(Final 2, ej. b)</b> Normal a f(x) = (x − 4)/(x + 2) en x = −1.", tipo: "expr", f: x => -x / 6 - 31 / 6, sinParentesis: true, pista: "Pendiente −1/6 por el punto (−1; −5).", sol: ["y + 5 = −(1/6)(x + 1)", "y = −x/6 − 1/6 − 5", "<b>y = −x/6 − 31/6</b>"] },
+        { id: "r24", q: "<b>(Último final)</b> Tangente a f(x) = x³ − x² − 8x + 12 en x = 0.", tipo: "expr", f: x => -8 * x + 12, sinParentesis: true, pista: "m = f′(0) = −8 y f(0) = 12.", sol: ["y − 12 = −8(x − 0)", "<b>y = −8x + 12</b>"] },
+        { id: "r25", q: "<b>(Último final)</b> Normal a f(x) = x³ − x² − 8x + 12 en x = 0. ¡La que faltó escribir!", tipo: "expr", f: x => x / 8 + 12, sinParentesis: true, pista: "Pendiente 1/8 por el punto (0; 12).", sol: ["y − 12 = (1/8)(x − 0)", "<b>y = x/8 + 12</b>"] },
+      ] },
+    ],
+    puedo: [
+      "Explico con mis palabras qué son la tangente y la normal.",
+      "Aplico los 4 pasos: f′(x), m = f′(a), punto (a; f(a)) y y − f(a) = m(x − a).",
+      "Calculo la pendiente de la normal como −1/m y escribo su ecuación.",
+      "Sé qué pasa cuando m = 0: tangente y = f(a), normal x = a.",
+      "Resuelvo completos los ejemplos del final y del último final.",
+    ],
+    explicar: [
+      { id: "e601", q: "¿Qué son la recta tangente y la recta normal a una curva en un punto?", modelo: "La tangente es la recta que toca la curva en ese punto y tiene su misma inclinación; su pendiente es la derivada f′(a). La normal pasa por el mismo punto pero es perpendicular a la tangente." },
+      { id: "e602", q: "Explicá los 4 pasos para hallar la tangente.", modelo: "Primero derivo f′(x). Segundo calculo la pendiente m = f′(a). Tercero hallo el punto (a; f(a)) con la función original. Cuarto escribo y − f(a) = m(x − a) y despejo y." },
+      { id: "e603", q: "¿Por qué la pendiente de la normal es −1/m y qué pasa si m = 0?", modelo: "Porque dos rectas perpendiculares tienen pendientes cuyo producto es −1. Si m = 0 la tangente es horizontal (y = f(a)) y la normal es vertical, de ecuación x = a, que no tiene pendiente." },
+    ],
+  },
+  t07: {
+    usaEn: "Clase 4, actividades 2 a 4 de los apuntes: te dan la pendiente (o una recta paralela o perpendicular) y te piden el punto de tangencia, o te piden hallar un parámetro de la función.",
+    antes: "el tema 6 (tangente y normal), el tema 3 (derivadas) y la base 0.7 (resolver ecuaciones).",
+    objetivos: [
+      "Entender que ahora la pendiente m es un dato y lo que buscás es x.",
+      "Traducir «paralela», «perpendicular» y «horizontal» a un valor de m.",
+      "Resolver f′(x) = m y hallar el punto de tangencia (x; f(x)).",
+      "Manejar los casos con dos soluciones y los problemas con parámetros (a, b, c).",
+    ],
+    idea: "En el tema 6 te daban x y calculabas la pendiente. Acá es al revés: te dan la pendiente m y tenés que averiguar en qué x la curva tiene esa inclinación. Como la pendiente es la derivada, hay que resolver la ecuación f′(x) = m (la ecuación de la base 0.7).",
+    sintesis: `
+      <section><h3>El problema al revés</h3>
+        <p>Antes: dado x = a, calculabas m = f′(a). Ahora: dado m, buscás x resolviendo <span class="formula">f′(x) = m</span>.</p>
+        <p>Una vez que tenés x, el punto de tangencia es (x; f(x)) y, si hace falta, la ecuación de la tangente sale con los 4 pasos del tema 6.</p>
+      </section>
+      <section><h3>Traducir el enunciado a una pendiente m</h3>
+        <p>• «Tangente <b>paralela</b> a y = 14x − 2» → las paralelas tienen la misma pendiente: <b>m = 14</b>.</p>
+        <p>• «Tangente <b>perpendicular</b> a y = 2x + 1» → <b>m = −1/2</b> (−1 dividido la pendiente de la otra).</p>
+        <p>• «Tangente <b>horizontal</b>» (o paralela al eje x) → <b>m = 0</b>.</p>
+        <p class="tip">La pendiente de una recta escrita como y = mx + b es el número que acompaña a la x. En y = 14x − 2 es 14; el −2 no influye.</p>
+      </section>
+      <section><h3>Ejemplo 1: f(x) = x² con pendiente m = 4</h3>
+        <p>f′(x) = 2x. Planteo 2x = 4 → <b>x = 2</b>. Punto: f(2) = 4, o sea <b>(2; 4)</b>.</p>
+      </section>
+      <section><h3>Ejemplo 2: f(x) = x² − 3x + 1, tangente paralela a y = 5x − 2</h3>
+        <p>Paralela → m = 5. f′(x) = 2x − 3. Planteo 2x − 3 = 5 → 2x = 8 → <b>x = 4</b>.</p>
+        <p>f(4) = 16 − 12 + 1 = 5. Punto: <b>(4; 5)</b>.</p>
+      </section>
+      <section><h3>Ejemplo 3: tangente horizontal</h3>
+        <p>f(x) = x² − 6x + 5. Horizontal → m = 0. f′(x) = 2x − 6 = 0 → <b>x = 3</b>. Es el vértice de la parábola, donde la curva deja de bajar y empieza a subir.</p>
+      </section>
+      <section><h3>Cuando hay dos soluciones</h3>
+        <p>f(x) = x³ − 12x, tangente paralela a y = 15x + 7. m = 15. f′(x) = 3x² − 12 = 15 → 3x² = 27 → x² = 9 → <b>x = 3 o x = −3</b>.</p>
+        <p>Hay <b>dos</b> puntos: en x = 3, f(3) = 27 − 36 = −9 → (3; −9). En x = −3, f(−3) = −27 + 36 = 9 → (−3; 9).</p>
+        <p>Tangente en x = 3: y + 9 = 15(x − 3) → <b>y = 15x − 54</b>.</p>
+        <p class="tip">Cuando aparece x² = 9, no te olvides del ±: tanto 3 como −3 lo cumplen. Después revisá si el enunciado te pide una sola.</p>
+      </section>
+      <section><h3>Problemas con parámetros (a, b, c)</h3>
+        <p>Si la función tiene una letra desconocida, el dato de la tangente te da una ecuación para encontrarla.</p>
+        <p><b>Ejemplo:</b> f(x) = ax² + 3x tiene tangente en x = 1 de pendiente 7. f′(x) = 2ax + 3, f′(1) = 2a + 3 = 7 → <b>a = 2</b>.</p>
+        <p><b>Ejemplo:</b> f(x) = x² + bx tiene en x = 2 una tangente paralela a y = 3x. f′(2) = 4 + b = 3 → <b>b = −1</b>.</p>
+        <p><b>Dos parámetros:</b> f(x) = x² + bx + c pasa por (1; 2) y su tangente en x = 1 tiene pendiente 3. De la pendiente: f′(1) = 2 + b = 3 → b = 1. De que pasa por (1; 2): f(1) = 1 + b + c = 2 → 1 + 1 + c = 2 → <b>c = 0</b>.</p>
+      </section>`,
+    errores: "<b>Errores típicos:</b> usar la pendiente de la recta dada sin traducirla bien (en la perpendicular hay que usar −1/m); confundir el término independiente (−2 en y = 14x − 2) con la pendiente; reemplazar m en f en lugar de en f′; olvidarse del ± al resolver x² = número; hallar x y olvidarse de calcular la coordenada y con f(x); en los parámetros, olvidarse de usar el dato del punto cuando hay dos letras.",
+    videosConcepto: [
+      { titulo: "Problema de la recta tangente", canal: "Análisis Matemático UNLaM", url: "https://www.youtube.com/watch?v=vIYw7dVlmus", datos: "10 min · 2020 · 17 mil vistas", nota: "Subtema: la idea del problema de la tangente, con la mirada de tu cátedra." },
+      { titulo: "Ecuación de una recta tangente paralela a otra recta dada", canal: "Ronny Online", url: "https://www.youtube.com/watch?v=Vq2e8CBwtRo", datos: "6 min · 2020 · 87 mil vistas", nota: "Subtema: tangente paralela a otra recta (m igual)." },
+    ],
+    videosEjercicios: [
+      { titulo: "Ecuación de la recta tangente dada la pendiente: punto en el que es tangente", canal: "Mates Desde Casa", url: "https://www.youtube.com/watch?v=uI_5LXCnWuA", datos: "12 min · 2020 · 102 vistas", nota: "Un ejercicio completo de buscar el punto de tangencia." },
+      { titulo: "Recta tangente a una curva dada la pendiente (2)", canal: "Mundo Liceo", url: "https://www.youtube.com/watch?v=fM-0sSKQXps", datos: "6 min · 2021 · 735 vistas", nota: "Otro ejercicio corto para practicar." },
+    ],
+    grupos: [
+      { titulo: "A. Hallar x dada la pendiente", nota: "Resolvé f′(x) = m", items: [
+        { id: "i1", q: "Con <b>f(x) = x²</b>, ¿en qué x la pendiente de la tangente es <b>4</b>?", tipo: "num", v: 2, pista: "f′(x) = 2x. Planteá 2x = 4.", sol: ["2x = 4", "<b>x = 2</b>"] },
+        { id: "i2", q: "Con <b>f(x) = 3x²</b>, ¿en qué x la pendiente es <b>12</b>?", tipo: "num", v: 2, pista: "f′(x) = 6x = 12.", sol: ["6x = 12", "<b>x = 2</b>"] },
+        { id: "i3", q: "Con <b>f(x) = x² − 6x + 5</b>, ¿en qué x la tangente es horizontal?", tipo: "num", v: 3, pista: "Horizontal es m = 0. f′(x) = 2x − 6.", sol: ["2x − 6 = 0", "<b>x = 3</b> (el vértice)"] },
+        { id: "i4", q: "Con <b>f(x) = x² + x</b>, ¿en qué x la pendiente es <b>7</b>?", tipo: "num", v: 3, pista: "f′(x) = 2x + 1 = 7.", sol: ["2x + 1 = 7 → 2x = 6", "<b>x = 3</b>"] },
+        { id: "i5", q: "Con <b>f(x) = 2x² − 4x</b>, ¿en qué x la pendiente es <b>8</b>?", tipo: "num", v: 3, pista: "f′(x) = 4x − 4 = 8.", sol: ["4x − 4 = 8 → 4x = 12", "<b>x = 3</b>"] },
+      ] },
+      { titulo: "B. Traducir el enunciado a una pendiente", nota: "Paralela, perpendicular u horizontal", items: [
+        { id: "i6", q: "«Tangente <b>paralela a y = 14x − 2</b>». La pendiente que buscás es…", tipo: "mc", ops: ["m = 14", "m = −2", "m = −1/14", "m = 2"], ok: 0, pista: "Paralelas: misma pendiente. La pendiente es lo que acompaña a la x.", sol: ["Paralela: misma pendiente", "<b>m = 14</b>"] },
+        { id: "i7", q: "«Tangente <b>perpendicular a y = 2x + 1</b>». La pendiente que buscás es…", tipo: "mc", ops: ["m = −1/2", "m = 2", "m = 1/2", "m = −2"], ok: 0, pista: "Perpendicular: −1 dividido la pendiente dada.", sol: ["−1/2", "<b>m = −1/2</b>"] },
+        { id: "i8", q: "«Tangente <b>horizontal</b>». La pendiente es…", tipo: "mc", ops: ["m = 0", "m no existe", "m = 1", "m = −1"], ok: 0, pista: "Una recta horizontal no sube ni baja.", sol: ["Una horizontal no se inclina", "<b>m = 0</b>"] },
+        { id: "i9", q: "«Tangente <b>perpendicular a y = 4x − 3</b>». ¿Cuánto vale m?", tipo: "num", v: -0.25, pista: "−1/4. Podés escribir −0.25 o −1/4.", sol: ["−1/4", "<b>m = −0,25</b>"] },
+        { id: "i10", q: "«Tangente <b>paralela a y = −3x + 5</b>». ¿Cuánto vale m?", tipo: "num", v: -3, pista: "Misma pendiente, con su signo.", sol: ["<b>m = −3</b>"] },
+        { id: "i11", q: "«Tangente <b>perpendicular a y = −x/5 + 1</b>». ¿Cuánto vale m?", tipo: "num", v: 5, pista: "La otra pendiente es −1/5. −1/(−1/5) = ?", sol: ["−1/(−1/5) = 5", "<b>m = 5</b>"] },
+      ] },
+      { titulo: "C. El punto y la ecuación de la tangente", nota: "Primero x, después f(x). Escribí y = …", items: [
+        { id: "i12", q: "Con <b>f(x) = x²</b> y m = 4 (x = 2), ¿cuál es la coordenada y del punto de tangencia?", tipo: "num", v: 4, pista: "f(2) = 2².", sol: ["f(2) = 4", "El punto es (2; 4): <b>y = 4</b>"] },
+        { id: "i13", q: "Con <b>f(x) = x² − 3x + 1</b> y tangente paralela a y = 5x − 2, resulta x = 4. ¿Cuánto vale <b>f(4)</b>?", tipo: "num", v: 5, pista: "16 − 12 + 1.", sol: ["f(4) = 16 − 12 + 1", "= <b>5</b>. El punto es (4; 5)"] },
+        { id: "i14", q: "Con <b>f(x) = x² − 6x + 5</b> y tangente horizontal (x = 3), ¿cuánto vale <b>f(3)</b>?", tipo: "num", v: -4, pista: "9 − 18 + 5.", sol: ["f(3) = 9 − 18 + 5", "= <b>−4</b>. El punto es (3; −4)"] },
+        { id: "i15", q: "Escribí la tangente a <b>f(x) = x²</b> en el punto donde m = 4 (x = 2).", tipo: "expr", f: x => 4 * x - 4, sinParentesis: true, pista: "Punto (2; 4), m = 4: y − 4 = 4(x − 2).", sol: ["y − 4 = 4(x − 2)", "<b>y = 4x − 4</b>"] },
+        { id: "i16", q: "Escribí la tangente horizontal a <b>f(x) = x² − 6x + 5</b> (en x = 3).", tipo: "expr", f: x => -4 + 0 * x, sinParentesis: true, pista: "m = 0 y el punto es (3; −4): la recta es y = f(3).", sol: ["y + 4 = 0·(x − 3)", "<b>y = −4</b>"] },
+        { id: "i17", q: "Escribí la tangente a <b>f(x) = x³ − 12x</b> en x = 3 (paralela a y = 15x + 7).", tipo: "expr", f: x => 15 * x - 54, sinParentesis: true, pista: "Punto (3; −9), m = 15: y + 9 = 15(x − 3).", sol: ["y + 9 = 15(x − 3)", "y = 15x − 45 − 9", "<b>y = 15x − 54</b>"] },
+      ] },
+      { titulo: "D. Hallar un parámetro", nota: "La letra desconocida se despeja con la condición", items: [
+        { id: "i18", q: "<b>f(x) = ax² + 3x</b> tiene en x = 1 una tangente de pendiente 7. ¿Cuánto vale <b>a</b>?", tipo: "num", v: 2, pista: "f′(x) = 2ax + 3. Planteá f′(1) = 7.", sol: ["2a + 3 = 7 → 2a = 4", "<b>a = 2</b>"] },
+        { id: "i19", q: "<b>f(x) = x² + bx</b> tiene en x = 2 una tangente paralela a y = 3x. ¿Cuánto vale <b>b</b>?", tipo: "num", v: -1, pista: "m = 3. f′(x) = 2x + b, f′(2) = 4 + b.", sol: ["4 + b = 3", "<b>b = −1</b>"] },
+        { id: "i20", q: "<b>f(x) = x² + bx + c</b> pasa por (1; 2) y su tangente en x = 1 tiene pendiente 3. ¿Cuánto vale <b>b</b>?", tipo: "num", v: 1, pista: "Usá la pendiente: f′(1) = 2 + b = 3.", sol: ["2 + b = 3", "<b>b = 1</b>"] },
+        { id: "i21", q: "Con ese b = 1, ¿cuánto vale <b>c</b>? (usá que f(1) = 2)", tipo: "num", v: 0, pista: "f(1) = 1 + b + c = 2.", sol: ["1 + 1 + c = 2", "<b>c = 0</b>"] },
+        { id: "i22", q: "<b>f(x) = x² + bx</b> tiene tangente horizontal en x = 3. ¿Cuánto vale <b>b</b>?", tipo: "num", v: -6, pista: "f′(3) = 6 + b = 0.", sol: ["6 + b = 0", "<b>b = −6</b>"] },
+      ] },
+      { titulo: "E. Cuando hay dos soluciones", nota: "Resolvé x² = número y quedate con lo que pide el enunciado", items: [
+        { id: "i23", q: "Con <b>f(x) = x³ − 12x</b> y tangente paralela a y = 15x + 7, hay dos puntos. Dá el valor <b>positivo</b> de x.", tipo: "num", v: 3, pista: "3x² − 12 = 15 → x² = 9.", sol: ["3x² = 27 → x² = 9", "x = ±3. El positivo: <b>x = 3</b>"] },
+        { id: "i24", q: "Con la misma función, dá el valor <b>negativo</b> de x.", tipo: "num", v: -3, pista: "x² = 9 también se cumple con el negativo.", sol: ["<b>x = −3</b>"] },
+        { id: "i25", q: "Con la misma función, ¿cuánto vale <b>f(−3)</b>?", tipo: "num", v: 9, pista: "(−3)³ − 12·(−3) = −27 + 36.", sol: ["−27 + 36", "= <b>9</b>. El punto es (−3; 9)"] },
+        { id: "i26", q: "Con <b>f(x) = x³ − 3x</b> y tangente horizontal, dá el valor <b>positivo</b> de x.", tipo: "num", v: 1, pista: "f′(x) = 3x² − 3 = 0 → x² = 1.", sol: ["3x² = 3 → x² = 1", "x = ±1. El positivo: <b>x = 1</b>"] },
+        { id: "i27", q: "Con <b>f(x) = x³</b> y pendiente 12, dá el valor <b>positivo</b> de x.", tipo: "num", v: 2, pista: "3x² = 12 → x² = 4.", sol: ["x² = 4", "x = ±2. El positivo: <b>x = 2</b>"] },
+      ] },
+    ],
+    puedo: [
+      "Entiendo que ahora m es el dato y x es la incógnita: f′(x) = m.",
+      "Traduzco paralela, perpendicular y horizontal a un valor de m.",
+      "Hallo el punto de tangencia (x; f(x)) y la ecuación de la tangente.",
+      "Resuelvo los casos de dos soluciones y de parámetros.",
+    ],
+    explicar: [
+      { id: "e701", q: "¿Qué cambia entre el tema 6 y este tipo de problema?", modelo: "En el tema 6 me daban x y calculaba la pendiente. Acá me dan la pendiente y busco x, así que resuelvo la ecuación f′(x) = m. Después calculo f(x) para tener el punto." },
+      { id: "e702", q: "¿Cómo traduzco «paralela» y «perpendicular» a una pendiente?", modelo: "Si la tangente es paralela a una recta, tiene su misma pendiente. Si es perpendicular, la pendiente es −1 dividido la de esa recta. Y si es horizontal, la pendiente es 0." },
+      { id: "e703", q: "¿Cómo se hallan parámetros como a, b o c?", modelo: "Uso las condiciones del enunciado: la pendiente me da una ecuación con f′, y si la curva pasa por un punto, reemplazo ese punto en f. Con cada condición despejo una letra." },
+    ],
+  },
   s3: {
     simulacro: true,
     instrucciones: "Resolvelo en papel, sin apuntes y con el reloj de 60 minutos. Recién al terminar cargá tus resultados abajo para corregirlos, y después mirá la resolución de cada ejercicio. Anotá el puntaje en la hoja Simulacros del Excel (fila Simulacro 3).",
