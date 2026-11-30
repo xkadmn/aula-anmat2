@@ -1126,7 +1126,7 @@ const CONTENIDO = {
     objetivos: [
       "Explicar qué es la derivada con tus palabras: la pendiente de la recta tangente en un punto.",
       "Calcular una derivada por definición, con el límite del cociente incremental.",
-      "Derivar con la tabla: constante, kx, k·xⁿ, sen, cos, tg, ln y eˣ.",
+      "Derivar con la tabla: constante, kx, k·xⁿ, sen, cos, tg, ln, eˣ, aˣ y logₐ x.",
       "Evaluar la derivada en un punto, que es la pendiente que necesita el Ej. 2.",
     ],
     idea: "La derivada de f en un punto es un solo número: cuánto sube la curva por cada unidad que avanzás, justo en ese punto. Es lo mismo que el velocímetro de un auto: no te dice cuánto recorriste, te dice qué tan rápido cambia tu posición en este instante. La tabla de derivadas te ahorra hacer el límite cada vez.",
@@ -1220,7 +1220,7 @@ const CONTENIDO = {
       "Evalúo f′(x) en un punto sin errores de signo.",
     ],
     explicar: [
-      { id: "e301", q: "¿Qué es la derivada de una función en un punto?", modelo: "Es la pendiente de la recta tangente a la curva en ese punto: cuánto sube la función por cada unidad que avanza justo ahí. Sale de achicar una secante hasta que queda tocando la curva en un solo punto." },
+      { id: "e301", q: "¿Qué es la derivada de una función en un punto?", modelo: "Es la pendiente de la recta tangente a la curva en ese punto: cuánto sube la función por cada unidad que avanza justo ahí. Sale de achicar una secante hasta que queda con la misma inclinación que la curva en ese punto (es el límite de las secantes)." },
       { id: "e302", q: "¿Cómo se deriva k·xⁿ y por qué sirve la tabla?", modelo: "Se baja el exponente multiplicando y se le resta 1: k·n·xⁿ⁻¹. La tabla sirve porque resume el resultado del límite de la definición, así no hay que repetirlo cada vez." },
       { id: "e303", q: "¿Por qué la derivada de un número solo es 0?", modelo: "Porque una constante no cambia: su gráfica es una recta horizontal, con pendiente 0 en todos los puntos." },
     ],
@@ -1408,10 +1408,10 @@ const CONTENIDO = {
       "Obtener la pendiente de la normal como −1/m y manejar el caso m = 0.",
       "Resolver completos los ejemplos del final y del último final.",
     ],
-    idea: "Una curva cambia de inclinación en cada punto. La recta tangente es la recta que toca a la curva en un punto y tiene justo la inclinación de la curva ahí: esa inclinación es la derivada. La recta normal es la que pasa por el mismo punto pero cruzando en ángulo recto. Todo se arma con un punto y una pendiente.",
+    idea: "Una curva cambia de inclinación en cada punto. La recta tangente es la recta que pasa por un punto de la curva y tiene justo la inclinación de la curva ahí: esa inclinación es la derivada. La recta normal es la que pasa por el mismo punto pero cruzando en ángulo recto. Todo se arma con un punto y una pendiente.",
     sintesis: `
       <section><h3>Qué es la tangente y qué es la normal</h3>
-        <p>Imaginate que caminás por una montaña con forma de curva. En cada punto, el piso tiene una inclinación. La <b>recta tangente</b> es la recta que apoya en ese punto de la curva y sigue esa inclinación, como una regla apoyada que sigue esa inclinación en ese punto (puede cortar la curva en otros puntos).</p>
+        <p>Imaginate que caminás por una montaña con forma de curva. En cada punto, el piso tiene una inclinación. La <b>recta tangente</b> es la recta que apoya en ese punto de la curva y sigue esa inclinación, como una regla apoyada en ese punto (puede cortar la curva en otros puntos).</p>
         <p>La <b>recta normal</b> pasa por el mismo punto, pero es <b>perpendicular</b> a la tangente: forma con ella un ángulo recto (como la esquina de una hoja).</p>
         <p class="tip">Recordá del tema 3: la derivada f′(a) es justamente la pendiente de la tangente en x = a.</p>
       </section>
@@ -1510,7 +1510,7 @@ const CONTENIDO = {
       "Resuelvo completos los ejemplos del final y del último final.",
     ],
     explicar: [
-      { id: "e601", q: "¿Qué son la recta tangente y la recta normal a una curva en un punto?", modelo: "La tangente es la recta que toca la curva en ese punto y tiene su misma inclinación; su pendiente es la derivada f′(a). La normal pasa por el mismo punto pero es perpendicular a la tangente." },
+      { id: "e601", q: "¿Qué son la recta tangente y la recta normal a una curva en un punto?", modelo: "La tangente es la recta que pasa por ese punto y tiene la misma inclinación que la curva ahí (puede cortarla en otros puntos); su pendiente es la derivada f′(a). La normal pasa por el mismo punto pero es perpendicular a la tangente." },
       { id: "e602", q: "Explicá los 4 pasos para hallar la tangente.", modelo: "Primero derivo f′(x). Segundo calculo la pendiente m = f′(a). Tercero hallo el punto (a; f(a)) con la función original. Cuarto escribo y − f(a) = m(x − a) y despejo y." },
       { id: "e603", q: "¿Por qué la pendiente de la normal es −1/m y qué pasa si m = 0?", modelo: "Porque dos rectas perpendiculares tienen pendientes cuyo producto es −1. Si m = 0 la tangente es horizontal (y = f(a)) y la normal es vertical, de ecuación x = a, que no tiene pendiente." },
     ],
@@ -2012,7 +2012,7 @@ const CONTENIDO = {
         <p><span class="formula">u·v = ∫u′·v dx + ∫u·v′ dx</span></p>
         <p>Pasá un término para el otro lado y usá que u′dx = du y v′dx = dv. Queda la <b>fórmula de integración por partes</b>:</p>
         <p><span class="formula">∫ u·dv = u·v − ∫ v·du</span></p>
-        <p class="tip">No hace falta que la deduzcas en el examen: alcanza con que te acuerdes de ella. Pensala como "u por v, menos la integral de v por du".</p>
+        <p class="tip">No hace falta que la deduzcas en el examen: alcanza con que te acordés de ella. Pensala como "u por v, menos la integral de v por du".</p>
       </section>
       <section><h3>Qué es cada letra y cómo se encuentra cada dato</h3>
         <p>Tenés una integral que es un <b>producto de dos factores</b>. Tu cátedra lo ordena así:</p>
@@ -2160,7 +2160,7 @@ const CONTENIDO = {
         <p><b>∫x·eˣ dx.</b> Producto de polinomio por exponencial: partes, con u = x y dv = eˣ dx → <span class="formula">eˣ(x − 1) + C</span>.</p>
       </section>
       <section><h3>Cuando te piden el área entre a y b</h3>
-        <p>Cuando te piden el área o la integral entre dos números a y b, calculás F(b) − F(a) con F una primitiva (se explica en el tema 13). Primero elegís el método para hallar F, y después evaluás. Pasa en algunos ejercicios de abajo (m14, m19 y m22).</p>
+        <p>Cuando te piden el área o la integral entre dos números a y b, calculás F(b) − F(a) con F una primitiva (se explica en el tema 13). Primero elegís el método para hallar F, y después evaluás. Pasa en algunos ejercicios de abajo (m14, m16, m17, m19, m21 y m22).</p>
       </section>
       <section><h3>Siempre se verifica derivando</h3>
         <p>Cualquiera sea el método, derivás tu resultado y tiene que volver la función de adentro de la integral. Si no vuelve, revisá.</p>
@@ -2323,8 +2323,8 @@ const CONTENIDO = {
       { titulo: "E. Los del final", nota: "El Ej. 4 del final 2 y el del último final", items: [
         { id: "w19", q: "Desarrollá <b>−(x − 2)(x + 3)</b> (el del final 2).", tipo: "expr", f: x => -x * x - x + 6, sinParentesis: true, pista: "(x − 2)(x + 3) = x² + x − 6. Después cambiá todos los signos.", sol: ["(x − 2)(x + 3) = x² + 3x − 2x − 6 = x² + x − 6", "<b>−x² − x + 6</b>"] },
         { id: "w20", q: "Escribí una primitiva de <b>−x² − x + 6</b> (podés escribir + C al final o no).", tipo: "expr", f: x => -(x ** 3) / 3 - x * x / 2 + 6 * x, salvoConstante: true, pista: "−x² → −x³/3, −x → −x²/2, 6 → 6x.", sol: ["<b>F(x) = −x³/3 − x²/2 + 6x</b>"] },
-        { id: "w21", q: "Calculá <b>∫₋₃² −(x − 2)(x + 3) dx</b> (entre las dos raíces de la parábola). Podés escribir 125/6.", tipo: "num", v: 125 / 6, tol: 0.005, pista: "F(2) = −8/3 − 2 + 12 = 22/3. F(−3) = 9 − 9/2 − 18 = −27/2. Se restan.", sol: ["F(2) = 22/3", "F(−3) = −27/2", "22/3 − (−27/2) = 44/6 + 81/6 = <b>125/6</b>"] },
-        { id: "w22", q: "Calculá <b>∫₋₂³ −(x − 2)(x + 3) dx</b>. Podés escribir 95/6.", tipo: "num", v: 95 / 6, tol: 0.005, pista: "Con F(x) = −x³/3 − x²/2 + 6x. F(3) = 9/2 y F(−2) = −34/3.", sol: ["F(3) = −9 − 9/2 + 18 = 9/2", "F(−2) = 8/3 − 2 − 12 = −34/3", "9/2 + 34/3 = 27/6 + 68/6 = <b>95/6</b>"] },
+        { id: "w21", q: "Calculá <b>∫₋₃² −(x − 2)(x + 3) dx</b> (variante de práctica, entre las dos raíces de la parábola). Podés escribir 125/6.", tipo: "num", v: 125 / 6, tol: 0.005, pista: "F(2) = −8/3 − 2 + 12 = 22/3. F(−3) = 9 − 9/2 − 18 = −27/2. Se restan.", sol: ["F(2) = 22/3", "F(−3) = −27/2", "22/3 − (−27/2) = 44/6 + 81/6 = <b>125/6</b>"] },
+        { id: "w22", q: "Calculá <b>∫₋₂³ −(x − 2)(x + 3) dx</b>. (el del final 2, ej2.jpeg) Podés escribir 95/6.", tipo: "num", v: 95 / 6, tol: 0.005, pista: "Con F(x) = −x³/3 − x²/2 + 6x. F(3) = 9/2 y F(−2) = −34/3.", sol: ["F(3) = −9 − 9/2 + 18 = 9/2", "F(−2) = 8/3 − 2 − 12 = −34/3", "9/2 + 34/3 = 27/6 + 68/6 = <b>95/6</b>"] },
         { id: "w23", q: "Con <b>F(x) = x⁴/4 − x³/3 − 4x² + 12x</b>, calculá <b>F(3)</b> (el valor que faltó en el último final). Podés escribir 45/4.", tipo: "num", v: 45 / 4, tol: 0.005, pista: "81/4 − 27/3 − 4·9 + 12·3 = 81/4 − 9 − 36 + 36.", sol: ["81/4 − 9 − 36 + 36 = 81/4 − 9", "= 81/4 − 36/4 = <b>45/4</b>"] },
         { id: "w24", q: "Con la misma F, calculá <b>F(−3)</b>. Podés escribir −171/4.", tipo: "num", v: -171 / 4, tol: 0.005, pista: "(−3)⁴ = 81 y (−3)³ = −27; −x³/3 con x = −3 da +9. 12·(−3) = −36.", sol: ["81/4 − (−27)/3 − 4·9 + 12·(−3)", "= 81/4 + 9 − 36 − 36 = 81/4 − 63", "= <b>−171/4</b>"] },
         { id: "w25", q: "Calculá <b>∫₋₃³ (x³ − x² − 8x + 12) dx</b> (último final).", tipo: "num", v: 54, pista: "F(3) − F(−3) = 45/4 − (−171/4).", sol: ["45/4 + 171/4 = 216/4", "<b>54</b>"] },
@@ -2699,7 +2699,7 @@ const CONTENIDO = {
       "Armar la tabla de signos de f′ y clasificar cada punto crítico como máximo, mínimo o ninguno.",
       "Calcular la altura f en cada punto crítico y escribir la conclusión completa.",
     ],
-    idea: "La derivada f′(x) es la pendiente de la curva en cada punto. Si la pendiente es positiva, la curva sube; si es negativa, baja. Los lugares donde pasa de subir a bajar (la cima de una montaña) o de bajar a subir (el fondo de un valle) son los máximos y mínimos, y ahí la pendiente es 0 o la derivada no existe (en un polinomio, siempre es 0). Entonces: buscás dónde f′ = 0 y mirás cómo cambia el signo alrededor.",
+    idea: "La derivada f′(x) es la pendiente de la curva en cada punto. Si la pendiente es positiva, la curva sube; si es negativa, baja. Los lugares donde pasa de subir a bajar (la cima de una montaña) o de bajar a subir (el fondo de un valle) son los máximos y mínimos, y ahí la pendiente es 0 o la derivada no existe (en un polinomio f′ siempre existe, así que en un extremo vale 0). Entonces: buscás dónde f′ = 0 y mirás cómo cambia el signo alrededor.",
     sintesis: `
       <section><h3>1) f′ es la pendiente: te dice si la curva sube o baja</h3>
         <p>Imaginá que caminás por la gráfica de izquierda a derecha, como si fuera un camino de montaña. La <b>pendiente</b> te dice qué tan empinado es el camino en ese punto, y la derivada f′(x) es justamente ese número.</p>
@@ -3865,7 +3865,7 @@ const CONTENIDO = {
               <p>Área = ∫ de 0 a 1 de [(−8x + 12) − (x³ − x² − 8x + 12)] dx = ∫ de 0 a 1 de (x² − x³) dx = [x³/3 − x⁴/4] de 0 a 1 = 1/3 − 1/4 = <b>1/12</b>.</p>` },
     ],
     grupos: [
-      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como -8x+12; la integral: podés escribir + C al final o no", items: [
+      { titulo: "Cargá tus resultados", nota: "Con π escribí pi; las ecuaciones como 5x-4; la integral: podés escribir + C al final o no", items: [
         { id: "s3a", q: "Ej. 1: amplitud de g(x) = 3·cos(2x − π/3)", tipo: "num", v: 3, pista: "|A|.", sol: ["Amplitud = <b>3</b>"] },
         { id: "s3b", q: "Ej. 1: período", tipo: "num", v: Math.PI, conPi: true, pista: "2π/|B| con B = 2.", sol: ["2π/2 = <b>π</b>"] },
         { id: "s3c", q: "Ej. 1: desfase", tipo: "num", v: Math.PI / 6, conPi: true, pista: "−C/B con C = −π/3 y B = 2.", sol: ["−(−π/3)/2 = <b>π/6</b>"] },
@@ -4284,15 +4284,15 @@ function comprobar(c, s, id) {
   } else if (it.tipo === "num") {
     const raw = document.getElementById("in-" + id).value;
     const v = evaluar(raw);
-    if (v === null) { fb.hidden = false; fb.className = "fb mal"; fb.textContent = "No pude leer esa respuesta. Escribí un número o una expresión con pi, por ejemplo 2pi/3."; return; }
+    if (v === null) { fb.hidden = false; fb.className = "fb mal"; fb.textContent = "No pude leer esa respuesta. Escribí un número o una expresión con pi, por ejemplo 5pi/6."; return; }
     bien = [it.v, ...(it.alt || [])].some(w => Math.abs(v - w) <= (it.tol || 1e-6 * Math.max(1, Math.abs(w))));
     // B4: decimal redondeado de un valor fraccionario (no cambia lo que se acepta)
-    if (!bien && !it.tol && !Number.isInteger(it.v) && /^[-−+]?\d*[.,]\d+$/.test(raw.trim()) && (Math.abs(v - it.v) < 0.01 || Math.abs(v - it.v) <= 0.005 * Math.abs(it.v))) {
+    if (!bien && !it.tol && !it.conPi && !Number.isInteger(it.v) && Math.abs(it.v * 1000 - Math.round(it.v * 1000)) > 1e-9 && /^[-−+]?\d*[.,]\d+$/.test(raw.trim()) && (Math.abs(v - it.v) < 0.01 || Math.abs(v - it.v) <= 0.005 * Math.abs(it.v))) {
       if (s.ej[id] !== "ok") s.ej[id] = "fallo"; guardar();
-      fb.hidden = false; fb.className = "fb mal"; fb.textContent = "Casi: escribí la fracción exacta (por ejemplo −4/3), no el decimal redondeado";
+      fb.hidden = false; fb.className = "fb mal"; fb.textContent = "Casi: escribí la fracción exacta (por ejemplo 7/4), no el decimal redondeado";
       return;
     }
-    if (bien && it.conPi && !/pi|π/i.test(raw)) extra = " En el examen escribilo exacto, con π.";
+    if (bien && it.conPi && Math.abs(v) > 1e-12 && !/pi|π/i.test(raw)) extra = " En el examen escribilo exacto, con π.";
   } else {
     const sel = document.querySelector(`input[name="op-${id}"]:checked`);
     if (!sel) { fb.hidden = false; fb.className = "fb mal"; fb.textContent = "Elegí una opción."; return; }
