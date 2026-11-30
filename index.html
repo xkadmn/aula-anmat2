@@ -2835,11 +2835,11 @@ const CONTENIDO = {
     ],
   },
   t18: {
-    usaEn: "Ej. del último final: después de los puntos críticos y los extremos, suelen pedirte dónde la curva es cóncava hacia arriba o hacia abajo y dónde están los puntos de inflexión.",
+    usaEn: "Ej. del último final: después de los puntos críticos y los extremos, suelen pedirte dónde la gráfica es cóncava o convexa y dónde están los puntos de inflexión.",
     antes: "el tema 17 (puntos críticos, crecimiento y extremos) y el tema 4 (derivar sumas y potencias).",
     objetivos: [
       "Calcular la derivada segunda f″ (derivar dos veces).",
-      "Entender qué es la concavidad: curva en forma de U (cóncava hacia arriba) o en forma de ∩ (cóncava hacia abajo).",
+      "Entender qué es la concavidad: curva en forma de U (convexa, f″ > 0) o en forma de ∩ (cóncava, f″ < 0), como lo define tu cátedra.",
       "Encontrar los puntos de inflexión: donde f″ = 0 y además cambia de signo.",
       "Usar el criterio de la segunda derivada para decidir si un punto crítico es máximo o mínimo.",
     ],
@@ -2852,24 +2852,25 @@ const CONTENIDO = {
       </section>
       <section><h3>2) Concavidad: de qué lado se dobla la curva</h3>
         <p>Pensá en la derivada primera f′ como la pendiente. Entonces f″ te dice si la <b>pendiente está aumentando o disminuyendo</b>.</p>
-        <p><span class="formula">f″(x) &gt; 0 → cóncava hacia ARRIBA (forma de U, como una taza que junta agua)</span></p>
-        <p><span class="formula">f″(x) &lt; 0 → cóncava hacia ABAJO (forma de ∩, como un paraguas)</span></p>
+        <p><span class="formula">f″(x) &gt; 0 → convexa (forma de U, como una taza que junta agua)</span></p>
+        <p><span class="formula">f″(x) &lt; 0 → cóncava (forma de ∩, como un paraguas)</span></p>
         <p>¿Por qué? Si f″ es positiva, la pendiente va creciendo: la curva se va "levantando" cada vez más, como el fondo de una U. Si f″ es negativa, la pendiente va bajando: la curva se va "cayendo", como la parte de arriba de una ∩.</p>
       </section>
       <section><h3>3) Punto de inflexión: donde cambia la concavidad</h3>
-        <p>Es un punto donde la curva pasa de ∩ a U (o de U a ∩). La cátedra lo dice así: la función pasa «de cóncava a convexa o de convexa a cóncava» (o sea, de ∩ a U o de U a ∩), lo que ocurre cuando la <b>segunda derivada cambia de signo</b> (f″ = 0 y además cambia de signo) y además f está <b>definida en ese punto</b> (f dos veces derivable; en polinomios f″ siempre existe). Para encontrarlo:</p>
+        <p>Es un punto donde la curva pasa de ∩ a U (o de U a ∩). La cátedra lo dice así: la función pasa «de cóncava a convexa o de convexa a cóncava» (o sea, de ∩ a U o de U a ∩), lo que ocurre cuando la <b>segunda derivada cambia de signo</b> (f″(x₀) = 0 o f″(x₀) no existe, y además f″ cambia de signo) y además f está <b>definida en x₀</b> (f dos veces derivable; en polinomios f″ siempre existe). Para encontrarlo:</p>
         <p><b>Paso 1.</b> Calculá f″.</p>
         <p><b>Paso 2.</b> Resolvé <span class="formula">f″(x) = 0</span>. Son los candidatos.</p>
         <p><b>Paso 3.</b> Armá la tabla de signos de f″ (igual que con f′ en el tema 17): probá un número de cada tramo.</p>
         <p><b>Paso 4.</b> Si f″ <b>cambia de signo</b>, es punto de inflexión. Si no cambia, no lo es.</p>
         <p><b>Paso 5.</b> La altura del punto de inflexión se calcula en f y se escribe el punto completo (x; f(x)). En el ejemplo de la clase de la cátedra se llega a «punto de inflexión en x = 0» y después a «el punto es (0; 0)».</p>
         <p class="tip">Ojo: f″ = 0 sola no alcanza. Con f(x) = x⁴, f″(x) = 12x² vale 0 en x = 0, pero 12x² es positiva a los dos lados: no cambia de signo, así que NO hay inflexión.</p>
-        <p class="tip">Ojo con los nombres: tu cátedra habla de «tramo cóncavo» y «tramo convexo». Siempre fijate en la descripción gráfica: <b>f″ &gt; 0</b> (curva en forma de U, «hacia arriba») y <b>f″ &lt; 0</b> (curva en forma de ∩, «hacia abajo»). Según el libro, a la U la llaman cóncava o convexa; si tu apunte lo define, seguí el apunte: no cambia dónde está la inflexión. En el examen escribí también el signo de f″ y el dibujo (U o ∩) para que no haya dudas.</p>
+        <p class="tip">Ojo con los nombres. En tu cátedra: <b>cóncava = f″ &lt; 0 (∩)</b>, <b>convexa = f″ &gt; 0 (U)</b>. Fuente: tu apunte de la clase 9, ejemplo x³ + 9x. Si en otro libro encontrás lo contrario, no te asustes: algunos libros usan los nombres al revés; en el examen usá los de tu cátedra. Te conviene escribir también el signo de f″ y el dibujo (U o ∩).</p>
       </section>
       <section><h3>4) Ejemplos resueltos</h3>
-        <p><b>f(x) = x³ − x² − 8x + 12</b> (el del final). f″(x) = 6x − 2 = 0 → 6x = 2 → <b>x = 1/3</b>. Pruebo: f″(0) = −2 (−, cóncava hacia abajo) y f″(1) = 4 (+, cóncava hacia arriba). Cambia de signo, entonces hay <b>inflexión en x = 1/3</b>, con f(1/3) = 1/27 − 1/9 − 8/3 + 12 = 250/27 ≈ 9,26.</p>
-        <p><b>f(x) = x³ − 3x².</b> f′ = 3x² − 6x. f″ = 6x − 6 = 0 → <b>x = 1</b>. f″(0) = −6 (−) y f″(2) = 6 (+). Hay inflexión en x = 1, con f(1) = 1 − 3 = <b>−2</b>. Es cóncava hacia abajo en (−∞, 1) y hacia arriba en (1, +∞).</p>
-        <p><b>f(x) = x⁴ − 6x².</b> f′ = 4x³ − 12x. f″ = 12x² − 12 = 12(x² − 1) = 0 → x² = 1 → <b>x = 1 y x = −1</b>. Pruebo: f″(−2) = 36 (+), f″(0) = −12 (−), f″(2) = 36 (+). Cambia de signo en los dos: inflexión en x = −1 y x = 1, ambos con f = 1 − 6 = <b>−5</b>. Cóncava hacia arriba en (−∞, −1) y (1, +∞), y hacia abajo en (−1, 1).</p>
+        <p><b>f(x) = x³ − x² − 8x + 12</b> (el del final). f″(x) = 6x − 2 = 0 → 6x = 2 → <b>x = 1/3</b>. Pruebo: f″(0) = −2 (−, cóncava ∩) y f″(1) = 4 (+, convexa U). Cambia de signo, entonces hay <b>inflexión en x = 1/3</b>, con f(1/3) = 1/27 − 1/9 − 8/3 + 12 = 250/27 ≈ 9,26.</p>
+        <p><b>f(x) = x³ − 3x².</b> f′ = 3x² − 6x. f″ = 6x − 6 = 0 → <b>x = 1</b>. f″(0) = −6 (−) y f″(2) = 6 (+). Hay inflexión en x = 1, con f(1) = 1 − 3 = <b>−2</b>. Es cóncava (∩) en (−∞, 1) y convexa (U) en (1, +∞).</p>
+        <p><b>f(x) = x³ + 9x</b> (el ejemplo de tu cátedra, clase 9). f′ = 3x² + 9. f″(x) = 6x = 0 → <b>x = 0</b>. Pruebo: f″(−1) = −6 (−) y f″(1) = 6 (+). Cambia de signo y f está definida en 0, entonces hay <b>inflexión en x = 0</b>, con f(0) = 0: el punto es <b>(0; 0)</b>. En (−∞; 0) la gráfica de f es <b>cóncava</b> (∩) y en (0; +∞) la gráfica de f es <b>convexa</b> (U).</p>
+        <p><b>f(x) = x⁴ − 6x².</b> f′ = 4x³ − 12x. f″ = 12x² − 12 = 12(x² − 1) = 0 → x² = 1 → <b>x = 1 y x = −1</b>. Pruebo: f″(−2) = 36 (+), f″(0) = −12 (−), f″(2) = 36 (+). Cambia de signo en los dos: inflexión en x = −1 y x = 1, ambos con f = 1 − 6 = <b>−5</b>. Convexa (U) en (−∞, −1) y (1, +∞), y cóncava (∩) en (−1, 1).</p>
       </section>
       <section><h3>5) Criterio de la segunda derivada para clasificar extremos</h3>
         <p class="tip">Es un atajo opcional: en las clases de la cátedra (clase 10) los extremos relativos se clasifican con el criterio de la derivada primera (el cambio de crecimiento, tema 17).</p>
@@ -2880,7 +2881,7 @@ const CONTENIDO = {
         <p>Ejemplo: f(x) = x³ − x² − 8x + 12 tiene puntos críticos x = 2 y x = −4/3, y f″(x) = 6x − 2. Entonces f″(2) = 10 &gt; 0 → <b>mínimo</b> en x = 2. Y f″(−4/3) = −8 − 2 = −10 &lt; 0 → <b>máximo</b> en x = −4/3. Es lo mismo que te dio la tabla de signos.</p>
         <p class="tip">Ojo: se reemplaza el punto crítico en f″, no en f′ (ahí da 0) ni en f.</p>
       </section>`,
-    errores: "<b>Errores típicos:</b> pensar que f″ = 0 ya es inflexión sin revisar el cambio de signo (x⁴ en x = 0); confundir los nombres: f″ &gt; 0 es cóncava hacia ARRIBA (U) y f″ &lt; 0 hacia ABAJO (∩); derivar una sola vez en lugar de dos; usar el criterio de la segunda derivada reemplazando en f′ o en f; olvidar calcular la altura en f cuando te piden el punto (x, y).",
+    errores: "<b>Errores típicos:</b> pensar que f″ = 0 ya es inflexión sin revisar el cambio de signo (x⁴ en x = 0); confundir los nombres: f″ &gt; 0 es convexa (U) y f″ &lt; 0 es cóncava (∩); derivar una sola vez en lugar de dos; usar el criterio de la segunda derivada reemplazando en f′ o en f; olvidar calcular la altura en f cuando te piden el punto (x, y).",
     videosConcepto: [
       { titulo: "Concavidad y puntos de inflexión para principiantes. Uso de la segunda derivada | Video 88", canal: "Matemáticas con Grajeda", url: "https://www.youtube.com/watch?v=Vwsptj6MtwI", datos: "8 min · 2017 · 838 mil vistas", nota: "Subtema: concavidad desde cero." },
       { titulo: "Concavidad y puntos de inflexión | El truco que puede ayudarte en el próximo examen", canal: "Problemas y Desafíos Matemáticos (PyDM)", url: "https://www.youtube.com/watch?v=96NcX195ae0", datos: "4 min · 2021 · 248 mil vistas", nota: "Subtema: puntos de inflexión, versión corta y clara." },
@@ -2893,24 +2894,24 @@ const CONTENIDO = {
     ],
     grupos: [
       { titulo: "A. La derivada segunda y la concavidad", nota: "Derivá dos veces. Podés escribir ^ para potencias", items: [
-        { id: "o1", q: "Si f″(x) es <b>positiva</b> en un tramo, la curva en ese tramo es…", tipo: "mc", ops: ["decreciente", "cóncava hacia arriba (forma de U)", "cóncava hacia abajo (forma de ∩)", "una recta"], ok: 1, pista: "Positiva: la pendiente va aumentando, como en el fondo de una U.", sol: ["f″ &gt; 0 → la pendiente aumenta", "<b>Cóncava hacia arriba (U)</b>"] },
-        { id: "o2", q: "Si f″(x) es <b>negativa</b> en un tramo, la curva en ese tramo es…", tipo: "mc", ops: ["creciente", "una recta", "cóncava hacia abajo (forma de ∩)", "cóncava hacia arriba (forma de U)"], ok: 2, pista: "Negativa: la pendiente va disminuyendo, como arriba de una ∩.", sol: ["f″ &lt; 0 → la pendiente disminuye", "<b>Cóncava hacia abajo (∩)</b>"] },
+        { id: "o1", q: "Si f″(x) es <b>positiva</b> en un tramo, la curva en ese tramo es…", tipo: "mc", ops: ["decreciente", "convexa (forma de U)", "cóncava (forma de ∩)", "una recta"], ok: 1, pista: "Positiva: la pendiente va aumentando, como en el fondo de una U.", sol: ["f″ &gt; 0 → la pendiente aumenta", "<b>Convexa (U)</b>"] },
+        { id: "o2", q: "Si f″(x) es <b>negativa</b> en un tramo, la curva en ese tramo es…", tipo: "mc", ops: ["creciente", "una recta", "cóncava (forma de ∩)", "convexa (forma de U)"], ok: 2, pista: "Negativa: la pendiente va disminuyendo, como arriba de una ∩.", sol: ["f″ &lt; 0 → la pendiente disminuye", "<b>Cóncava (∩)</b>"] },
         { id: "o3", q: "Calculá la derivada segunda de <b>f(x) = x³ − x² − 8x + 12</b>.", tipo: "expr", f: x => 6 * x - 2, pista: "f′(x) = 3x² − 2x − 8. Derivá otra vez: 3x² → 6x, −2x → −2, −8 → 0.", sol: ["f′(x) = 3x² − 2x − 8", "f″(x) = 6x − 2", "<b>f″(x) = 6x − 2</b>"] },
         { id: "o4", q: "¿En qué x se cumple f″(x) = 0 para esa f? Escribilo como fracción.", tipo: "num", v: 1 / 3, pista: "Resolvé 6x − 2 = 0.", sol: ["6x − 2 = 0", "6x = 2", "<b>x = 1/3</b>"] },
-        { id: "o5", q: "Con f″(x) = 6x − 2, probá x = 0: ¿qué concavidad tiene f a la izquierda de 1/3?", tipo: "mc", ops: ["hacia arriba (f″(0) = −2 es negativa)", "hacia arriba (f″(0) = 2 es positiva)", "no tiene concavidad", "hacia abajo (f″(0) = −2 es negativa)"], ok: 3, pista: "f″(0) = 6·0 − 2 = −2.", sol: ["f″(0) = −2 &lt; 0", "<b>Cóncava hacia abajo</b>"] },
+        { id: "o5", q: "Con f″(x) = 6x − 2, probá x = 0: ¿qué concavidad tiene f a la izquierda de 1/3?", tipo: "mc", ops: ["convexa (f″(0) = −2 es negativa)", "convexa (f″(0) = 2 es positiva)", "no tiene concavidad", "cóncava (f″(0) = −2 es negativa)"], ok: 3, pista: "f″(0) = 6·0 − 2 = −2.", sol: ["f″(0) = −2 &lt; 0", "<b>Cóncava (∩)</b>"] },
         { id: "o6", q: "A la izquierda de x = 1/3 la curva es ∩ y a la derecha es U. Entonces x = 1/3 es…", tipo: "mc", ops: ["un punto donde la función no existe", "un punto de inflexión", "un máximo relativo", "un mínimo relativo"], ok: 1, pista: "La concavidad cambia.", sol: ["Cambia de ∩ a U", "<b>Punto de inflexión en x = 1/3</b>"] },
       ] },
       { titulo: "B. Inflexión en x³ − 3x²", nota: "Paso a paso", items: [
         { id: "o7", q: "Calculá la derivada segunda de <b>f(x) = x³ − 3x²</b>.", tipo: "expr", f: x => 6 * x - 6, pista: "f′(x) = 3x² − 6x. Derivá otra vez.", sol: ["f′(x) = 3x² − 6x", "<b>f″(x) = 6x − 6</b>"] },
         { id: "o8", q: "El punto de inflexión de f(x) = x³ − 3x² está en x = …", tipo: "num", v: 1, pista: "6x − 6 = 0. Después verificá que f″ cambia de signo: f″(0) = −6 y f″(2) = 6.", sol: ["6x − 6 = 0", "x = 1", "f″(0) = −6 (−) y f″(2) = 6 (+): cambia", "<b>x = 1</b>"] },
         { id: "o9", q: "La altura del punto de inflexión, <b>f(1)</b> para f(x) = x³ − 3x², es…", tipo: "num", v: -2, pista: "Reemplazá en f: 1³ − 3·1².", sol: ["f(1) = 1 − 3", "= <b>−2</b>"] },
-        { id: "o10", q: "Para x mayor que 1, la curva x³ − 3x² es…", tipo: "mc", ops: ["una recta", "cóncava hacia arriba", "cóncava hacia abajo", "decreciente siempre"], ok: 1, pista: "Probá f″(2) = 6·2 − 6.", sol: ["f″(2) = 6 &gt; 0", "<b>Cóncava hacia arriba</b>"] },
+        { id: "o10", q: "Para x mayor que 1, la curva x³ − 3x² es…", tipo: "mc", ops: ["una recta", "convexa", "cóncava", "decreciente siempre"], ok: 1, pista: "Probá f″(2) = 6·2 − 6.", sol: ["f″(2) = 6 &gt; 0", "<b>Convexa (U)</b>"] },
       ] },
       { titulo: "C. Dos inflexiones en x⁴ − 6x²", nota: "Con f″ = 12x² − 12", items: [
         { id: "o11", q: "Calculá la derivada segunda de <b>f(x) = x⁴ − 6x²</b>.", tipo: "expr", f: x => 12 * x * x - 12, pista: "f′(x) = 4x³ − 12x. Derivá otra vez: 4x³ → 12x², −12x → −12.", sol: ["f′(x) = 4x³ − 12x", "<b>f″(x) = 12x² − 12</b>"] },
         { id: "o12", q: "La inflexión con x positivo de f(x) = x⁴ − 6x² está en x = … (la otra es su opuesto)", tipo: "num", v: 1, pista: "12x² − 12 = 0 → x² = 1.", sol: ["12x² = 12", "x² = 1", "<b>x = 1</b> y x = −1"] },
         { id: "o13", q: "La altura <b>f(1)</b> de f(x) = x⁴ − 6x² es…", tipo: "num", v: -5, pista: "1⁴ − 6·1².", sol: ["f(1) = 1 − 6", "= <b>−5</b>"] },
-        { id: "o14", q: "En el tramo (−1, 1), por ejemplo en x = 0 (f″(0) = −12), la curva x⁴ − 6x² es…", tipo: "mc", ops: ["una recta", "creciente", "cóncava hacia abajo", "cóncava hacia arriba"], ok: 2, pista: "f″(0) = 12·0 − 12 = −12, negativa.", sol: ["f″(0) = −12 &lt; 0", "<b>Cóncava hacia abajo</b>"] },
+        { id: "o14", q: "En el tramo (−1, 1), por ejemplo en x = 0 (f″(0) = −12), la curva x⁴ − 6x² es…", tipo: "mc", ops: ["una recta", "creciente", "cóncava", "convexa"], ok: 2, pista: "f″(0) = 12·0 − 12 = −12, negativa.", sol: ["f″(0) = −12 &lt; 0", "<b>Cóncava (∩)</b>"] },
         { id: "o15", q: "Con <b>f(x) = x⁴</b>, f″(x) = 12x² vale 0 en x = 0. Entonces x = 0…", tipo: "mc", ops: ["es de inflexión", "es un máximo", "no es punto crítico", "no es de inflexión (f″ no cambia de signo)"], ok: 3, pista: "12x² nunca es negativa.", sol: ["f″ = 12x² es positiva a los dos lados de 0", "No cambia de signo", "<b>No hay inflexión</b>"] },
       ] },
       { titulo: "D. Criterio de la segunda derivada para extremos", nota: "Reemplazá el punto crítico en f″", items: [
@@ -2924,19 +2925,21 @@ const CONTENIDO = {
         ] },
       { titulo: "E. Inflexión en x³ (como en la clase)", nota: "El ejemplo clásico: la inflexión está en el origen", items: [
         { id: "o23", q: "Con <b>f(x) = x³</b>, ¿en qué x vale f″(x) = 0?", tipo: "num", v: 0, pista: "f′(x) = 3x² y f″(x) = 6x.", sol: ["f′(x) = 3x²", "f″(x) = 6x = 0", "<b>x = 0</b>"] },
-        { id: "o24", q: "Para <b>f(x) = x³</b>, a la izquierda de x = 0 (probá x = −1: f″(−1) = −6) la curva es…", tipo: "mc", ops: ["cóncava hacia arriba (U)", "cóncava hacia abajo (∩)", "una recta", "siempre cóncava hacia arriba"], ok: 1, pista: "f″(−1) = 6·(−1) = −6, negativa.", sol: ["f″(−1) = −6 &lt; 0", "<b>Cóncava hacia abajo (∩)</b>; a la derecha f″(1) = 6 &gt; 0 es U: cambia, hay inflexión"] },
+        { id: "o24", q: "Para <b>f(x) = x³</b>, a la izquierda de x = 0 (probá x = −1: f″(−1) = −6) la curva es…", tipo: "mc", ops: ["convexa (U)", "cóncava (∩)", "una recta", "siempre convexa"], ok: 1, pista: "f″(−1) = 6·(−1) = −6, negativa.", sol: ["f″(−1) = −6 &lt; 0", "<b>Cóncava (∩)</b>; a la derecha f″(1) = 6 &gt; 0 es convexa (U): cambia, hay inflexión"] },
         { id: "o25", q: "El punto de inflexión de f(x) = x³, escrito como punto (x; f(x)), es…", tipo: "mc", ops: ["(0; 1)", "(0; 0)", "(1; 1)", "(1; 0)"], ok: 1, pista: "x = 0 y f(0) = 0³.", sol: ["x = 0 y f(0) = 0", "<b>El punto es (0; 0)</b>"] },
+        { id: "o26", q: "Para <b>f(x) = x³ + 9x</b> (el ejemplo de tu cátedra), f″(x) = 6x. En el tramo (−∞; 0), por ejemplo en x = −1 (f″(−1) = −6), la gráfica de f es…", tipo: "mc", ops: ["convexa (U)", "cóncava (∩)", "una recta", "siempre convexa"], ok: 1, pista: "f″(−1) = 6·(−1) = −6, negativa: en tu cátedra f″ &lt; 0 es cóncava.", sol: ["f′(x) = 3x² + 9 y f″(x) = 6x", "f″(−1) = −6 &lt; 0", "<b>En (−∞; 0) la gráfica de f es cóncava (∩)</b>"] },
+        { id: "o27", q: "Para <b>f(x) = x³ + 9x</b>, ¿cuál es el punto de inflexión y cómo es la gráfica a su derecha?", tipo: "mc", ops: ["(0; 9): convexa (U) a la derecha", "(0; 0): convexa (U) a la derecha", "(0; 0): cóncava (∩) a la derecha", "no tiene inflexión porque f″ no cambia de signo"], ok: 1, pista: "f″(x) = 6x = 0 en x = 0, y f(0) = 0. Probá f″(1).", sol: ["f″(x) = 6x = 0 → x = 0 y f(0) = 0", "f″(1) = 6 &gt; 0: a la derecha es convexa; a la izquierda f″(−1) = −6 es cóncava: cambia", "<b>Inflexión en (0; 0); en (0; +∞) la gráfica es convexa (U)</b>"] },
       ] },
     ],
     puedo: [
       "Derivo dos veces para obtener f″.",
-      "Sé que f″ positiva es cóncava hacia arriba (U) y f″ negativa es cóncava hacia abajo (∩).",
+      "Sé que f″ positiva es convexa (U) y f″ negativa es cóncava (∩), como en mi cátedra.",
       "Encuentro puntos de inflexión resolviendo f″ = 0 y comprobando el cambio de signo.",
       "Para f(x) = x³ − x² − 8x + 12 sé que la inflexión está en x = 1/3.",
       "Clasifico un punto crítico con el criterio de la segunda derivada.",
     ],
     explicar: [
-      { id: "e1801", q: "¿Qué significa que una función sea cóncava hacia arriba o hacia abajo y cómo lo sabés con f″?", modelo: "Cóncava hacia arriba es una curva con forma de U y cóncava hacia abajo una con forma de ∩. Si f″ es positiva, la pendiente va aumentando y la curva es cóncava hacia arriba. Si f″ es negativa, la pendiente va disminuyendo y la curva es cóncava hacia abajo." },
+      { id: "e1801", q: "¿Qué significa que una función sea cóncava o convexa y cómo lo sabés con f″?", modelo: "En mi cátedra, convexa es una curva con forma de U y cóncava una con forma de ∩. Si f″ es positiva, la pendiente va aumentando y la curva es convexa. Si f″ es negativa, la pendiente va disminuyendo y la curva es cóncava. Ejemplo de la clase 9: f(x) = x³ + 9x, f″(x) = 6x, cóncava en (−∞; 0) y convexa en (0; +∞)." },
       { id: "e1802", q: "¿Cómo encontrás un punto de inflexión? ¿Alcanza con f″ = 0?", modelo: "Se calcula f″, se resuelve f″(x) = 0 y se prueba el signo de f″ en cada tramo. Es punto de inflexión sólo si f″ cambia de signo. No alcanza con f″ = 0: con f(x) = x⁴, f″(0) = 0 pero f″ es positiva a ambos lados y no hay inflexión. La altura se calcula reemplazando en f." },
       { id: "e1803", q: "Explicá el criterio de la segunda derivada con el ejemplo x³ − x² − 8x + 12.", modelo: "En un punto crítico a (f′(a) = 0) se mira el signo de f″(a): si es positivo hay un mínimo, si es negativo hay un máximo, y si es cero el criterio no decide. Acá f″(x) = 6x − 2, entonces f″(2) = 10 > 0 (mínimo en x = 2) y f″(−4/3) = −10 < 0 (máximo en x = −4/3)." },
     ],
@@ -2972,7 +2975,7 @@ const CONTENIDO = {
               <p>f(2) = 8 − 4 − 16 + 12 = <b>0</b> → mínimo en (2 ; 0).</p>
               <p>f(−4/3) = (−4/3)³ − (−4/3)² − 8·(−4/3) + 12 = −64/27 − 16/9 + 32/3 + 12 = (−64 − 48 + 288 + 324)/27 = <b>500/27</b> ≈ 18,5 → máximo en (−4/3 ; 500/27).</p>
               <p>Segunda derivada: f″(x) = 6x − 2. Se anula en 6x − 2 = 0 → <b>x = 1/3</b>.</p>
-              <p>Concavidad: si x &lt; 1/3, f″ &lt; 0 → cóncava hacia abajo; si x &gt; 1/3, f″ &gt; 0 → cóncava hacia arriba. Cambia: hay <b>inflexión en x = 1/3</b>.</p>
+              <p>Concavidad: si x &lt; 1/3, f″ &lt; 0 → cóncava (∩); si x &gt; 1/3, f″ &gt; 0 → convexa (U). Cambia: hay <b>inflexión en x = 1/3</b>.</p>
               <p class="ojo"><b>Error típico:</b> en f(−4/3) el término −x² es −(−4/3)²: primero se eleva al cuadrado (da 16/9) y recién después se aplica el menos (−16/9). Y −8·(−4/3) = +32/3, no −32/3. Poné cada número negativo entre paréntesis al reemplazar.</p>` },
       { n: 5, pts: 2, enunciado: "<b>Nivel 3 · con trampas.</b> Sea g(x) = 2x³ + 5 − 3x² − 12x (ordenarla primero). Hallar g′(x), los puntos críticos, la altura de cada extremo y el punto de inflexión.",
         res: `<p>Ordeno <b>sin perder términos</b> (cuatro términos): g(x) = 2x³ − 3x² − 12x + 5.</p>
@@ -3460,7 +3463,7 @@ const CONTENIDO = {
               <p>x = (2 ± √(4 + 192))/6 = (2 ± 14)/6 → <b>x = 8/3</b> y <b>x = −2</b>.</p>
               <p>Tabla de signos de f'(x) = 3(x + 2)(x − 8/3): (−∞ ; −2): f'(−3) = 27 + 6 − 16 = 17 &gt; 0 → <b>crece</b>. (−2 ; 8/3): f'(0) = −16 &lt; 0 → <b>decrece</b>. (8/3 ; +∞): f'(3) = 27 − 6 − 16 = 5 &gt; 0 → <b>crece</b>.</p>
               <p>f''(x) = 6x − 2. f''(−2) = −14 &lt; 0 → <b>máximo relativo en (−2 ; 36)</b>, porque f(−2) = −8 − 4 + 32 + 16 = 36. f''(8/3) = 14 &gt; 0 → <b>mínimo relativo en (8/3 ; −400/27)</b>, porque f(8/3) = 512/27 − 64/9 − 128/3 + 16 = (512 − 192 − 1152 + 432)/27 = −400/27.</p>
-              <p>Inflexión: f''(x) = 6x − 2 = 0 → <b>x = 1/3</b>. Para x &lt; 1/3, f'' &lt; 0: cóncava hacia abajo; para x &gt; 1/3, f'' &gt; 0: cóncava hacia arriba. Punto de inflexión: f(1/3) = 1/27 − 1/9 − 16/3 + 16 = 286/27 → (1/3 ; 286/27).</p>
+              <p>Inflexión: f''(x) = 6x − 2 = 0 → <b>x = 1/3</b>. Para x &lt; 1/3, f'' &lt; 0: cóncava (∩); para x &gt; 1/3, f'' &gt; 0: convexa (U). Punto de inflexión: f(1/3) = 1/27 − 1/9 − 16/3 + 16 = 286/27 → (1/3 ; 286/27).</p>
               <p class="ojo"><b>Error típico a evitar:</b> equivocarte en la resolvente de f'(x) = 0: con b = −2, el −b es +2 y el denominador es 2a = 6; √(b² − 4ac) = √(4 + 192) = 14 (el −4ac suma, porque c es negativo). Controlá reemplazando: 3·(−2)² − 2·(−2) − 16 = 12 + 4 − 16 = 0 ✓.</p>` },
       { n: 4, pts: 1.5, enunciado: "a) Integrar ∫ (4x³ − 6x² + 5) dx. b) Calcular aplicando la regla de Barrow: ∫ de −4 a 4 de (x³ − x² − 16x + 16) dx.",
         res: `<p><b>a)</b> Inmediata, término a término: ∫ 4x³ dx = x⁴, ∫ −6x² dx = −2x³, ∫ 5 dx = 5x. Resultado: <b>x⁴ − 2x³ + 5x + C</b>.</p>
@@ -3498,7 +3501,7 @@ const CONTENIDO = {
         { id: "s7n", ej: 3, q: "Ej. 3: valor del mínimo relativo, f(8/3)", tipo: "num", v: -400 / 27, pista: "Denominador común 27.", sol: ["(512 − 192 − 1152 + 432)/27 = <b>−400/27</b>"] },
         { id: "s7o", ej: 3, q: "Ej. 3: abscisa del punto de inflexión", tipo: "num", v: 1 / 3, pista: "f''(x) = 6x − 2 = 0.", sol: ["<b>x = 1/3</b>"] },
         { id: "s7ac", ej: 3, q: "Ej. 3: ordenada del punto de inflexión, f(1/3) (como fracción)", tipo: "num", v: 286 / 27, pista: "Reemplazá x = 1/3 en x³ − x² − 16x + 16 con común denominador 27.", sol: ["1/27 − 3/27 − 144/27 + 432/27 = <b>286/27</b>"] },
-        { id: "s7p", ej: 3, q: "Ej. 3: concavidad de f", tipo: "mc", ops: ["Cóncava hacia arriba para x &lt; 1/3 y hacia abajo para x &gt; 1/3", "Cóncava hacia abajo para x &lt; 1/3 y hacia arriba para x &gt; 1/3", "Siempre cóncava hacia arriba", "Siempre cóncava hacia abajo"], ok: 1, pista: "Signo de f''(x) = 6x − 2.", sol: ["f'' &lt; 0 si x &lt; 1/3 (abajo) y f'' &gt; 0 si x &gt; 1/3 (arriba)"] },
+        { id: "s7p", ej: 3, q: "Ej. 3: concavidad de f", tipo: "mc", ops: ["Convexa para x &lt; 1/3 y cóncava para x &gt; 1/3", "Cóncava para x &lt; 1/3 y convexa para x &gt; 1/3", "Siempre convexa", "Siempre cóncava"], ok: 1, pista: "Signo de f''(x) = 6x − 2.", sol: ["f'' &lt; 0 si x &lt; 1/3 (cóncava) y f'' &gt; 0 si x &gt; 1/3 (convexa)"] },
         { id: "s7q", ej: 4, q: "Ej. 4: ∫ (4x³ − 6x² + 5) dx = … (podés escribir + C al final o no)", tipo: "expr", f: x => x ** 4 - 2 * x ** 3 + 5 * x, salvoConstante: true, pista: "Sumo 1 al exponente y divido: 4x³ → x⁴, −6x² → −2x³, 5 → 5x.", sol: ["<b>x⁴ − 2x³ + 5x + C</b>"] },
         { id: "s7r", ej: 4, q: "Ej. 4: F(4) para F(x) = x⁴/4 − x³/3 − 8x² + 16x", tipo: "num", v: -64 / 3, pista: "64 − 64/3 − 128 + 64.", sol: ["<b>−64/3</b>"] },
         { id: "s7s", ej: 4, q: "Ej. 4: F(−4)", tipo: "num", v: -320 / 3, pista: "Con paréntesis: (−4)⁴ = 256 y (−4)³ = −64.", sol: ["64 + 64/3 − 128 − 64 = <b>−320/3</b>"] },
