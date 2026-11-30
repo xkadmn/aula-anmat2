@@ -1952,7 +1952,7 @@ const CONTENIDO = {
     objetivos: [
       "Entender de dónde sale la fórmula de integración por partes: es la regla del producto al revés.",
       "Escribir y aplicar ∫u·dv = u·v − ∫v·du.",
-      "Elegir u y dv con la regla LIATE (o ALPES) sin adivinar.",
+      "Elegir u y dv con la regla ILATE (o ALPES) sin adivinar.",
       "Resolver ∫x·eˣdx, ∫x·cos x dx, ∫x·sen x dx, ∫ln x dx, ∫x²·eˣdx y ∫x·ln x dx.",
       "Verificar cada resultado derivándolo, y usarlo para el área del Ej. 5 del final.",
     ],
@@ -1974,15 +1974,15 @@ const CONTENIDO = {
         <p>4) Armás <b>u·v − ∫v·du</b>.</p>
         <p class="tip">La idea es que la nueva integral ∫v·du sea más fácil que la original. Si queda igual de difícil o peor, elegiste mal u y dv: probá al revés.</p>
       </section>
-      <section><h3>Cómo elegir u: la regla LIATE (o ALPES)</h3>
+      <section><h3>Cómo elegir u: la regla ILATE (o ALPES)</h3>
         <p>Se elige como u la función que aparece <b>primero</b> en esta lista, y dv es el resto:</p>
-        <p><span class="formula">L · I · A · T · E</span></p>
-        <p><b>L</b>ogarítmicas (ln x) · <b>I</b>nversas trigonométricas (arc tan x, arc sen x) · <b>A</b>lgebraicas (x, x², polinomios) · <b>T</b>rigonométricas (sen x, cos x) · <b>E</b>xponenciales (eˣ).</p>
-        <p>En español también se la conoce como <b>ALPES</b>: Arco, Logaritmo, Polinomio, Exponencial, Seno/coseno (el mismo criterio con otro orden en el final de la lista). Usá la que te enseñaron: lo importante es que la x o el ln se derivan y se "achican", y que eˣ, sen y cos se integran sin problema.</p>
+        <p><span class="formula">I · L · A · T · E</span></p>
+        <p><b>I</b>nversas trigonométricas (arc tan x, arc sen x) · <b>L</b>ogarítmicas (ln x) · <b>A</b>lgebraicas (x, x², polinomios) · <b>T</b>rigonométricas (sen x, cos x) · <b>E</b>xponenciales (eˣ).</p>
+        <p>Otra forma de recordarla es <b>ALPES</b>, que lleva el mismo criterio con otras palabras (Arcos, Logaritmos, Polinomios, Exponenciales, Senos/cosenos; u también es el primero que aparezca; solo cambia el orden entre exponencial y seno/coseno). En algunos libros se la llama <b>LIATE</b>, con la L antes que la I; casi nunca cambia el resultado. Usá la que te enseñaron: lo importante es que la x o el ln se derivan y se "achican", y que eˣ, sen y cos se integran sin problema.</p>
         <p class="tip">Regla práctica: u es lo que se simplifica al derivar (x pasa a 1, ln x pasa a 1/x). dv es lo que se puede integrar fácil.</p>
       </section>
       <section><h3>Ejemplo 1: ∫x·eˣ dx (el del final)</h3>
-        <p>Según LIATE, x es Algebraica y eˣ es Exponencial: A viene antes que E, así que <b>u = x</b> y <b>dv = eˣ dx</b>.</p>
+        <p>Según ILATE, x es Algebraica y eˣ es Exponencial: A viene antes que E, así que <b>u = x</b> y <b>dv = eˣ dx</b>.</p>
         <p>du = dx (porque la derivada de x es 1) y v = eˣ (porque la integral de eˣ es eˣ).</p>
         <p>∫x·eˣ dx = x·eˣ − ∫eˣ dx = x·eˣ − eˣ + C = <span class="formula">eˣ(x − 1) + C</span></p>
         <p><b>Verificá derivando:</b> [eˣ(x − 1)]′ = eˣ(x − 1) + eˣ·1 = eˣ·x. ¡Es la función original!</p>
@@ -2018,7 +2018,7 @@ const CONTENIDO = {
     errores: "<b>Errores típicos:</b> elegir u al revés (por ejemplo u = eˣ y dv = x dx, que complica todo); olvidarse del signo menos de la fórmula; no integrar bien dv para obtener v; en ln x, no poner dv = dx; olvidar el + C; al restar ∫v·du, no distribuir el signo menos cuando la integral tiene varios términos. Siempre verificá derivando el resultado.",
     videosConcepto: [
       { titulo: "Integración por partes | Introducción", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=93kW5colCAU", datos: "14 min · 2018 · 4,7 millones de vistas", nota: "Subtema: de dónde sale la fórmula y cómo se aplica." },
-      { titulo: "108. Integral por partes, regla LIATE (Explicada paso a paso)", canal: "MateFacil", url: "https://www.youtube.com/watch?v=av89iuoD5xM", datos: "12 min · 2016 · 325 mil de vistas", nota: "Subtema: cómo elegir u y dv con LIATE." },
+      { titulo: "108. Integral por partes, regla LIATE (Explicada paso a paso)", canal: "MateFacil", url: "https://www.youtube.com/watch?v=av89iuoD5xM", datos: "12 min · 2016 · 325 mil de vistas", nota: "Subtema: cómo elegir u y dv (el video la llama LIATE: es la misma regla que ILATE, con la L y la I en otro orden)." },
       { titulo: "Integración por partes | Ejemplo 3.1 Logaritmo natural", canal: "Matemáticas profe Alex", url: "https://www.youtube.com/watch?v=dRhhOjCX4mE", datos: "9 min · 2019 · 1 millón de vistas", nota: "Subtema: la integral de ln x (u = ln x, dv = dx)." },
       { titulo: "INTEGRALES por PARTES en 19 minutos", canal: "seletube", url: "https://www.youtube.com/watch?v=MPtKDXqKoBA", datos: "20 min · 2026 · 41 mil de vistas", nota: "Subtema: repaso completo y reciente del método." },
     ],
@@ -2030,7 +2030,7 @@ const CONTENIDO = {
     grupos: [
       { titulo: "A. Entender la fórmula y elegir u", nota: "Todavía sin calcular integrales", items: [
         { id: "p1", q: "La fórmula de integración por partes es…", tipo: "mc", ops: ["∫u·dv = u′·v′", "∫u·dv = ∫u · ∫dv", "∫u·dv = u·v − ∫v·du", "∫u·dv = u·v + ∫v·du"], ok: 2, pista: "Sale de la regla del producto: (u·v)′ = u′·v + u·v′.", sol: ["Se integran los dos lados de la regla del producto y se despeja.", "<b>∫u·dv = u·v − ∫v·du</b>"] },
-        { id: "p2", q: "En <b>∫x·eˣ dx</b>, con LIATE, ¿quién es u?", tipo: "mc", ops: ["eˣ", "x·eˣ", "dx", "x"], ok: 3, pista: "A (algebraica) viene antes que E (exponencial).", sol: ["x es Algebraica y eˣ es Exponencial: A va antes que E.", "<b>u = x</b>, dv = eˣ dx"] },
+        { id: "p2", q: "En <b>∫x·eˣ dx</b>, con ILATE, ¿quién es u?", tipo: "mc", ops: ["eˣ", "x·eˣ", "dx", "x"], ok: 3, pista: "A (algebraica) viene antes que E (exponencial).", sol: ["x es Algebraica y eˣ es Exponencial: A va antes que E.", "<b>u = x</b>, dv = eˣ dx"] },
         { id: "p3", q: "En <b>∫ln x dx</b>, ¿cuánto es dv?", tipo: "mc", ops: ["x dx", "dx", "ln x dx", "(1/x) dx"], ok: 1, pista: "ln x = ln x · 1. Uno es u = ln x; el otro factor es 1.", sol: ["ln x = ln x · 1: u = ln x y el factor 1 con el dx forma dv.", "<b>dv = dx</b>, y entonces v = x"] },
         { id: "p4", q: "En <b>∫x·ln x dx</b>, ¿quién es u?", tipo: "mc", ops: ["1/x", "ln x", "x", "x·ln x"], ok: 1, pista: "L viene antes que A.", sol: ["ln x es Logarítmica y x es Algebraica: L va primero.", "<b>u = ln x</b>, dv = x dx"] },
         { id: "p5", q: "En <b>∫x·sen x dx</b>, con u = x y dv = sen x dx, ¿cuánto es v?", tipo: "mc", ops: ["sen x", "−sen x", "−cos x", "cos x"], ok: 2, pista: "v es la integral de sen x.", sol: ["∫sen x dx = −cos x", "<b>v = −cos x</b>"] },
@@ -2065,13 +2065,13 @@ const CONTENIDO = {
     puedo: [
       "Puedo explicar que la integración por partes es la regla del producto al revés.",
       "Escribo la fórmula ∫u·dv = u·v − ∫v·du de memoria.",
-      "Elijo u con LIATE y calculo du (derivando) y v (integrando).",
+      "Elijo u con ILATE y calculo du (derivando) y v (integrando).",
       "Resuelvo ∫x·eˣ dx, ∫x·cos x dx, ∫x·sen x dx, ∫ln x dx y ∫x·ln x dx.",
       "Verifico derivando y calculo el área del Ej. 5 del final.",
     ],
     explicar: [
       { id: "e1101", q: "¿De dónde sale la fórmula de integración por partes?", modelo: "Sale de la regla del producto de las derivadas: (u·v)′ = u′·v + u·v′. Si integro los dos lados y despejo, queda ∫u·dv = u·v − ∫v·du. Es la regla del producto leída al revés." },
-      { id: "e1102", q: "¿Cómo elijo u y dv? Dalo con un ejemplo.", modelo: "Uso LIATE: u es el que aparece primero entre Logarítmica, Inversa trigonométrica, Algebraica, Trigonométrica, Exponencial. Por ejemplo en ∫x·eˣ dx elijo u = x (algebraica) y dv = eˣ dx, porque x se simplifica al derivar y eˣ se integra fácil." },
+      { id: "e1102", q: "¿Cómo elijo u y dv? Dalo con un ejemplo.", modelo: "Uso ILATE: u es el que aparece primero entre Inversa trigonométrica, Logarítmica, Algebraica, Trigonométrica, Exponencial. Por ejemplo en ∫x·eˣ dx elijo u = x (algebraica) y dv = eˣ dx, porque x se simplifica al derivar y eˣ se integra fácil." },
       { id: "e1103", q: "Resolvé ∫x·eˣ dx explicando cada paso y verificá derivando.", modelo: "u = x, dv = eˣ dx. Entonces du = dx y v = eˣ. Aplico la fórmula: x·eˣ − ∫eˣ dx = x·eˣ − eˣ + C = eˣ(x − 1) + C. Verifico: la derivada de eˣ(x − 1) es eˣ(x − 1) + eˣ = x·eˣ, que es la función original." },
       { id: "e1104", q: "¿Cómo se integra ln x si no parece un producto?", modelo: "Se escribe ln x = ln x · 1 y se toma u = ln x, dv = dx. Entonces du = dx/x y v = x. Queda x·ln x − ∫1 dx = x·ln x − x + C." },
     ],
@@ -2099,7 +2099,7 @@ const CONTENIDO = {
         <p><b>Pregunta 2: ¿hay una función y su derivada?</b></p>
         <p>Buscá algo "adentro de otra cosa" (un paréntesis elevado, el exponente de e, el denominador) y fijate si su derivada aparece multiplicando. Ejemplos: 2(1 + 2x)³ (adentro 1 + 2x, derivada 2), 2x·e^(x²) (adentro x², derivada 2x). Si está arriba la derivada de lo de abajo, la integral es un logaritmo: <span class="formula">∫u′/u dx = ln|u| + C</span>. Eso pasa en (2x − 1)/(x² − x + 2): la derivada de x² − x + 2 es 2x − 1.</p>
         <p><b>Pregunta 3: ¿es un producto de un polinomio por eˣ, sen o cos, o hay un ln?</b></p>
-        <p>Si sí, y no hay derivada escondida, es por partes, con LIATE para elegir u. Ejemplos: x·eˣ, x·cos x, x²·eˣ, ln x, x·ln x.</p>
+        <p>Si sí, y no hay derivada escondida, es por partes, con ILATE para elegir u. Ejemplos: x·eˣ, x·cos x, x²·eˣ, ln x, x·ln x.</p>
         <p class="tip">Orden importante: probá primero 1, después 2, y recién después 3. Fijate que x·eˣ y 2x·e^(x²) parecen parecidos, pero el primero es por partes y el segundo por sustitución: en el segundo, 2x es la derivada de lo de adentro (x²).</p>
       </section>
       <section><h3>Las integrales del final, una por una</h3>
